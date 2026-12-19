@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.T.A.R. Oracle | Terminal de Datos Reales & Buscador</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --panel: #101725;
+      --panel-2: #161f33;
+      --border: #24324d;
+      --text: #e8eef7;
+      --muted: #8ea0be;
+      --gold: #f5b041;
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --blue: #3498db;
+      --purple: #9b59b6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(180deg, #0d1422, #080c14);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.1rem;
+    }
+    .brand span.star { color: var(--gold); }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-weight: 600;
+    }
+    .badge.live { color: var(--green); border-color: rgba(46,204,113,.4); }
+    .badge.warn { color: var(--gold); border-color: rgba(245,176,65,.4); }
+    .badge.tor { color: #d2b4de; border-color: rgba(155,89,182,.5); }
+    main {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    input[type="text"], input[type="url"], select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      flex: 1;
+      min-width: 180px;
+    }
+    button {
+      background: var(--gold);
+      color: #080c14;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.tor-btn {
+      background: var(--purple);
+      color: #fff;
+    }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .quick-links a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi .label { color: var(--muted); font-size: 0.78rem; }
+    .kpi .value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+    .kpi .sub { font-size: 0.8rem; margin-top: 2px; color: var(--muted); }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .results-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .result-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .result-item a { color: var(--gold); font-weight: 700; text-decoration: none; }
+    .result-item p { margin: 4px 0 0; font-size: 0.88rem; color: var(--text); }
+    .small { font-size: 0.8rem; color: var(--muted); }
+    .config-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      max-height: 150px;
+      overflow-y: auto;
+      color: #b7c6de;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <span class="star">★</span> S.T.A.R. ORACLE — <span style="font-weight:400;color:var(--muted)">Live Data Terminal</span>
+    </div>
+    <div class="status-row">
+      <span id="apiStatus" class="badge warn">Conectando APIs...</span>
+      <span id="torStatus" class="badge tor">Tor/Proxy: Sin puente local</span>
+      <select id="refreshInterval" style="padding:5px 8px;min-width:auto;font-size:0.8rem;">
+        <option value="0">Manual</option>
+        <option value="30000" selected>Cada 30s</option>
+        <option value="60000">Cada 1m</option>
+        <option value="300000">Cada 5m</option>
+      </select>
+      <button onclick="fetchAllLiveData()" style="padding:6px 10px;font-size:0.8rem;">Actualizar Ahora</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- BUSCADOR GLOBAL MULTI-FUENTE -->
+  <section class="card">
+    <h2>
+      <span>Buscador Global (APIs Abiertas + Google + Tor)</span>
+      <span class="small">Consulta directa en vivo</span>
+    </h2>
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="Ej: Bitcoin, Nvidia, Reserva Federal, Venezuela inflación, petróleo..." />
+      <button onclick="runGlobalSearch()">Buscar en Fuentes Reales</button>
+    </div>
+    <div class="quick-links" id="quickSearchLinks">
+      <a href="#" onclick="openExternal('google', event)">Abrir en Google Noticias</a>
+      <a href="#" onclick="openExternal('google_web', event)">Abrir en Google Web</a>
+      <a href="#" onclick="openExternal('sec', event)">Buscar en SEC EDGAR</a>
+      <a href="#" onclick="openExternal('ddg_onion', event)">Abrir en DuckDuckGo (.onion / Tor)</a>
+    </div>
+    <div id="searchResults" class="results-list"></div>
+  </section>
+
+  <!-- TELEMETRÍA EN VIVO -->
+  <section class="card">
+    <h2>
+      <span>Mercado en Vivo & Cálculo Automático S.T.A.R.</span>
+      <span id="lastUpdate" class="small">Última lectura: —</span>
+    </h2>
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="label">Bitcoin (BTC / USD) — CoinGecko</div>
+        <div class="value" id="btcPrice">—</div>
+        <div class="sub" id="btcChange">24h: —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Ethereum (ETH / USD) — CoinGecko</div>
+        <div class="value" id="ethPrice">—</div>
+        <div class="sub" id="ethChange">24h: —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Sentimiento Cripto — Alternative.me</div>
+        <div class="value" id="fngValue">—</div>
+        <div class="sub" id="fngClass">Clasificación: —</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Índice S.T.A.R. Dinámico (0-100)</div>
+        <div class="value" id="starScore" style="color:var(--gold)">—</div>
+        <div class="sub" id="starVerdict">Calculando...</div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:10px;" id="fxLine">Divisas ECB (Frankfurter): cargando...</p>
+  </section>
+
+  <!-- PUENTE TOR / PROXY LOCAL -->
+  <section class="card">
+    <h2><span>Puente de Red Tor (Cebolla) & Proxy Local</span></h2>
+    <p class="small" style="margin:0 0 8px;">
+      Los navegadores estándar bloquean conexiones directas a direcciones <code>.onion</code> y a Google por CORS. 
+      Si ejecutas un proxy HTTP local (por ejemplo, en <strong>Termux</strong> con <code>tor</code> + puente HTTP/Flask en tu propio teléfono o PC), coloca su URL aquí para enrutar búsquedas externas.
+    </p>
+    <div class="config-row">
+      <input id="proxyUrl" type="url" placeholder="Ej: http://127.0.0.1:8080/fetch?url=" />
+      <button class="tor-btn" onclick="saveProxy()">Guardar Puente</button>
+      <button class="secondary" onclick="clearProxy()">Desactivar</button>
+    </div>
+  </section>
+
+  <!-- REGISTRO TÉCNICO DE CONEXIONES -->
+  <section class="card">
+    <h2><span>Registro de Absorción de Datos (Live API Log)</span></h2>
+    <div id="apiLog" class="log-box">Iniciando terminal S.T.A.R...</div>
+  </section>
+</main>
+
+<script>
+  let timerId = null;
+
+  function log(msg) {
+    const box = document.getElementById('apiLog');
+    const time = new Date().toLocaleTimeString();
+    box.innerHTML = `[${time}] ${msg}<br>` + box.innerHTML;
+  }
+
+  function getProxy() {
+    return localStorage.getItem('star_tor_proxy') || '';
+  }
+
+  function updateTorBadge() {
+    const badge = document.getElementById('torStatus');
+    const p = getProxy();
+    if (p) {
+      badge.textContent = 'Tor/Proxy: Configurado';
+      document.getElementById('proxyUrl').value = p;
+    } else {
+      badge.textContent = 'Tor/Proxy: Sin puente local';
+    }
+  }
+
+  function saveProxy() {
+    const val = document.getElementById('proxyUrl').value.trim();
+    if (!val) return;
+    localStorage.setItem('star_tor_proxy', val);
+    updateTorBadge();
+    log(`Puente Tor/Proxy guardado: ${val}`);
+  }
+
+  function clearProxy() {
+    localStorage.removeItem('star_tor_proxy');
+    document.getElementById('proxyUrl').value = '';
+    updateTorBadge();
+    log('Puente Tor/Proxy desactivado.');
+  }
+
+  async function fetchAllLiveData() {
+    const statusBadge = document.getElementById('apiStatus');
+    statusBadge.className = 'badge warn';
+    statusBadge.textContent = 'Sincronizando...';
+
+    let okCount = 0;
+    let btc24h = 0;
+    let fngNum = 50;
+
+    // 1. CoinGecko API (Precios reales BTC y ETH)
+    try {
+      const cgRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
+      if (!cgRes.ok) throw new Error('HTTP ' + cgRes.status);
+      const cg = await cgRes.json();
+
+      const btc = cg.bitcoin.usd;
+      btc24h = cg.bitcoin.usd_24h_change || 0;
+      const eth = cg.ethereum.usd;
+      const eth24h = cg.ethereum.usd_24h_change || 0;
+
+      document.getElementById('btcPrice').textContent = '$' + btc.toLocaleString('en-US', {maximumFractionDigits: 0});
+      document.getElementById('btcChange').innerHTML = `24h: <span class="${btc24h >= 0 ? 'pos' : 'neg'}">${btc24h >= 0 ? '+' : ''}${btc24h.toFixed(2)}%</span>`;
+
+      document.getElementById('ethPrice').textContent = '$' + eth.toLocaleString('en-US', {maximumFractionDigits: 0});
+      document.getElementById('ethChange').innerHTML = `24h: <span class="${eth24h >= 0 ? 'pos' : 'neg'}">${eth24h >= 0 ? '+' : ''}${eth24h.toFixed(2)}%</span>`;
+
+      okCount++;
+      log(`CoinGecko OK → BTC $${btc.toFixed(0)} (${btc24h.toFixed(2)}%) | ETH $${eth.toFixed(0)}`);
+    } catch (e) {
+      log(`CoinGecko error: ${e.message}`);
+    }
+
+    // 2. Alternative.me Fear & Greed (Sentimiento real)
+    try {
+      const fngRes = await fetch('https://api.alternative.me/fng/?limit=1');
+      if (!fngRes.ok) throw new Error('HTTP ' + fngRes.status);
+      const fngData = await fngRes.json();
+      const item = fngData.data[0];
+      fngNum = parseInt(item.value, 10);
+
+      document.getElementById('fngValue').textContent = `${fngNum} / 100`;
+      document.getElementById('fngClass').textContent = `Clasificación: ${item.value_classification}`;
+      okCount++;
+      log(`Alternative.me OK → Fear & Greed: ${fngNum} (${item.value_classification})`);
+    } catch (e) {
+      log(`Alternative.me error: ${e.message}`);
+    }
+
+    // 3. Frankfurter API (Divisas ECB)
+    try {
+      const fxRes = await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,BRL,MXN');
+      if (!fxRes.ok) throw new Error('HTTP ' + fxRes.status);
+      const fx = await fxRes.json();
+      document.getElementById('fxLine').textContent =
+        `Divisas ECB reales (${fx.date}): 1 USD = ${fx.rates.EUR} EUR · ${fx.rates.BRL} BRL · ${fx.rates.MXN} MXN`;
+      okCount++;
+      log(`Frankfurter FX OK (${fx.date})`);
+    } catch (e) {
+      log(`Frankfurter FX error: ${e.message}`);
+    }
+
+    // Cálculo dinámico del índice S.T.A.R. con datos absorbidos
+    const S = fngNum; // Sentimiento real
+    const T = Math.max(10, Math.min(95, 50 + (btc24h * 4))); // Tracción reciente
+    const A = okCount === 3 ? 90 : (okCount * 30); // Autoridad / calidad de fuentes conectadas
+    const R = Math.max(15, Math.min(90, 55 - (btc24h * 2.5))); // Riesgo inverso a la estabilidad
+    const starIndex = Math.round((S * 0.25) + (T * 0.25) + (A * 0.25) + ((100 - R) * 0.25));
+
+    document.getElementById('starScore').textContent = `${starIndex} / 100`;
+    let verdict = 'Neutral / Observación';
+    if (starIndex >= 68) verdict = 'Tracción Favorable (Riesgo Controlado)';
+    else if (starIndex <= 40) verdict = 'Modo Defensivo (Alta Cautela)';
+    document.getElementById('starVerdict').textContent = verdict;
+
+    document.getElementById('lastUpdate').textContent = 'Última lectura: ' + new Date().toLocaleTimeString();
+
+    if (okCount > 0) {
+      statusBadge.className = 'badge live';
+      statusBadge.textContent = `LIVE API (${okCount}/3 activas)`;
+    } else {
+      statusBadge.className = 'badge warn';
+      statusBadge.textContent = 'Sin conexión a APIs';
+    }
+  }
+
+async function runGlobalSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    const out = document.getElementById('searchResults');
+    if (!q) return;
+    out.innerHTML = '<div class="small">Consultando fuentes públicas en tiempo real...</div>';
+    log(`Buscando: "${q}"`);
+
+    try {
+      // Consulta real a Wikipedia en español (CORS abierto)
+      const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=4`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const hits = (data.query && data.query.search) || [];
+
+      if (!hits.length) {
+        out.innerHTML = `<div class="result-item"><p>No se encontraron extractos directos. Usa los enlaces superiores para abrir <strong>Google</strong>, <strong>SEC</strong> o <strong>Tor (.onion)</strong>.</p></div>`;
+        return;
+      }
+
+      out.innerHTML = hits.map(h => `
+        <div class="result-item">
+          <a href="https://es.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g,'_'))}" target="_blank" rel="noopener">${h.title} ↗</a>
+          <p>${h.snippet}...</p>
+        </div>
+      `).join('');
+      log(`Buscador OK → ${hits.length} resultados para "${q}"`);
+    } catch (e) {
+      out.innerHTML = `<div class="result-item"><p class="neg">Error consultando API abierta: ${e.message}</p></div>`;
+    }
+  }
+
+  function openExternal(type, ev) {
+    ev.preventDefault();
+    const q = encodeURIComponent(document.getElementById('searchInput').value.trim() || 'Bitcoin Nvidia Reserva Federal');
+    let target = `https://www.google.com/search?q=${q}`;
+    if (type === 'google') target = `https://news.google.com/search?q=${q}&hl=es-419&gl=US&ceid=US:es-419`;
+    if (type === 'sec') target = `https://www.sec.gov/edgar/search/#/q=${q}`;
+    if (type === 'ddg_onion') target = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${q}`;
+    window.open(target, '_blank', 'noopener');
+  }
+
+  function scheduleRefresh() {
+    if (timerId) clearInterval(timerId);
+    const ms = parseInt(document.getElementById('refreshInterval').value, 10);
+    if (ms > 0) timerId = setInterval(fetchAllLiveData, ms);
+  }
+
+  document.getElementById('refreshInterval').addEventListener('change', scheduleRefresh);
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') runGlobalSearch();
+  });
+
+  updateTorBadge();
+  fetchAllLiveData();
+  scheduleRefresh();
+</script>
+</body>
+</html>
