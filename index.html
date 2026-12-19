@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S.T.A.R. Oracle | Terminal de Datos Reales & Buscador</title>
+  <title>S.T.A.R. Oracle | Terminal Unificada de Datos Reales</title>
   <style>
     :root {
       --bg: #080c14;
@@ -29,53 +29,75 @@
     header {
       background: linear-gradient(180deg, #0d1422, #080c14);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .header-top {
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      max-width: 1200px;
-      margin: 0 auto;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
     }
-    .brand span.star { color: var(--gold); }
-    .status-row {
+    .brand .star { color: var(--gold); font-size: 1.2rem; }
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      font-size: 0.8rem;
     }
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--panel);
+      font-size: 0.78rem;
       font-weight: 600;
     }
-    .badge.live { color: var(--green); border-color: rgba(46,204,113,.4); }
-    .badge.warn { color: var(--gold); border-color: rgba(245,176,65,.4); }
-    .badge.tor { color: #d2b4de; border-color: rgba(155,89,182,.5); }
-    main {
-      max-width: 1200px;
-      margin: 18px auto;
-      padding: 0 16px 40px;
-      display: grid;
-      gap: 16px;
+    .badge.live { color: var(--green); border-color: rgba(46,204,113,.45); }
+    .badge.warn { color: var(--gold); border-color: rgba(245,176,65,.45); }
+    .badge.tor { color: #d2b4de; border-color: rgba(155,89,182,.55); }
+    nav.tabs {
+      max-width: 1280px;
+      margin: 10px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
+    nav.tabs button {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    nav.tabs button.active {
+      background: var(--gold);
+      color: #080c14;
+      border-color: var(--gold);
+    }
+    main {
+      max-width: 1280px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; gap: 16px; flex-direction: column; }
+    .tab-panel.active { display: flex; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -83,54 +105,76 @@
       padding: 16px;
     }
     .card h2 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-size: 1rem;
       color: var(--gold);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .search-bar {
-      display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
     }
-    input[type="text"], input[type="url"], select {
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; }
+    .kpi .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    input, select, button.action {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      flex: 1;
-      min-width: 180px;
+      padding: 8px 11px;
+      font-size: 0.9rem;
     }
-    button {
+    button.action {
       background: var(--gold);
       color: #080c14;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
       font-weight: 700;
+      border: none;
       cursor: pointer;
-      font-size: 0.9rem;
     }
     button.secondary {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
+      font-weight: 600;
+      cursor: pointer;
     }
     button.tor-btn {
       background: var(--purple);
       color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .quick-links {
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .slider-group { display: grid; gap: 10px; }
+    .slider-item label {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
     }
+    input[type="range"] { width: 100%; padding: 0; accent-color: var(--gold); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--gold); font-size: 0.78rem; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .quick-links a {
       text-decoration: none;
       color: var(--text);
@@ -140,42 +184,30 @@
       border-radius: 8px;
       font-size: 0.82rem;
     }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    .kpi {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-    }
-    .kpi .label { color: var(--muted); font-size: 0.78rem; }
-    .kpi .value { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
-    .kpi .sub { font-size: 0.8rem; margin-top: 2px; color: var(--muted); }
-    .pos { color: var(--green); }
-    .neg { color: var(--red); }
-    .results-list {
-      margin-top: 12px;
-      display: grid;
-      gap: 8px;
-    }
     .result-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
+      margin-top: 8px;
     }
     .result-item a { color: var(--gold); font-weight: 700; text-decoration: none; }
-    .result-item p { margin: 4px 0 0; font-size: 0.88rem; color: var(--text); }
-    .small { font-size: 0.8rem; color: var(--muted); }
-    .config-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
+    .bar-bg {
+      height: 14px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      border-radius: 999px;
+      position: relative;
+      margin: 10px 0;
+    }
+    .bar-marker {
+      position: absolute;
+      top: -4px;
+      width: 6px;
+      height: 22px;
+      background: #fff;
+      border-radius: 3px;
+      transform: translateX(-50%);
+      box-shadow: 0 0 8px rgba(0,0,0,.8);
     }
     .log-box {
       background: var(--bg);
@@ -184,9 +216,24 @@
       padding: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.78rem;
-      max-height: 150px;
+      max-height: 160px;
       overflow-y: auto;
       color: #b7c6de;
+    }
+    .small { font-size: 0.8rem; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    @media print {
+      header, nav.tabs, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .kpi { border: 1px solid #ccc; background: #fff; color: #000; }
+      .tab-panel { display: flex !important; margin-bottom: 16px; }
     }
   </style>
 </head>
@@ -195,126 +242,301 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <span class="star">★</span> S.T.A.R. ORACLE — <span style="font-weight:400;color:var(--muted)">Live Data Terminal</span>
+      <span class="star">★</span> S.T.A.R. ORACLE <span style="font-weight:400;color:var(--muted);font-size:0.86rem;">| Datos Reales + Analítica Institucional</span>
     </div>
-    <div class="status-row">
+    <div class="controls">
       <span id="apiStatus" class="badge warn">Conectando APIs...</span>
-      <span id="torStatus" class="badge tor">Tor/Proxy: Sin puente local</span>
-      <select id="refreshInterval" style="padding:5px 8px;min-width:auto;font-size:0.8rem;">
+      <span id="torStatus" class="badge tor">Tor/Proxy: Sin puente</span>
+      <select id="refreshInterval" style="padding:5px 8px;font-size:0.8rem;">
         <option value="0">Manual</option>
         <option value="30000" selected>Cada 30s</option>
         <option value="60000">Cada 1m</option>
         <option value="300000">Cada 5m</option>
+        <option value="3600000">Cada 1h</option>
       </select>
-      <button onclick="fetchAllLiveData()" style="padding:6px 10px;font-size:0.8rem;">Actualizar Ahora</button>
+      <button class="action" onclick="fetchAllLiveData()" style="padding:6px 10px;font-size:0.8rem;">Actualizar</button>
     </div>
   </div>
+  <nav class="tabs">
+    <button class="active" onclick="openTab('oracle', this)">1. Oráculo S.T.A.R. en Vivo</button>
+    <button onclick="openTab('search', this)">2. Buscador Global & Tor</button>
+    <button onclick="openTab('whales', this)">3. Ballenas & Comunidad</button>
+    <button onclick="openTab('companies', this)">4. Empresas Estratégicas</button>
+    <button onclick="openTab('inflation', this)">5. Inflación & Poder Adquisitivo</button>
+    <button onclick="openTab('manual', this)">6. Manual de Uso</button>
+  </nav>
 </header>
 
 <main>
-  <!-- BUSCADOR GLOBAL MULTI-FUENTE -->
-  <section class="card">
-    <h2>
-      <span>Buscador Global (APIs Abiertas + Google + Tor)</span>
-      <span class="small">Consulta directa en vivo</span>
-    </h2>
-    <div class="search-bar">
-      <input id="searchInput" type="text" placeholder="Ej: Bitcoin, Nvidia, Reserva Federal, Venezuela inflación, petróleo..." />
-      <button onclick="runGlobalSearch()">Buscar en Fuentes Reales</button>
+  <!-- TAB 1: ORÁCULO S.T.A.R. -->
+  <section id="tab-oracle" class="tab-panel active">
+    <div class="card">
+      <h2>
+        <span>Telemetría de Mercado en Tiempo Real (APIs Públicas)</span>
+        <span id="lastUpdate" class="small">Última lectura: —</span>
+      </h2>
+      <div class="grid-4">
+        <div class="kpi">
+          <div class="label">Bitcoin (BTC / USD) — CoinGecko</div>
+          <div class="val" id="btcPrice">—</div>
+          <div class="sub" id="btcChange">24h: —</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Ethereum (ETH / USD) — CoinGecko</div>
+          <div class="val" id="ethPrice">—</div>
+          <div class="sub" id="ethChange">24h: —</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Fear & Greed — Alternative.me</div>
+          <div class="val" id="fngValue">—</div>
+          <div class="sub" id="fngClass">Clasificación: —</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Índice S.T.A.R. Dinámico (0–100)</div>
+          <div class="val" id="starScore" style="color:var(--gold)">—</div>
+          <div class="sub" id="starVerdict">Sincronizando...</div>
+        </div>
+      </div>
+      <p class="small" id="fxLine" style="margin:10px 0 0;">Divisas ECB (Frankfurter): cargando...</p>
     </div>
-    <div class="quick-links" id="quickSearchLinks">
-      <a href="#" onclick="openExternal('google', event)">Abrir en Google Noticias</a>
-      <a href="#" onclick="openExternal('google_web', event)">Abrir en Google Web</a>
-      <a href="#" onclick="openExternal('sec', event)">Buscar en SEC EDGAR</a>
-      <a href="#" onclick="openExternal('ddg_onion', event)">Abrir en DuckDuckGo (.onion / Tor)</a>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2><span>Ajuste Manual / Simulación de Escenario S.T.A.R.</span></h2>
+        <div class="slider-group">
+          <div class="slider-item">
+            <label><span>S — Sentimiento & Señal</span><strong id="lblS">50</strong></label>
+            <input type="range" id="rngS" min="0" max="100" value="50" oninput="renderRadar()" />
+          </div>
+          <div class="slider-item">
+            <label><span>T — Tracción Macro & Técnica</span><strong id="lblT">50</strong></label>
+            <input type="range" id="rngT" min="0" max="100" value="50" oninput="renderRadar()" />
+          </div>
+          <div class="slider-item">
+            <label><span>A — Autoridad de la Fuente</span><strong id="lblA">80</strong></label>
+            <input type="range" id="rngA" min="0" max="100" value="80" oninput="renderRadar()" />
+          </div>
+          <div class="slider-item">
+            <label><span>R — Riesgo Estructural (Menor = Mejor)</span><strong id="lblR">45</strong></label>
+            <input type="range" id="rngR" min="0" max="100" value="45" oninput="renderRadar()" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <button class="action" onclick="exportReportJSON()">Exportar JSON</button>
+          <button class="secondary" onclick="copyReportText()">Copiar para WhatsApp</button>
+          <button class="secondary" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+        <h2 style="width:100%;"><span>Radar S.T.A.R.</span></h2>
+        <svg id="radarSvg" width="260" height="240" viewBox="0 0 260 240"></svg>
+        <div id="radarVerdict" class="small" style="text-align:center;margin-top:6px;"></div>
+      </div>
     </div>
-    <div id="searchResults" class="results-list"></div>
+
+    <div class="card">
+      <h2><span>Registro de Conexiones en Vivo (Live API Log)</span></h2>
+      <div id="apiLog" class="log-box">Iniciando terminal unificada S.T.A.R...</div>
+    </div>
   </section>
 
-  <!-- TELEMETRÍA EN VIVO -->
-  <section class="card">
-    <h2>
-      <span>Mercado en Vivo & Cálculo Automático S.T.A.R.</span>
-      <span id="lastUpdate" class="small">Última lectura: —</span>
-    </h2>
-    <div class="grid-4">
-      <div class="kpi">
-        <div class="label">Bitcoin (BTC / USD) — CoinGecko</div>
-        <div class="value" id="btcPrice">—</div>
-        <div class="sub" id="btcChange">24h: —</div>
+  <!-- TAB 2: BUSCADOR GLOBAL & TOR -->
+  <section id="tab-search" class="tab-panel">
+    <div class="card">
+      <h2><span>Buscador Global Multi-Fuente (APIs Abiertas + Google + SEC + Tor)</span></h2>
+      <div class="row">
+        <input id="searchInput" type="text" placeholder="Ej: Bitcoin, Nvidia, Reserva Federal, Venezuela inflación, oro..." style="flex:1;min-width:220px;" />
+        <button class="action" onclick="runGlobalSearch()">Buscar en Fuentes Reales</button>
       </div>
-      <div class="kpi">
-        <div class="label">Ethereum (ETH / USD) — CoinGecko</div>
-        <div class="value" id="ethPrice">—</div>
-        <div class="sub" id="ethChange">24h: —</div>
+      <div class="quick-links">
+        <a href="#" onclick="openExternal('google', event)">Google Noticias ↗</a>
+        <a href="#" onclick="openExternal('google_web', event)">Google Web ↗</a>
+        <a href="#" onclick="openExternal('sec', event)">SEC EDGAR ↗</a>
+        <a href="#" onclick="openExternal('ddg_onion', event)">DuckDuckGo (.onion / Tor) ↗</a>
       </div>
-      <div class="kpi">
-        <div class="label">Sentimiento Cripto — Alternative.me</div>
-        <div class="value" id="fngValue">—</div>
-        <div class="sub" id="fngClass">Clasificación: —</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Índice S.T.A.R. Dinámico (0-100)</div>
-        <div class="value" id="starScore" style="color:var(--gold)">—</div>
-        <div class="sub" id="starVerdict">Calculando...</div>
-      </div>
+      <div id="searchResults"></div>
     </div>
-    <p class="small" style="margin-top:10px;" id="fxLine">Divisas ECB (Frankfurter): cargando...</p>
-  </section>
 
-  <!-- PUENTE TOR / PROXY LOCAL -->
-  <section class="card">
-    <h2><span>Puente de Red Tor (Cebolla) & Proxy Local</span></h2>
-    <p class="small" style="margin:0 0 8px;">
-      Los navegadores estándar bloquean conexiones directas a direcciones <code>.onion</code> y a Google por CORS. 
-      Si ejecutas un proxy HTTP local (por ejemplo, en <strong>Termux</strong> con <code>tor</code> + puente HTTP/Flask en tu propio teléfono o PC), coloca su URL aquí para enrutar búsquedas externas.
-    </p>
-    <div class="config-row">
-      <input id="proxyUrl" type="url" placeholder="Ej: http://127.0.0.1:8080/fetch?url=" />
-      <button class="tor-btn" onclick="saveProxy()">Guardar Puente</button>
-      <button class="secondary" onclick="clearProxy()">Desactivar</button>
+    <div class="card">
+      <h2><span>Puente de Red Tor (Cebolla) & Proxy Local</span></h2>
+      <p class="small" style="margin-top:0;">
+        Por seguridad de los navegadores estándar, las direcciones <code>.onion</code> y el scraping directo de Google requieren un <strong>proxy HTTP local</strong> (ej. en Termux con <code>tor</code> + servidor Flask en <code>127.0.0.1:8080</code>) o abrir el enlace en <strong>Tor Browser</strong>.
+      </p>
+      <div class="row">
+        <input id="proxyUrl" type="url" placeholder="Ej: http://127.0.0.1:8080/fetch?url=" style="flex:1;min-width:220px;" />
+        <button class="tor-btn" onclick="saveProxy()">Guardar Puente</button>
+        <button class="secondary" onclick="clearProxy()">Desactivar</button>
+      </div>
     </div>
   </section>
 
-  <!-- REGISTRO TÉCNICO DE CONEXIONES -->
-  <section class="card">
-    <h2><span>Registro de Absorción de Datos (Live API Log)</span></h2>
-    <div id="apiLog" class="log-box">Iniciando terminal S.T.A.R...</div>
+<!-- TAB 3: BALLENAS & COMUNIDAD -->
+  <section id="tab-whales" class="tab-panel">
+    <div class="card">
+      <h2><span>Sentimiento de Comunidad (Alimentado por Alternative.me)</span></h2>
+      <div class="bar-bg"><div id="communityMarker" class="bar-marker" style="left:50%;"></div></div>
+      <div class="row" style="justify-content:space-between;font-size:0.8rem;color:var(--muted);">
+        <span>0 · Pánico Extremo (Señal contraria alcista)</span>
+        <span id="communityLabel" style="color:var(--gold);font-weight:700;">50 · Neutral</span>
+        <span>100 · Euforia Extrema (Cautela)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>Registro Persistente de Movimientos de Ballenas</span></h2>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="whaleAsset" type="text" placeholder="Activo (Ej: BTC, ETH, NVDA)" style="max-width:140px;" />
+        <input id="whaleAmount" type="text" placeholder="Monto (Ej: 1,200 BTC / $55M)" style="max-width:200px;" />
+        <select id="whaleType">
+          <option value="Acumulación">Acumulación (Salida Exchange)</option>
+          <option value="Venta / Depósito">Venta / Depósito Exchange</option>
+          <option value="Flujo ETF">Flujo ETF Institucional</option>
+        </select>
+        <button class="action" onclick="addWhaleAlert()">Registrar Alerta</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Activo</th><th>Monto</th><th>Tipo</th><th>Acción</th></tr></thead>
+          <tbody id="whaleTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: EMPRESAS ESTRATÉGICAS -->
+  <section id="tab-companies" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>Empresas & Sectores Estratégicos Globales / Venezuela</span>
+        <input id="compFilter" type="text" placeholder="Filtrar empresa o sector..." oninput="renderCompanies()" style="max-width:260px;" />
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Empresa / Activo</th><th>Sector</th><th>Foco Estratégico</th><th>Impacto Clave</th></tr></thead>
+          <tbody id="companyTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: INFLACIÓN & PODER ADQUISITIVO -->
+  <section id="tab-inflation" class="tab-panel">
+    <div class="card">
+      <h2><span>Calculadora de Inflación & Poder Adquisitivo</span></h2>
+      <div class="row" style="margin-bottom:12px;">
+        <label class="small">País / Región:
+          <select id="infCountry" onchange="calcInflation()">
+            <option value="GLOBAL">Global (3.2% anual ref.)</option>
+            <option value="USA">Estados Unidos (2.7% anual ref.)</option>
+            <option value="EUR">Eurozona (2.3% anual ref.)</option>
+            <option value="VEN">Venezuela (Estimado editable)</option>
+            <option value="COL">Colombia (5.2% anual ref.)</option>
+            <option value="BRA">Brasil (4.6% anual ref.)</option>
+            <option value="MEX">México (4.2% anual ref.)</option>
+          </select>
+        </label>
+        <label class="small">Monto (USD):
+          <input id="infAmount" type="number" value="1000" min="1" oninput="calcInflation()" style="width:120px;" />
+        </label>
+        <label class="small">Horizonte:
+          <input id="infQty" type="number" value="1" min="1" oninput="calcInflation()" style="width:80px;" />
+          <select id="infUnit" onchange="calcInflation()">
+            <option value="days">Días</option>
+            <option value="weeks">Semanas</option>
+            <option value="months">Meses</option>
+            <option value="years" selected>Años</option>
+          </select>
+        </label>
+        <label class="small">Tasa Anual (%):
+          <input id="infRate" type="number" step="0.1" value="3.2" oninput="calcInflationCustom()" style="width:90px;" />
+        </label>
+      </div>
+      <div class="grid-2">
+        <div class="kpi">
+          <div class="label">Valor Real Estimado (Poder de Compra)</div>
+          <div class="val" id="infRealVal" style="color:var(--gold)">—</div>
+          <div class="sub" id="infLossSub">—</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Monto Nominal Necesario para Igualar Hoy</div>
+          <div class="val" id="infNeeded">—</div>
+          <div class="sub">Ajustado por interés compuesto de inflación</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <svg id="infChart" width="100%" height="180" viewBox="0 0 600 180" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;"></svg>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button class="secondary" onclick="exportInfCSV()">Exportar CSV</button>
+        <button class="secondary" onclick="window.print()">Exportar PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: MANUAL DE USO -->
+  <section id="tab-manual" class="tab-panel">
+    <div class="card">
+      <h2><span>Manual de Uso — Terminal S.T.A.R. Oracle</span></h2>
+      <ul>
+        <li><strong>Datos Reales en Vivo:</strong> Al abrir el archivo, se conecta automáticamente a <em>CoinGecko</em> (precios BTC/ETH), <em>Alternative.me</em> (sentimiento cripto) y <em>Frankfurter ECB</em> (divisas USD/EUR/BRL/MXN). El indicador superior muestra si la lectura es <code>LIVE API</code>.</li>
+        <li><strong>Dimensiones S.T.A.R.:</strong>
+          <strong>S</strong> (Sentimiento/Señal real),
+          <strong>T</strong> (Tracción de mercado en 24h),
+          <strong>A</strong> (Autoridad y disponibilidad de fuentes),
+          <strong>R</strong> (Riesgo estructural; a menor valor, mejor puntuación compuesta).</li>
+        <li><strong>Buscador Global & Tor:</strong> Consulta extractos directos vía API abierta de Wikipedia y ofrece accesos rápidos a Google Noticias, Google Web, SEC EDGAR y DuckDuckGo en red Tor (<code>.onion</code>).</li>
+        <li><strong>Ballenas & Comunidad:</strong> Permite registrar alertas propias (guardadas en tu navegador con <code>localStorage</code>) y compara con el sentimiento diario real del mercado.</li>
+        <li><strong>Empresas Estratégicas & Inflación:</strong> Directorio filtrable de sectores clave (tecnología, IA, consumo, energía y empresas en Venezuela) más calculadora compuesta de pérdida de poder adquisitivo exportable a CSV/PDF.</li>
+      </ul>
+    </div>
   </section>
 </main>
 
 <script>
   let timerId = null;
 
+  const COMPANIES = [
+    { name: 'Apple', sector: 'Tecnología / Telefonía', focus: 'Ecosistema iOS, servicios, IA en dispositivo', impact: 'Alta capitalización y flujo de caja global' },
+    { name: 'Nvidia', sector: 'IA / Semiconductores', focus: 'GPUs para centros de datos e IA generativa', impact: 'Termómetro directo del ciclo de IA' },
+    { name: 'Google (Alphabet)', sector: 'IA / Publicidad / Nube', focus: 'Búsqueda, Gemini, YouTube, Cloud', impact: 'Dominio en datos e infraestructura IA' },
+    { name: 'Samsung', sector: 'Tecnología / Hardware', focus: 'Memorias, pantallas, smartphones', impact: 'Cadena global de suministro electrónico' },
+    { name: 'X / Meta / TikTok', sector: 'Redes Sociales', focus: 'Atención, publicidad y distribución viral', impact: 'Acelerador de sentimiento minorista' },
+    { name: 'Coca-Cola / Colgate', sector: 'Consumo Masivo', focus: 'Alimentos y cuidado personal', impact: 'Defensivas ante inflación moderada' },
+    { name: 'ExxonMobil / Aramco', sector: 'Energía / Petróleo', focus: 'Crudo, refinación y transición energética', impact: 'Base de costos de transporte e inflación' },
+    { name: 'Oro / Diamantes', sector: 'Commodities / Lujo', focus: 'Refugio de valor y reservas', impact: 'Cobertura ante devaluación monetaria' },
+    { name: 'Empresas Polar', sector: 'Venezuela / Alimentos', focus: 'Distribución masiva y agroindustria', impact: 'Referente de consumo nacional' },
+    { name: 'Banesco / PDVSA / Cantv', sector: 'Venezuela / Banca y Energía', focus: 'Pagos, exportaciones y telecom', impact: 'Pulso económico e infraestructura local' }
+  ];
+
+  const INF_RATES = { GLOBAL: 3.2, USA: 2.7, EUR: 2.3, VEN: 45.0, COL: 5.2, BRA: 4.6, MEX: 4.2 };
+
   function log(msg) {
     const box = document.getElementById('apiLog');
-    const time = new Date().toLocaleTimeString();
-    box.innerHTML = `[${time}] ${msg}<br>` + box.innerHTML;
+    const t = new Date().toLocaleTimeString();
+    box.innerHTML = `[${t}] ${msg}<br>` + box.innerHTML;
   }
 
-  function getProxy() {
-    return localStorage.getItem('star_tor_proxy') || '';
+  function openTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
   }
 
+  function getProxy() { return localStorage.getItem('star_tor_proxy') || ''; }
   function updateTorBadge() {
-    const badge = document.getElementById('torStatus');
     const p = getProxy();
-    if (p) {
-      badge.textContent = 'Tor/Proxy: Configurado';
-      document.getElementById('proxyUrl').value = p;
-    } else {
-      badge.textContent = 'Tor/Proxy: Sin puente local';
-    }
+    document.getElementById('torStatus').textContent = p ? 'Tor/Proxy: Configurado' : 'Tor/Proxy: Sin puente';
+    if (p) document.getElementById('proxyUrl').value = p;
   }
-
   function saveProxy() {
-    const val = document.getElementById('proxyUrl').value.trim();
-    if (!val) return;
-    localStorage.setItem('star_tor_proxy', val);
+    const v = document.getElementById('proxyUrl').value.trim();
+    if (!v) return;
+    localStorage.setItem('star_tor_proxy', v);
     updateTorBadge();
-    log(`Puente Tor/Proxy guardado: ${val}`);
+    log(`Puente Tor/Proxy guardado: ${v}`);
   }
-
   function clearProxy() {
     localStorage.removeItem('star_tor_proxy');
     document.getElementById('proxyUrl').value = '';
@@ -323,129 +545,260 @@
   }
 
   async function fetchAllLiveData() {
-    const statusBadge = document.getElementById('apiStatus');
-    statusBadge.className = 'badge warn';
-    statusBadge.textContent = 'Sincronizando...';
+    const status = document.getElementById('apiStatus');
+    status.className = 'badge warn';
+    status.textContent = 'Sincronizando...';
 
     let okCount = 0;
     let btc24h = 0;
     let fngNum = 50;
 
-    // 1. CoinGecko API (Precios reales BTC y ETH)
     try {
-      const cgRes = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
-      if (!cgRes.ok) throw new Error('HTTP ' + cgRes.status);
-      const cg = await cgRes.json();
-
-      const btc = cg.bitcoin.usd;
-      btc24h = cg.bitcoin.usd_24h_change || 0;
-      const eth = cg.ethereum.usd;
-      const eth24h = cg.ethereum.usd_24h_change || 0;
+      const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
+      const d = await r.json();
+      const btc = d.bitcoin.usd;
+      btc24h = d.bitcoin.usd_24h_change || 0;
+      const eth = d.ethereum.usd;
+      const eth24h = d.ethereum.usd_24h_change || 0;
 
       document.getElementById('btcPrice').textContent = '$' + btc.toLocaleString('en-US', {maximumFractionDigits: 0});
       document.getElementById('btcChange').innerHTML = `24h: <span class="${btc24h >= 0 ? 'pos' : 'neg'}">${btc24h >= 0 ? '+' : ''}${btc24h.toFixed(2)}%</span>`;
-
       document.getElementById('ethPrice').textContent = '$' + eth.toLocaleString('en-US', {maximumFractionDigits: 0});
       document.getElementById('ethChange').innerHTML = `24h: <span class="${eth24h >= 0 ? 'pos' : 'neg'}">${eth24h >= 0 ? '+' : ''}${eth24h.toFixed(2)}%</span>`;
-
       okCount++;
-      log(`CoinGecko OK → BTC $${btc.toFixed(0)} (${btc24h.toFixed(2)}%) | ETH $${eth.toFixed(0)}`);
-    } catch (e) {
-      log(`CoinGecko error: ${e.message}`);
-    }
+      log(`CoinGecko OK → BTC $${btc.toFixed(0)} | ETH $${eth.toFixed(0)}`);
+    } catch (e) { log('CoinGecko error: ' + e.message); }
 
-    // 2. Alternative.me Fear & Greed (Sentimiento real)
     try {
-      const fngRes = await fetch('https://api.alternative.me/fng/?limit=1');
-      if (!fngRes.ok) throw new Error('HTTP ' + fngRes.status);
-      const fngData = await fngRes.json();
-      const item = fngData.data[0];
-      fngNum = parseInt(item.value, 10);
-
+      const r = await fetch('https://api.alternative.me/fng/?limit=1');
+      const d = await r.json();
+      fngNum = parseInt(d.data[0].value, 10);
+      const cls = d.data[0].value_classification;
       document.getElementById('fngValue').textContent = `${fngNum} / 100`;
-      document.getElementById('fngClass').textContent = `Clasificación: ${item.value_classification}`;
+      document.getElementById('fngClass').textContent = `Clasificación: ${cls}`;
+      document.getElementById('communityMarker').style.left = `${fngNum}%`;
+      document.getElementById('communityLabel').textContent = `${fngNum} · ${cls}`;
       okCount++;
-      log(`Alternative.me OK → Fear & Greed: ${fngNum} (${item.value_classification})`);
-    } catch (e) {
-      log(`Alternative.me error: ${e.message}`);
-    }
+      log(`Alternative.me OK → ${fngNum} (${cls})`);
+    } catch (e) { log('Alternative.me error: ' + e.message); }
 
-    // 3. Frankfurter API (Divisas ECB)
     try {
-      const fxRes = await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,BRL,MXN');
-      if (!fxRes.ok) throw new Error('HTTP ' + fxRes.status);
-      const fx = await fxRes.json();
-      document.getElementById('fxLine').textContent =
-        `Divisas ECB reales (${fx.date}): 1 USD = ${fx.rates.EUR} EUR · ${fx.rates.BRL} BRL · ${fx.rates.MXN} MXN`;
+      const r = await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,BRL,MXN');
+      const fx = await r.json();
+      document.getElementById('fxLine').textContent = `Divisas ECB reales (${fx.date}): 1 USD = ${fx.rates.EUR} EUR · ${fx.rates.BRL} BRL · ${fx.rates.MXN} MXN`;
       okCount++;
       log(`Frankfurter FX OK (${fx.date})`);
-    } catch (e) {
-      log(`Frankfurter FX error: ${e.message}`);
-    }
+    } catch (e) { log('Frankfurter FX error: ' + e.message); }
 
-    // Cálculo dinámico del índice S.T.A.R. con datos absorbidos
-    const S = fngNum; // Sentimiento real
-    const T = Math.max(10, Math.min(95, 50 + (btc24h * 4))); // Tracción reciente
-    const A = okCount === 3 ? 90 : (okCount * 30); // Autoridad / calidad de fuentes conectadas
-    const R = Math.max(15, Math.min(90, 55 - (btc24h * 2.5))); // Riesgo inverso a la estabilidad
-    const starIndex = Math.round((S * 0.25) + (T * 0.25) + (A * 0.25) + ((100 - R) * 0.25));
+    const S = fngNum;
+    const T = Math.round(Math.max(10, Math.min(95, 50 + (btc24h * 4))));
+    const A = okCount === 3 ? 90 : (okCount * 30);
+    const R = Math.round(Math.max(15, Math.min(90, 55 - (btc24h * 2.5))));
 
-    document.getElementById('starScore').textContent = `${starIndex} / 100`;
-    let verdict = 'Neutral / Observación';
-    if (starIndex >= 68) verdict = 'Tracción Favorable (Riesgo Controlado)';
-    else if (starIndex <= 40) verdict = 'Modo Defensivo (Alta Cautela)';
-    document.getElementById('starVerdict').textContent = verdict;
+    document.getElementById('rngS').value = S;
+    document.getElementById('rngT').value = T;
+    document.getElementById('rngA').value = A;
+    document.getElementById('rngR').value = R;
+    renderRadar();
 
+    const star = Math.round((S + T + A + (100 - R)) / 4);
+    document.getElementById('starScore').textContent = `${star} / 100`;
+    document.getElementById('starVerdict').textContent = star >= 68 ? 'Tracción Favorable' : (star <= 40 ? 'Modo Defensivo' : 'Neutral / Observación');
     document.getElementById('lastUpdate').textContent = 'Última lectura: ' + new Date().toLocaleTimeString();
 
-    if (okCount > 0) {
-      statusBadge.className = 'badge live';
-      statusBadge.textContent = `LIVE API (${okCount}/3 activas)`;
-    } else {
-      statusBadge.className = 'badge warn';
-      statusBadge.textContent = 'Sin conexión a APIs';
-    }
+    status.className = okCount > 0 ? 'badge live' : 'badge warn';
+    status.textContent = okCount > 0 ? `LIVE API (${okCount}/3)` : 'Sin conexión';
   }
 
-async function runGlobalSearch() {
+  function renderRadar() {
+    const S = +document.getElementById('rngS').value;
+    const T = +document.getElementById('rngT').value;
+    const A = +document.getElementById('rngA').value;
+    const R = +document.getElementById('rngR').value;
+    document.getElementById('lblS').textContent = S;
+    document.getElementById('lblT').textContent = T;
+    document.getElementById('lblA').textContent = A;
+    document.getElementById('lblR').textContent = R;
+
+    const invR = 100 - R;
+    const cx = 130, cy = 120, maxR = 85;
+    const pts = [
+      [cx, cy - (S / 100) * maxR],
+      [cx + (T / 100) * maxR, cy],
+      [cx, cy + (A / 100) * maxR],
+      [cx - (invR / 100) * maxR, cy]
+    ];
+    const poly = pts.map(p => p.join(',')).join(' ');
+    document.getElementById('radarSvg').innerHTML = `
+      <polygon points="${cx},${cy-maxR} ${cx+maxR},${cy} ${cx},${cy+maxR} ${cx-maxR},${cy}" fill="none" stroke="#24324d" stroke-width="1"/>
+      <polygon points="${cx},${cy-maxR/2} ${cx+maxR/2},${cy} ${cx},${cy+maxR/2} ${cx-maxR/2},${cy}" fill="none" stroke="#24324d" stroke-dasharray="3,3"/>
+      <line x1="${cx}" y1="${cy-maxR}" x2="${cx}" y2="${cy+maxR}" stroke="#24324d"/>
+      <line x1="${cx-maxR}" y1="${cy}" x2="${cx+maxR}" y2="${cy}" stroke="#24324d"/>
+      <polygon points="${poly}" fill="rgba(245,176,65,0.28)" stroke="#f5b041" stroke-width="2"/>
+      <text x="${cx}" y="22" text-anchor="middle" fill="#e8eef7" font-size="11">S (${S})</text>
+      <text x="${cx+maxR+18}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">T (${T})</text>
+      <text x="${cx}" y="${cy+maxR+18}" text-anchor="middle" fill="#e8eef7" font-size="11">A (${A})</text>
+      <text x="${cx-maxR-22}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">100-R</text>
+    `;
+    const score = Math.round((S + T + A + invR) / 4);
+    document.getElementById('radarVerdict').textContent = `Índice compuesto ajustado por riesgo: ${score}/100`;
+  }
+
+  async function runGlobalSearch() {
     const q = document.getElementById('searchInput').value.trim();
     const out = document.getElementById('searchResults');
     if (!q) return;
-    out.innerHTML = '<div class="small">Consultando fuentes públicas en tiempo real...</div>';
-    log(`Buscando: "${q}"`);
-
+    out.innerHTML = '<div class="small" style="margin-top:8px;">Consultando Wikipedia API en vivo...</div>';
     try {
-      // Consulta real a Wikipedia en español (CORS abierto)
-      const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=4`;
+      const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&utf8=&format=json&origin=*&srlimit=5`;
       const res = await fetch(url);
       const data = await res.json();
       const hits = (data.query && data.query.search) || [];
-
       if (!hits.length) {
-        out.innerHTML = `<div class="result-item"><p>No se encontraron extractos directos. Usa los enlaces superiores para abrir <strong>Google</strong>, <strong>SEC</strong> o <strong>Tor (.onion)</strong>.</p></div>`;
+        out.innerHTML = '<div class="result-item">Sin extractos directos. Usa Google, SEC o DuckDuckGo (.onion) arriba.</div>';
         return;
       }
-
       out.innerHTML = hits.map(h => `
         <div class="result-item">
           <a href="https://es.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g,'_'))}" target="_blank" rel="noopener">${h.title} ↗</a>
-          <p>${h.snippet}...</p>
+          <p style="margin:4px 0 0;font-size:0.86rem;">${h.snippet}...</p>
         </div>
       `).join('');
       log(`Buscador OK → ${hits.length} resultados para "${q}"`);
     } catch (e) {
-      out.innerHTML = `<div class="result-item"><p class="neg">Error consultando API abierta: ${e.message}</p></div>`;
+      out.innerHTML = `<div class="result-item neg">Error de búsqueda: ${e.message}</div>`;
     }
   }
 
-  function openExternal(type, ev) {
+function openExternal(type, ev) {
     ev.preventDefault();
     const q = encodeURIComponent(document.getElementById('searchInput').value.trim() || 'Bitcoin Nvidia Reserva Federal');
-    let target = `https://www.google.com/search?q=${q}`;
-    if (type === 'google') target = `https://news.google.com/search?q=${q}&hl=es-419&gl=US&ceid=US:es-419`;
-    if (type === 'sec') target = `https://www.sec.gov/edgar/search/#/q=${q}`;
-    if (type === 'ddg_onion') target = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${q}`;
-    window.open(target, '_blank', 'noopener');
+    let url = `https://www.google.com/search?q=${q}`;
+    if (type === 'google') url = `https://news.google.com/search?q=${q}&hl=es-419&gl=US&ceid=US:es-419`;
+    if (type === 'sec') url = `https://www.sec.gov/edgar/search/#/q=${q}`;
+    if (type === 'ddg_onion') url = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${q}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  function getWhales() { return JSON.parse(localStorage.getItem('star_whales') || '[]'); }
+  function renderWhales() {
+    const list = getWhales();
+    const tb = document.getElementById('whaleTable');
+    if (!list.length) {
+      tb.innerHTML = '<tr><td colspan="5" class="small">Sin alertas registradas aún.</td></tr>';
+      return;
+    }
+    tb.innerHTML = list.map((w, i) => `
+      <tr>
+        <td>${w.date}</td>
+        <td><strong>${w.asset}</strong></td>
+        <td>${w.amount}</td>
+        <td><span class="pill">${w.type}</span></td>
+        <td><button class="secondary" style="padding:3px 8px;font-size:0.75rem;" onclick="delWhale(${i})">Borrar</button></td>
+      </tr>
+    `).join('');
+  }
+  function addWhaleAlert() {
+    const asset = document.getElementById('whaleAsset').value.trim().toUpperCase();
+    const amount = document.getElementById('whaleAmount').value.trim();
+    const type = document.getElementById('whaleType').value;
+    if (!asset || !amount) return;
+    const list = getWhales();
+    list.unshift({ date: new Date().toLocaleString(), asset, amount, type });
+    localStorage.setItem('star_whales', JSON.stringify(list));
+    document.getElementById('whaleAsset').value = '';
+    document.getElementById('whaleAmount').value = '';
+    renderWhales();
+  }
+  function delWhale(i) {
+    const list = getWhales();
+    list.splice(i, 1);
+    localStorage.setItem('star_whales', JSON.stringify(list));
+    renderWhales();
+  }
+
+  function renderCompanies() {
+    const q = (document.getElementById('compFilter').value || '').toLowerCase();
+    const rows = COMPANIES.filter(c => (c.name + c.sector + c.focus).toLowerCase().includes(q));
+    document.getElementById('companyTable').innerHTML = rows.map(c => `
+      <tr>
+        <td><strong>${c.name}</strong></td>
+        <td><span class="pill">${c.sector}</span></td>
+        <td>${c.focus}</td>
+        <td>${c.impact}</td>
+      </tr>
+    `).join('');
+  }
+
+  function calcInflation() {
+    const c = document.getElementById('infCountry').value;
+    document.getElementById('infRate').value = INF_RATES[c] ?? 3.2;
+    calcInflationCustom();
+  }
+  function calcInflationCustom() {
+    const amount = parseFloat(document.getElementById('infAmount').value) || 0;
+    const qty = parseFloat(document.getElementById('infQty').value) || 1;
+    const unit = document.getElementById('infUnit').value;
+    const rate = (parseFloat(document.getElementById('infRate').value) || 0) / 100;
+    let years = qty;
+    if (unit === 'days') years = qty / 365;
+    if (unit === 'weeks') years = qty / 52;
+    if (unit === 'months') years = qty / 12;
+
+    const realVal = amount / Math.pow(1 + rate, years);
+    const needed = amount * Math.pow(1 + rate, years);
+    const lossPct = amount > 0 ? ((1 - realVal / amount) * 100) : 0;
+
+    document.getElementById('infRealVal').textContent = '$' + realVal.toFixed(2);
+    document.getElementById('infLossSub').textContent = `Pérdida real estimada: -${lossPct.toFixed(2)}%`;
+    document.getElementById('infNeeded').textContent = '$' + needed.toFixed(2);
+
+    // SVG Chart
+    const svg = document.getElementById('infChart');
+    const steps = 10;
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const y = (years * i) / steps;
+      const val = amount / Math.pow(1 + rate, y);
+      const x = 30 + (i * 540) / steps;
+      const py = 155 - ((val / (amount || 1)) * 125);
+      pts.push(`${x.toFixed(1)},${py.toFixed(1)}`);
+    }
+    svg.innerHTML = `
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#f5b041" stroke-width="3"/>
+      <text x="30" y="20" fill="#8ea0be" font-size="11">Curva de poder adquisitivo (Base: $${amount})</text>
+    `;
+  }
+
+  function exportInfCSV() {
+    const c = document.getElementById('infCountry').value;
+    const csv = `Pais,MontoUSD,RealUSD,NecesarioUSD\n${c},${document.getElementById('infAmount').value},${document.getElementById('infRealVal').textContent},${document.getElementById('infNeeded').textContent}`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+    a.download = `inflacion_star_${c}.csv`;
+    a.click();
+  }
+
+  function exportReportJSON() {
+    const payload = {
+      timestamp: new Date().toISOString(),
+      btc: document.getElementById('btcPrice').textContent,
+      eth: document.getElementById('ethPrice').textContent,
+      starScore: document.getElementById('starScore').textContent,
+      S: +document.getElementById('rngS').value,
+      T: +document.getElementById('rngT').value,
+      A: +document.getElementById('rngA').value,
+      R: +document.getElementById('rngR').value
+    };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'}));
+    a.download = 'star_oracle_report.json';
+    a.click();
+  }
+
+  function copyReportText() {
+    const txt = `★ S.T.A.R. Oracle\nBTC: ${document.getElementById('btcPrice').textContent}\nETH: ${document.getElementById('ethPrice').textContent}\nÍndice S.T.A.R.: ${document.getElementById('starScore').textContent} (${document.getElementById('starVerdict').textContent})`;
+    navigator.clipboard.writeText(txt).then(() => log('Resumen copiado al portapapeles para WhatsApp.'));
   }
 
   function scheduleRefresh() {
@@ -453,13 +806,14 @@ async function runGlobalSearch() {
     const ms = parseInt(document.getElementById('refreshInterval').value, 10);
     if (ms > 0) timerId = setInterval(fetchAllLiveData, ms);
   }
-
   document.getElementById('refreshInterval').addEventListener('change', scheduleRefresh);
-  document.getElementById('searchInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') runGlobalSearch();
-  });
+  document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key === 'Enter') runGlobalSearch(); });
 
   updateTorBadge();
+  renderCompanies();
+  renderWhales();
+  calcInflation();
+  renderRadar();
   fetchAllLiveData();
   scheduleRefresh();
 </script>
