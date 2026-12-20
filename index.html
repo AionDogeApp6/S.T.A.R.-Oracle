@@ -13,7 +13,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
     header { position: sticky; top: 0; z-index: 20; background: #0b111d; border-bottom: 1px solid var(--border); padding: 12px 16px; }
-    .top { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+    .top { max-width: 1340px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
     .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
     .brand span { color: var(--gold); }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; }
@@ -21,10 +21,10 @@
     .live { color: var(--green); border-color: rgba(46,204,113,.45); }
     .warn { color: var(--gold); border-color: rgba(245,176,65,.45); }
     .err { color: var(--red); border-color: rgba(231,76,60,.45); }
-    nav { max-width: 1320px; margin: 10px auto 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    nav { max-width: 1340px; margin: 10px auto 0; display: flex; flex-wrap: wrap; gap: 6px; }
     nav button { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
     nav button.active { background: var(--gold); color: #080c14; border-color: var(--gold); }
-    main { max-width: 1320px; margin: 16px auto 48px; padding: 0 16px; }
+    main { max-width: 1340px; margin: 16px auto 48px; padding: 0 16px; }
     .panel { display: none; flex-direction: column; gap: 14px; }
     .panel.active { display: flex; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
@@ -39,14 +39,13 @@
     input, select, textarea, button.btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 0.9rem; }
     button.btn { background: var(--gold); color: #080c14; font-weight: 700; border: none; cursor: pointer; }
     button.btn.sec { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
-    button.btn.tor { background: var(--purple); color: #fff; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--gold); font-size: 0.76rem; text-transform: uppercase; }
     .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; background: var(--panel-2); border: 1px solid var(--border); }
     .pos { color: var(--green); } .neg { color: var(--red); } .small { font-size: 0.8rem; color: var(--muted); }
-    .log { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.77rem; max-height: 170px; overflow-y: auto; white-space: pre-wrap; }
+    .log { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.77rem; max-height: 190px; overflow-y: auto; white-space: pre-wrap; }
     .links a { display: inline-block; margin: 6px 6px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.82rem; }
     .item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
     .item a { color: var(--gold); font-weight: 700; text-decoration: none; }
@@ -62,7 +61,8 @@
       <span id="clockNode" class="badge">—</span>
       <span id="apiBadge" class="badge warn">Iniciando</span>
       <span id="fxBadge" class="badge">FX: —</span>
-      <select id="uiTf">
+      <span id="ttlBadge" class="badge">TTL: —</span>
+      <select id="uiTf" aria-label="Intervalo visual">
         <option value="1">1s (reloj)</option>
         <option value="60">1m</option>
         <option value="3600">1h</option>
@@ -70,19 +70,19 @@
         <option value="2592000">1M</option>
         <option value="31536000">1A</option>
       </select>
-      <button class="btn" id="btnForceSync" style="padding:6px 10px;font-size:0.8rem;">Sincronizar</button>
+      <button class="btn" id="btnForceSync" type="button" style="padding:6px 10px;font-size:0.8rem;">Sincronizar</button>
     </div>
   </div>
   <nav id="tabs">
-    <button class="active" data-tab="oracle">Oráculo S.T.A.R.</button>
-    <button data-tab="usd">Dólar / BCV / FX</button>
-    <button data-tab="calc">Calculadora</button>
-    <button data-tab="search">Buscador & Tor</button>
-    <button data-tab="issuers">Emisores & BVC</button>
-    <button data-tab="journal">Bitácora & Alertas</button>
-    <button data-tab="whales">Ballenas</button>
-    <button data-tab="inflation">Inflación</button>
-    <button data-tab="manual">Manual</button>
+    <button class="active" data-tab="oracle" type="button">Oráculo S.T.A.R.</button>
+    <button data-tab="usd" type="button">Dólar / BCV / FX</button>
+    <button data-tab="calc" type="button">Calculadora</button>
+    <button data-tab="search" type="button">Buscador &amp; Tor</button>
+    <button data-tab="issuers" type="button">Emisores &amp; BVC</button>
+    <button data-tab="journal" type="button">Bitácora &amp; Alertas</button>
+    <button data-tab="whales" type="button">Ballenas</button>
+    <button data-tab="inflation" type="button">Inflación</button>
+    <button data-tab="manual" type="button">Manual</button>
   </nav>
 </header>
 
@@ -94,7 +94,7 @@
       <div class="grid-4">
         <div class="kpi"><div class="k">BTC / USD (CoinGecko)</div><div class="v" id="btcVal">—</div><div class="s" id="btcChg">24h: —</div></div>
         <div class="kpi"><div class="k">ETH / USD (CoinGecko)</div><div class="v" id="ethVal">—</div><div class="s" id="ethChg">24h: —</div></div>
-        <div class="kpi"><div class="k">Fear & Greed (Alternative.me)</div><div class="v" id="fngVal">—</div><div class="s" id="fngCls">—</div></div>
+        <div class="kpi"><div class="k">Fear &amp; Greed (Alternative.me)</div><div class="v" id="fngVal">—</div><div class="s" id="fngCls">—</div></div>
         <div class="kpi"><div class="k">Índice S.T.A.R.</div><div class="v" id="starScore" style="color:var(--gold)">—</div><div class="s" id="starVerdict">—</div></div>
       </div>
       <div style="margin-top:12px;">
@@ -104,19 +104,23 @@
 
     <div class="grid-2">
       <div class="card">
-        <h2><span>Pesos S.T.A.R. & Exportación</span></h2>
-        <div class="row" style="justify-content:space-between;"><label>S — Sentimiento</label><strong id="lblS">50</strong></div>
+        <h2><span>Pesos S.T.A.R., Respaldo &amp; Exportación</span></h2>
+        <div class="row" style="justify-content:space-between;"><label for="rngS">S — Sentimiento</label><strong id="lblS">50</strong></div>
         <input type="range" id="rngS" min="0" max="100" value="50" style="width:100%" />
-        <div class="row" style="justify-content:space-between;"><label>T — Tracción</label><strong id="lblT">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngT">T — Tracción</label><strong id="lblT">50</strong></div>
         <input type="range" id="rngT" min="0" max="100" value="50" style="width:100%" />
-        <div class="row" style="justify-content:space-between;"><label>A — Autoridad</label><strong id="lblA">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngA">A — Autoridad</label><strong id="lblA">50</strong></div>
         <input type="range" id="rngA" min="0" max="100" value="50" style="width:100%" />
-        <div class="row" style="justify-content:space-between;"><label>R — Riesgo (menor = mejor)</label><strong id="lblR">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngR">R — Riesgo (menor = mejor)</label><strong id="lblR">50</strong></div>
         <input type="range" id="rngR" min="0" max="100" value="50" style="width:100%" />
         <div class="row no-print" style="margin-top:12px;">
-          <button class="btn" id="btnExportJson">JSON</button>
-          <button class="btn sec" id="btnCopyWa">Copiar WhatsApp</button>
-          <button class="btn sec" onclick="window.print()">PDF / Imprimir</button>
+          <button class="btn" id="btnExportJson" type="button">JSON Estado</button>
+          <button class="btn sec" id="btnBackupAll" type="button">Respaldo Total</button>
+          <label class="btn sec" for="restoreFile" style="cursor:pointer;">Restaurar</label>
+          <input id="restoreFile" type="file" accept=".json" style="display:none;" />
+          <button class="btn sec" id="btnResetWeights" type="button">Reset Pesos</button>
+          <button class="btn sec" id="btnCopyWa" type="button">Copiar WhatsApp</button>
+          <button class="btn sec" type="button" onclick="window.print()">PDF / Imprimir</button>
         </div>
       </div>
       <div class="card" style="align-items:center;">
@@ -127,12 +131,64 @@
     </div>
 
     <div class="card">
-      <h2><span>Log de Red y Caché</span><button class="btn sec" id="btnClearLog" style="padding:4px 9px;font-size:0.75rem;">Limpiar</button></h2>
+      <h2><span>Comparador Rápido (2 Activos o Divisas)</span><span id="cmpBadge" class="pill">—</span></h2>
+      <div class="row" style="margin-bottom:10px;">
+        <select id="cmpAssetA" aria-label="Activo A">
+          <option value="BTC">BTC / USD</option>
+          <option value="ETH">ETH / USD</option>
+          <option value="USD" selected>USD (Base)</option>
+          <option value="VES_BCV">VES_BCV (Oficial)</option>
+          <option value="EUR">EUR</option>
+          <option value="BRL">BRL</option>
+          <option value="MXN">MXN</option>
+          <option value="COP">COP</option>
+          <option value="CLP">CLP</option>
+          <option value="PEN">PEN</option>
+        </select>
+        <span class="small">vs</span>
+        <select id="cmpAssetB" aria-label="Activo B">
+          <option value="BTC">BTC / USD</option>
+          <option value="ETH">ETH / USD</option>
+          <option value="USD">USD (Base)</option>
+          <option value="VES_BCV" selected>VES_BCV (Oficial)</option>
+          <option value="EUR">EUR</option>
+          <option value="BRL">BRL</option>
+          <option value="MXN">MXN</option>
+          <option value="COP">COP</option>
+          <option value="CLP">CLP</option>
+          <option value="PEN">PEN</option>
+        </select>
+        <button class="btn" id="btnCompare" type="button">Comparar</button>
+        <button class="btn sec" id="btnSwapCmp" type="button">Invertir</button>
+      </div>
+      <div class="grid-2">
+        <div class="kpi">
+          <div class="k" id="cmpLabelA">Activo A</div>
+          <div class="v" id="cmpValA">—</div>
+          <div class="s" id="cmpSrcA">Origen: —</div>
+        </div>
+        <div class="kpi">
+          <div class="k" id="cmpLabelB">Activo B</div>
+          <div class="v" id="cmpValB">—</div>
+          <div class="s" id="cmpSrcB">Origen: —</div>
+        </div>
+      </div>
+      <div class="item" id="cmpRatioOut">Selecciona dos activos o divisas para ver su relación y origen verificado.</div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>Log de Red, Caché y Autoprueba</span>
+        <div class="row">
+          <button class="btn sec" id="btnSelfTest" type="button" style="padding:4px 9px;font-size:0.75rem;">Self-Test</button>
+          <button class="btn sec" id="btnClearLog" type="button" style="padding:4px 9px;font-size:0.75rem;">Limpiar</button>
+        </div>
+      </h2>
       <div id="logBox" class="log"></div>
     </div>
   </section>
 
-  <!-- 2. DÓLAR / BCV / FX -->
+<!-- 2. DÓLAR / BCV / FX -->
   <section id="tab-usd" class="panel">
     <div class="card">
       <h2><span>Trazabilidad de USD, FX Internacional y BCV</span><span id="usdSourceTag" class="pill">UNVERIFIED</span></h2>
@@ -144,13 +200,13 @@
       </div>
       <div class="row" style="margin-top:12px;">
         <input id="nodeBcvUrl" type="url" placeholder="Endpoint nodo local /bcv (opcional, ej: http://127.0.0.1:8787/bcv)" style="flex:1;min-width:240px;" />
-        <button class="btn sec" id="btnSaveNode">Guardar Nodo</button>
+        <button class="btn sec" id="btnSaveNode" type="button">Guardar Nodo</button>
       </div>
       <div class="row" style="margin-top:10px;">
         <input id="manualBcvRate" type="number" step="0.01" min="0.01" placeholder="Tasa BCV manual fechada (VES/USD)" style="width:220px;" />
         <input id="manualBcvDate" type="date" />
         <input id="refParallelRate" type="number" step="0.01" min="0.01" placeholder="Ref. alternativa / P2P (opcional)" style="width:220px;" />
-        <button class="btn" id="btnSaveManualBcv">Marcar MANUAL_VERIFIED</button>
+        <button class="btn" id="btnSaveManualBcv" type="button">Marcar MANUAL_VERIFIED</button>
       </div>
     </div>
   </section>
@@ -193,7 +249,8 @@
           <option value="BTC">BTC</option>
           <option value="ETH">ETH</option>
         </select>
-        <button class="btn" id="btnCalc">Convertir</button>
+        <button class="btn" id="btnCalc" type="button">Convertir</button>
+        <button class="btn sec" id="btnCopyCalc" type="button">Copiar</button>
       </div>
       <div class="item" id="calcOutput">Ingresa un monto y presiona Convertir.</div>
       <div class="row" style="margin-top:12px;">
@@ -201,16 +258,19 @@
         <input id="gamePackUsd" type="number" step="0.01" min="0.01" value="1.25" style="width:110px;" />
         <span id="gamePackOut" class="pill">—</span>
       </div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table><thead><tr><th>Hora</th><th>Conversión</th><th>Origen</th></tr></thead><tbody id="calcHistBody"></tbody></table>
+      </div>
     </div>
   </section>
 
-<!-- 4. BUSCADOR & TOR -->
+  <!-- 4. BUSCADOR & TOR -->
   <section id="tab-search" class="panel">
     <div class="card">
       <h2><span>Buscador Cero Blanco (Wikipedia + Enlaces Directos)</span></h2>
       <div class="row">
         <input id="searchQ" type="text" placeholder="Ej: BVC, Mercantil, Nvidia, SEC EDGAR, inflación..." style="flex:1;min-width:220px;" />
-        <button class="btn" id="btnSearch">Buscar</button>
+        <button class="btn" id="btnSearch" type="button">Buscar</button>
       </div>
       <div class="links">
         <a id="lnkGoogleNews" target="_blank" rel="noopener">Google Noticias ↗</a>
@@ -224,11 +284,16 @@
   <!-- 5. EMISORES & BVC -->
   <section id="tab-issuers" class="panel">
     <div class="card">
-      <h2><span>Emisores Curados, S&P 500 Cargador y BVC / Casas de Bolsa</span></h2>
+      <h2><span>Emisores Curados, S&amp;P 500 Cargador y BVC / Casas de Bolsa</span><span id="issuerSummary" class="small">0 emisores</span></h2>
       <div class="row" style="margin-bottom:10px;">
-        <input id="issuerFilter" type="text" placeholder="Filtrar ticker, nombre o mercado..." style="flex:1;min-width:200px;" />
+        <input id="issuerFilter" type="text" placeholder="Filtrar ticker, nombre, mercado o estado..." style="flex:1;min-width:200px;" />
+        <select id="issuerStatusFilter" aria-label="Filtrar por estado">
+          <option value="ALL">Todos los estados</option>
+        </select>
         <input id="issuerFile" type="file" accept=".json,.csv" />
-        <button class="btn sec" id="btnExportIssuersCsv">Exportar CSV</button>
+        <button class="btn sec" id="btnTemplateCsv" type="button">Plantilla CSV</button>
+        <button class="btn sec" id="btnExportFilteredCsv" type="button">CSV Filtrado</button>
+        <button class="btn sec" id="btnExportIssuersCsv" type="button">CSV Todo</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -242,15 +307,15 @@
   <!-- 6. BITÁCORA & ALERTAS -->
   <section id="tab-journal" class="panel">
     <div class="card">
-      <h2><span>Bitácora de Hipótesis & Alertas por Umbral</span></h2>
+      <h2><span>Bitácora de Hipótesis &amp; Alertas por Umbral</span></h2>
       <div class="row" style="margin-bottom:10px;">
         <input id="hypAsset" type="text" placeholder="Activo (ej: BTC, BVC)" style="width:140px;" />
         <input id="hypThesis" type="text" placeholder="Hipótesis verificable..." style="flex:1;min-width:200px;" />
         <select id="hypOp"><option value="<=">S.T.A.R. &lt;=</option><option value=">=">S.T.A.R. &gt;=</option></select>
         <input id="hypThresh" type="number" min="0" max="100" value="40" style="width:90px;" />
-        <button class="btn" id="btnAddHyp">Guardar</button>
+        <button class="btn" id="btnAddHyp" type="button">Guardar</button>
       </div>
-      <div id="alertsBox"></div>
+      <div id="alertsBox" aria-live="polite"></div>
       <div class="table-wrap" style="margin-top:10px;">
         <table><thead><tr><th>Hora Nodo</th><th>Activo</th><th>Hipótesis</th><th>Regla</th><th>Acción</th></tr></thead><tbody id="hypBody"></tbody></table>
       </div>
@@ -265,7 +330,7 @@
         <input id="whAsset" type="text" placeholder="Activo" style="width:120px;" />
         <input id="whAmount" type="text" placeholder="Monto / Flujo" style="width:180px;" />
         <select id="whSide"><option>Acumulación</option><option>Distribución</option><option>ETF / Custodia</option></select>
-        <button class="btn" id="btnAddWhale">Registrar</button>
+        <button class="btn" id="btnAddWhale" type="button">Registrar</button>
       </div>
       <div class="table-wrap">
         <table><thead><tr><th>Hora Nodo</th><th>Activo</th><th>Monto</th><th>Tipo</th><th>Acción</th></tr></thead><tbody id="whBody"></tbody></table>
@@ -273,17 +338,17 @@
     </div>
   </section>
 
-  <!-- 8. INFLACIÓN -->
+<!-- 8. INFLACIÓN -->
   <section id="tab-inflation" class="panel">
     <div class="card">
-      <h2><span>Inflación & Poder Adquisitivo</span></h2>
+      <h2><span>Inflación &amp; Poder Adquisitivo</span></h2>
       <div class="row">
         <input id="infAmt" type="number" min="1" value="1000" style="width:130px;" />
         <input id="infQty" type="number" min="1" value="1" style="width:80px;" />
         <select id="infUnit"><option value="days">Días</option><option value="weeks">Semanas</option><option value="months">Meses</option><option value="years" selected>Años</option></select>
         <input id="infRate" type="number" step="0.1" value="3.2" style="width:100px;" />
-        <button class="btn" id="btnCalcInf">Calcular</button>
-        <button class="btn sec" id="btnExportInfCsv">CSV</button>
+        <button class="btn" id="btnCalcInf" type="button">Calcular</button>
+        <button class="btn sec" id="btnExportInfCsv" type="button">CSV</button>
       </div>
       <div class="grid-2" style="margin-top:12px;">
         <div class="kpi"><div class="k">Poder Real Estimado</div><div class="v" id="infReal">—</div><div class="s" id="infLoss">—</div></div>
@@ -298,9 +363,9 @@
     <div class="card">
       <h2><span>Manual de Uso y Límites Técnicos</span></h2>
       <ul>
-        <li><strong>Procedencia:</strong> <code>LIVE_FX</code> viene de Frankfurter; <code>NODE_BCV</code> de tu endpoint local; <code>CACHE_STALE</code> de <code>star_bcv_cache</code>; <code>MANUAL_VERIFIED</code> de tu carga fechada. Nunca se inventa una tasa BCV.</li>
-        <li><strong>Tor y Google:</strong> Un navegador estándar no consulta <code>.onion</code> ni scrapea Google por CORS. Usa los enlaces directos (en Tor Browser para <code>.onion</code>) o un proxy local.</li>
-        <li><strong>Emisores:</strong> Incluye base curada y cargador JSON/CSV (ej. S&P 500 + BVC/casas de bolsa) manteniendo <code>PENDIENTE_FEED</code> si no hay cotización verificada.</li>
+        <li><strong>Procedencia:</strong> <code>LIVE_FX</code> (Frankfurter), <code>NODE_BCV</code> (nodo local), <code>CACHE_STALE</code> (<code>star_bcv_cache</code>), <code>MANUAL_VERIFIED</code> (carga fechada). Nunca se inventa tasa BCV.</li>
+        <li><strong>Atajos:</strong> <code>Alt+S</code> sincroniza; <code>Escape</code> limpia filtros de emisores o búsqueda.</li>
+        <li><strong>Respaldo:</strong> Usa <em>Respaldo Total</em> y <em>Restaurar</em> para mover tus registros entre dispositivos sin servidor.</li>
       </ul>
     </div>
   </section>
@@ -308,12 +373,16 @@
 
 <script>
 (() => {
+  const $ = id => document.getElementById(id);
   const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   const LIVE = { btc: null, btcChg: 0, eth: null, ethChg: 0, fng: 50, fngCls: "Neutral", history: [], lastSync: null };
   const USD_FEED_STATE = {
     usdVesBcv: null, bcvValueDate: null, fxUsdMap: { USD: 1 }, fxDate: null,
     sourceTag: "UNVERIFIED", fetchedAtNode: null, lastError: null
   };
+  let failStreak = 0;
+  let lastFilteredIssuers = [];
+  let calcHistory = [];
 
   let ISSUERS = [
     { ticker: "AAPL", market: "S&P 500 / NASDAQ", type: "Acción / Dividendo", status: "PENDIENTE_FEED" },
@@ -329,8 +398,14 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
   const fmtNodeTime = (d = new Date()) => new Intl.DateTimeFormat("es-VE", { timeZone: TZ, dateStyle: "short", timeStyle: "medium" }).format(d);
   const log = msg => {
-    const el = document.getElementById("logBox");
-    el.textContent = `[${fmtNodeTime()}] ${msg}\n` + el.textContent.slice(0, 6000);
+    const el = $("logBox");
+    el.textContent = `[${fmtNodeTime()}] ${msg}\n` + el.textContent.slice(0, 8000);
+  };
+  const downloadBlob = (content, filename, mime) => {
+    const url = URL.createObjectURL(new Blob([content], { type: mime }));
+    const a = document.createElement("a");
+    a.href = url; a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   async function fetchTimeout(url, ms = 8000) {
@@ -340,32 +415,85 @@
     finally { clearTimeout(id); }
   }
 
+  function parseCsvIssuers(csvText) {
+    const clean = String(csvText || "").replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [], field = "", inQuotes = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i], next = clean[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { field += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { field += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ",") { row.push(field.trim()); field = ""; }
+        else if (ch === "\n" || ch === "\r") {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(field.trim());
+          if (row.some(Boolean)) rows.push(row);
+          row = []; field = "";
+        } else { field += ch; }
+      }
+    }
+    if (field.length || row.length) { row.push(field.trim()); if (row.some(Boolean)) rows.push(row); }
+    if (!rows.length) return [];
+    const header = rows[0].map(h => h.toLowerCase());
+    const idxT = header.indexOf("ticker"), idxM = header.indexOf("market"), idxY = header.indexOf("type"), idxS = header.indexOf("status");
+    const start = idxT >= 0 ? 1 : 0;
+    return rows.slice(start).map(r => ({
+      ticker: (idxT >= 0 ? r[idxT] : r[0]) || "N/A",
+      market: (idxM >= 0 ? r[idxM] : r[1]) || "CSV",
+      type: (idxY >= 0 ? r[idxY] : r[2]) || "Emisor",
+      status: (idxS >= 0 ? r[idxS] : r[3]) || "PENDIENTE_FEED"
+    }));
+  }
+
+  function mergeDedupIssuers(incoming) {
+    const seen = new Set();
+    let skipped = 0;
+    const out = [];
+    for (const item of incoming) {
+      const key = `${String(item.ticker || "").toUpperCase()}|${String(item.market || "").toUpperCase()}`;
+      if (seen.has(key)) { skipped++; continue; }
+      seen.add(key);
+      out.push(item);
+    }
+    return { out, skipped };
+  }
+
   function loadStoredBcv() {
     try {
       const savedManual = JSON.parse(localStorage.getItem("star_bcv_manual") || "null");
       if (savedManual && savedManual.usdVesBcv > 0) {
-        USD_FEED_STATE.usdVesBcv = savedManual.usdVesBcv;
-        USD_FEED_STATE.bcvValueDate = savedManual.bcvValueDate || null;
-        USD_FEED_STATE.sourceTag = "MANUAL_VERIFIED";
-        USD_FEED_STATE.fetchedAtNode = savedManual.savedAtNode || null;
-        document.getElementById("manualBcvRate").value = savedManual.usdVesBcv;
-        if (savedManual.bcvValueDate) document.getElementById("manualBcvDate").value = savedManual.bcvValueDate;
+        Object.assign(USD_FEED_STATE, {
+          usdVesBcv: savedManual.usdVesBcv, bcvValueDate: savedManual.bcvValueDate || null,
+          sourceTag: "MANUAL_VERIFIED", fetchedAtNode: savedManual.savedAtNode || null
+        });
+        $("manualBcvRate").value = savedManual.usdVesBcv;
+        if (savedManual.bcvValueDate) $("manualBcvDate").value = savedManual.bcvValueDate;
         return;
       }
       const cached = JSON.parse(localStorage.getItem("star_bcv_cache") || "null");
       if (cached && cached.usdVesBcv > 0) {
-        USD_FEED_STATE.usdVesBcv = cached.usdVesBcv;
-        USD_FEED_STATE.bcvValueDate = cached.bcvValueDate || null;
-        USD_FEED_STATE.sourceTag = "CACHE_STALE";
-        USD_FEED_STATE.fetchedAtNode = cached.savedAtNode || null;
+        Object.assign(USD_FEED_STATE, {
+          usdVesBcv: cached.usdVesBcv, bcvValueDate: cached.bcvValueDate || null,
+          sourceTag: "CACHE_STALE", fetchedAtNode: cached.savedAtNode || null
+        });
       }
     } catch (e) { log("Error leyendo caché BCV: " + e.message); }
+  }
+
+  function updateTtlBadge() {
+    if (!USD_FEED_STATE.fetchedAtNode) { $("ttlBadge").textContent = "TTL: —"; $("ttlBadge").className = "badge"; return; }
+    const mins = Math.max(0, Math.floor((Date.now() - Date.parse(USD_FEED_STATE.fetchedAtNode)) / 60000));
+    $("ttlBadge").textContent = `TTL: ${mins}m`;
+    $("ttlBadge").className = mins > 30 ? "badge warn" : "badge live";
   }
 
   async function syncUsdRates(nodeBcvEndpoint = "") {
     const nowNode = new Date().toISOString();
     let updated = false;
-
     try {
       const res = await fetchTimeout("https://api.frankfurter.app/latest?from=USD");
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -381,17 +509,16 @@
       USD_FEED_STATE.lastError = "FX_API: " + err.message;
       log("FX error: " + err.message);
     }
-
     if (nodeBcvEndpoint) {
       try {
         const r = await fetchTimeout(nodeBcvEndpoint);
         if (!r.ok) throw new Error("HTTP " + r.status);
         const bcv = await r.json();
         if (typeof bcv.usd_ves === "number" && bcv.usd_ves > 0) {
-          USD_FEED_STATE.usdVesBcv = bcv.usd_ves;
-          USD_FEED_STATE.bcvValueDate = bcv.value_date || null;
-          USD_FEED_STATE.sourceTag = "NODE_BCV";
-          USD_FEED_STATE.fetchedAtNode = nowNode;
+          Object.assign(USD_FEED_STATE, {
+            usdVesBcv: bcv.usd_ves, bcvValueDate: bcv.value_date || null,
+            sourceTag: "NODE_BCV", fetchedAtNode: nowNode
+          });
           localStorage.setItem("star_bcv_cache", JSON.stringify({ usdVesBcv: bcv.usd_ves, bcvValueDate: bcv.value_date || null, savedAtNode: nowNode }));
           updated = true;
           log(`Nodo BCV OK: ${bcv.usd_ves} VES/USD`);
@@ -399,9 +526,7 @@
       } catch (err) {
         const cached = JSON.parse(localStorage.getItem("star_bcv_cache") || "null");
         if (cached && cached.usdVesBcv > 0 && USD_FEED_STATE.sourceTag !== "MANUAL_VERIFIED") {
-          USD_FEED_STATE.usdVesBcv = cached.usdVesBcv;
-          USD_FEED_STATE.bcvValueDate = cached.bcvValueDate || null;
-          USD_FEED_STATE.sourceTag = "CACHE_STALE";
+          Object.assign(USD_FEED_STATE, { usdVesBcv: cached.usdVesBcv, bcvValueDate: cached.bcvValueDate || null, sourceTag: "CACHE_STALE" });
         }
         USD_FEED_STATE.lastError = (USD_FEED_STATE.lastError ? USD_FEED_STATE.lastError + " | " : "") + "BCV_NODE: " + err.message;
         log("Nodo BCV fallback: " + err.message);
@@ -412,29 +537,28 @@
   }
 
   function renderUsdState() {
-    document.getElementById("usdSourceTag").textContent = USD_FEED_STATE.sourceTag;
-    document.getElementById("fxBadge").textContent = `FX: ${USD_FEED_STATE.sourceTag}`;
-    document.getElementById("bcvVal").textContent = USD_FEED_STATE.usdVesBcv ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : "No verificado";
-    document.getElementById("bcvDate").textContent = `Fecha-valor: ${USD_FEED_STATE.bcvValueDate || "—"}`;
-    document.getElementById("fxDateVal").textContent = USD_FEED_STATE.fxDate || "—";
-    document.getElementById("fxCount").textContent = `${Object.keys(USD_FEED_STATE.fxUsdMap).length} divisas`;
-    document.getElementById("fxFetched").textContent = USD_FEED_STATE.fetchedAtNode ? fmtNodeTime(new Date(USD_FEED_STATE.fetchedAtNode)) : "—";
-    document.getElementById("fxErr").textContent = USD_FEED_STATE.lastError || "Sin errores";
-
-    const ref = parseFloat(document.getElementById("refParallelRate").value);
+    $("usdSourceTag").textContent = USD_FEED_STATE.sourceTag;
+    $("fxBadge").textContent = `FX: ${USD_FEED_STATE.sourceTag}`;
+    $("bcvVal").textContent = USD_FEED_STATE.usdVesBcv ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : "No verificado";
+    $("bcvDate").textContent = `Fecha-valor: ${USD_FEED_STATE.bcvValueDate || "—"}`;
+    $("fxDateVal").textContent = USD_FEED_STATE.fxDate || "—";
+    $("fxCount").textContent = `${Object.keys(USD_FEED_STATE.fxUsdMap).length} divisas`;
+    $("fxFetched").textContent = USD_FEED_STATE.fetchedAtNode ? fmtNodeTime(new Date(USD_FEED_STATE.fetchedAtNode)) : "—";
+    $("fxErr").textContent = USD_FEED_STATE.lastError || "Sin errores";
+    const ref = parseFloat($("refParallelRate").value);
     if (USD_FEED_STATE.usdVesBcv && ref > 0) {
       const gap = ((ref - USD_FEED_STATE.usdVesBcv) / USD_FEED_STATE.usdVesBcv) * 100;
-      document.getElementById("gapVal").textContent = `${gap >= 0 ? "+" : ""}${gap.toFixed(2)}%`;
+      $("gapVal").textContent = `${gap >= 0 ? "+" : ""}${gap.toFixed(2)}%`;
     } else {
-      document.getElementById("gapVal").textContent = "—";
+      $("gapVal").textContent = "—";
     }
+    updateTtlBadge();
+    renderQuickCompare();
   }
 
 async function syncAll() {
-    const badge = document.getElementById("apiBadge");
-    badge.className = "badge warn"; badge.textContent = "Sincronizando";
+    $("apiBadge").className = "badge warn"; $("apiBadge").textContent = "Sincronizando";
     let ok = 0;
-
     try {
       const r = await fetchTimeout("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true");
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -444,7 +568,6 @@ async function syncAll() {
       ok++;
       log(`CoinGecko OK: BTC $${LIVE.btc.toFixed(0)} | ETH $${LIVE.eth.toFixed(0)}`);
     } catch (e) { log("CoinGecko error: " + e.message); }
-
     try {
       const r = await fetchTimeout("https://api.alternative.me/fng/?limit=1");
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -455,48 +578,46 @@ async function syncAll() {
       log(`Fear & Greed OK: ${LIVE.fng} (${LIVE.fngCls})`);
     } catch (e) { log("Fear & Greed error: " + e.message); }
 
-    const nodeUrl = localStorage.getItem("star_node_bcv_url") || "";
-    const fxRes = await syncUsdRates(nodeUrl);
+    const fxRes = await syncUsdRates(localStorage.getItem("star_node_bcv_url") || "");
     if (fxRes.updated) ok++;
 
     LIVE.lastSync = new Date();
-    if (LIVE.btc) {
-      LIVE.history.push(LIVE.btc);
-      if (LIVE.history.length > 24) LIVE.history.shift();
+    if (LIVE.btc) { LIVE.history.push(LIVE.btc); if (LIVE.history.length > 24) LIVE.history.shift(); }
+
+    $("btcVal").textContent = LIVE.btc ? "$" + LIVE.btc.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—";
+    $("btcChg").innerHTML = `24h: <span class="${LIVE.btcChg >= 0 ? "pos" : "neg"}">${LIVE.btcChg >= 0 ? "+" : ""}${LIVE.btcChg.toFixed(2)}%</span>`;
+    $("ethVal").textContent = LIVE.eth ? "$" + LIVE.eth.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—";
+    $("ethChg").innerHTML = `24h: <span class="${LIVE.ethChg >= 0 ? "pos" : "neg"}">${LIVE.ethChg >= 0 ? "+" : ""}${LIVE.ethChg.toFixed(2)}%</span>`;
+    $("fngVal").textContent = `${LIVE.fng} / 100`;
+    $("fngCls").textContent = LIVE.fngCls;
+    $("syncMeta").textContent = `Última lectura: ${fmtNodeTime(LIVE.lastSync)} (${TZ})`;
+
+    const S = LIVE.fng, T = Math.round(Math.max(10, Math.min(95, 50 + LIVE.btcChg * 4)));
+    const A = Math.min(100, ok * 33), R = Math.round(Math.max(15, Math.min(90, 55 - LIVE.btcChg * 2.5)));
+    ["S","T","A","R"].forEach((k, i) => { $("rng" + k).value = [S,T,A,R][i]; });
+    saveWeights();
+
+    renderRadar(); renderSpark(); renderQuickCompare(); evaluateAlerts();
+    if (ok > 0) {
+      failStreak = 0;
+      $("apiBadge").className = "badge live"; $("apiBadge").textContent = `LIVE (${ok}/3)`;
+    } else {
+      failStreak = Math.min(5, failStreak + 1);
+      $("apiBadge").className = "badge err"; $("apiBadge").textContent = `SIN RED (x${failStreak})`;
     }
-
-    document.getElementById("btcVal").textContent = LIVE.btc ? "$" + LIVE.btc.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—";
-    document.getElementById("btcChg").innerHTML = `24h: <span class="${LIVE.btcChg >= 0 ? "pos" : "neg"}">${LIVE.btcChg >= 0 ? "+" : ""}${LIVE.btcChg.toFixed(2)}%</span>`;
-    document.getElementById("ethVal").textContent = LIVE.eth ? "$" + LIVE.eth.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—";
-    document.getElementById("ethChg").innerHTML = `24h: <span class="${LIVE.ethChg >= 0 ? "pos" : "neg"}">${LIVE.ethChg >= 0 ? "+" : ""}${LIVE.ethChg.toFixed(2)}%</span>`;
-    document.getElementById("fngVal").textContent = `${LIVE.fng} / 100`;
-    document.getElementById("fngCls").textContent = LIVE.fngCls;
-    document.getElementById("syncMeta").textContent = `Última lectura: ${fmtNodeTime(LIVE.lastSync)} (${TZ})`;
-
-    const S = LIVE.fng;
-    const T = Math.round(Math.max(10, Math.min(95, 50 + LIVE.btcChg * 4)));
-    const A = Math.min(100, ok * 33);
-    const R = Math.round(Math.max(15, Math.min(90, 55 - LIVE.btcChg * 2.5)));
-    ["S","T","A","R"].forEach((k, i) => { document.getElementById("rng" + k).value = [S,T,A,R][i]; });
-
-    renderRadar();
-    renderSpark();
-    evaluateAlerts();
-    badge.className = ok > 0 ? "badge live" : "badge err";
-    badge.textContent = ok > 0 ? `LIVE (${ok}/3)` : "SIN RED";
   }
 
-  function starScore() {
-    const S = +rngS.value, T = +rngT.value, A = +rngA.value, R = +rngR.value;
-    return Math.round((S + T + A + (100 - R)) / 4);
+  function starScore() { return Math.round((+$("rngS").value + +$("rngT").value + +$("rngA").value + (100 - +$("rngR").value)) / 4); }
+  function saveWeights() {
+    localStorage.setItem("star_weights", JSON.stringify({ S:+$("rngS").value, T:+$("rngT").value, A:+$("rngA").value, R:+$("rngR").value }));
   }
 
   function renderRadar() {
-    const S = +rngS.value, T = +rngT.value, A = +rngA.value, R = +rngR.value;
-    lblS.textContent = S; lblT.textContent = T; lblA.textContent = A; lblR.textContent = R;
+    const S = +$("rngS").value, T = +$("rngT").value, A = +$("rngA").value, R = +$("rngR").value;
+    $("lblS").textContent = S; $("lblT").textContent = T; $("lblA").textContent = A; $("lblR").textContent = R;
     const invR = 100 - R, cx = 125, cy = 115, mr = 78;
     const pts = [[cx, cy-(S/100)*mr],[cx+(T/100)*mr, cy],[cx, cy+(A/100)*mr],[cx-(invR/100)*mr, cy]];
-    radarSvg.innerHTML = `
+    $("radarSvg").innerHTML = `
       <polygon points="${cx},${cy-mr} ${cx+mr},${cy} ${cx},${cy+mr} ${cx-mr},${cy}" fill="none" stroke="#24324d"/>
       <polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="rgba(245,176,65,.28)" stroke="#f5b041" stroke-width="2"/>
       <text x="${cx}" y="20" text-anchor="middle" fill="#e8eef7" font-size="11">S ${S}</text>
@@ -505,16 +626,16 @@ async function syncAll() {
       <text x="${cx-mr-22}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">100-R</text>
     `;
     const sc = starScore();
-    starScore.textContent = `${sc} / 100`;
-    starVerdict.textContent = sc >= 68 ? "Tracción Favorable" : sc <= 40 ? "Modo Defensivo" : "Neutral / Observación";
-    radarNote.textContent = `Compuesto: ${sc}/100`;
+    $("starScore").textContent = `${sc} / 100`;
+    $("starVerdict").textContent = sc >= 68 ? "Tracción Favorable" : sc <= 40 ? "Modo Defensivo" : "Neutral / Observación";
+    $("radarNote").textContent = `Compuesto: ${sc}/100`;
   }
 
   function renderSpark() {
-    if (LIVE.history.length < 2) { sparkSvg.innerHTML = `<text x="16" y="40" fill="#93a6c4" font-size="12">Acumulando muestras reales...</text>`; return; }
+    if (LIVE.history.length < 2) { $("sparkSvg").innerHTML = `<text x="16" y="40" fill="#93a6c4" font-size="12">Acumulando muestras reales...</text>`; return; }
     const min = Math.min(...LIVE.history), max = Math.max(...LIVE.history), span = max - min || 1;
     const pts = LIVE.history.map((v, i) => `${(i * 580) / (LIVE.history.length - 1) + 10},${60 - ((v - min) / span) * 46}`).join(" ");
-    sparkSvg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#f5b041" stroke-width="2.5"/>`;
+    $("sparkSvg").innerHTML = `<polyline points="${pts}" fill="none" stroke="#f5b041" stroke-width="2.5"/>`;
   }
 
   function toUsd(val, unit) {
@@ -522,180 +643,290 @@ async function syncAll() {
     if (unit === "BTC") return LIVE.btc ? val * LIVE.btc : null;
     if (unit === "ETH") return LIVE.eth ? val * LIVE.eth : null;
     if (unit === "VES_BCV") return USD_FEED_STATE.usdVesBcv ? val / USD_FEED_STATE.usdVesBcv : null;
-    const r = USD_FEED_STATE.fxUsdMap[unit];
-    return r ? val / r : null;
+    const r = USD_FEED_STATE.fxUsdMap[unit]; return r ? val / r : null;
   }
-
   function fromUsd(usd, unit) {
     if (usd === null || Number.isNaN(usd)) return null;
     if (unit === "USD") return usd;
     if (unit === "BTC") return LIVE.btc ? usd / LIVE.btc : null;
     if (unit === "ETH") return LIVE.eth ? usd / LIVE.eth : null;
     if (unit === "VES_BCV") return USD_FEED_STATE.usdVesBcv ? usd * USD_FEED_STATE.usdVesBcv : null;
-    const r = USD_FEED_STATE.fxUsdMap[unit];
-    return r ? usd * r : null;
+    const r = USD_FEED_STATE.fxUsdMap[unit]; return r ? usd * r : null;
   }
 
-  function runCalc() {
-    const amt = parseFloat(calcAmount.value);
-    if (!amt || amt < 0) { calcOutput.textContent = "Monto inválido."; return; }
-    const usd = toUsd(amt, calcFrom.value);
-    const out = fromUsd(usd, calcTo.value);
-    calcOutput.textContent = out === null
-      ? `Falta feed verificado para ${calcFrom.value} o ${calcTo.value} (estado: ${USD_FEED_STATE.sourceTag}).`
-      : `${amt} ${calcFrom.value} ≈ ${out.toLocaleString("en-US", { maximumFractionDigits: 6 })} ${calcTo.value} (Origen: ${USD_FEED_STATE.sourceTag})`;
-    const pack = parseFloat(gamePackUsd.value) || 1;
-    gamePackOut.textContent = `${((amt / pack) * 100).toFixed(0)} unidades aprox. (referencia declarada)`;
+  function describeAssetSnapshot(code) {
+    if (code === "USD") return { usd: 1, label: "USD (Base)", src: "BASE_USD", chg: null };
+    if (code === "BTC") return { usd: LIVE.btc || null, label: "BTC / USD", src: LIVE.btc ? "LIVE_COINGECKO" : "PENDIENTE_FEED", chg: LIVE.btc ? LIVE.btcChg : null };
+    if (code === "ETH") return { usd: LIVE.eth || null, label: "ETH / USD", src: LIVE.eth ? "LIVE_COINGECKO" : "PENDIENTE_FEED", chg: LIVE.eth ? LIVE.ethChg : null };
+    if (code === "VES_BCV") {
+      return {
+        usd: USD_FEED_STATE.usdVesBcv ? 1 / USD_FEED_STATE.usdVesBcv : null,
+        label: "VES_BCV (por USD)",
+        src: USD_FEED_STATE.usdVesBcv ? `${USD_FEED_STATE.sourceTag}${USD_FEED_STATE.bcvValueDate ? " · " + USD_FEED_STATE.bcvValueDate : ""}` : "UNVERIFIED",
+        chg: null
+      };
+    }
+    const fx = USD_FEED_STATE.fxUsdMap[code];
+    return { usd: fx ? 1 / fx : null, label: `${code} (por USD)`, src: fx ? `LIVE_FX${USD_FEED_STATE.fxDate ? " · " + USD_FEED_STATE.fxDate : ""}` : "PENDIENTE_FEED", chg: null };
   }
 
-  async function runSearch() {
-    const q = searchQ.value.trim() || "BVC";
-    const enc = encodeURIComponent(q);
-    lnkGoogleNews.href = `https://news.google.com/search?q=${enc}&hl=es-419`;
-    lnkSec.href = `https://www.sec.gov/edgar/search/#/q=${enc}`;
-    lnkTor.href = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${enc}`;
-    searchOut.innerHTML = `<div class="item small">Consultando Wikipedia API...</div>`;
-    try {
-      const r = await fetchTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${enc}&format=json&origin=*&srlimit=5`);
-      const d = await r.json();
-      const hits = d?.query?.search || [];
-      if (!hits.length) {
-        searchOut.innerHTML = `<div class="item">Sin ficha interna directa para <strong>${esc(q)}</strong>. Usa los enlaces de Google, SEC o Tor arriba (sin datos inventados).</div>`;
-        return;
-      }
-      searchOut.innerHTML = hits.map(h => `<div class="item"><a href="https://es.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(h.title)} ↗</a><p class="small">${esc(h.snippet.replace(/<[^>]+>/g,""))}...</p></div>`).join("");
-    } catch (e) {
-      searchOut.innerHTML = `<div class="item neg">Error de consulta: ${esc(e.message)}. Enlaces externos disponibles arriba.</div>`;
+  function renderQuickCompare() {
+    const aCode = $("cmpAssetA").value, bCode = $("cmpAssetB").value;
+    const a = describeAssetSnapshot(aCode), b = describeAssetSnapshot(bCode);
+    $("cmpLabelA").textContent = a.label; $("cmpLabelB").textContent = b.label;
+    $("cmpValA").textContent = a.usd !== null ? (aCode === "VES_BCV" ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : `$${a.usd.toLocaleString("en-US", { maximumFractionDigits: a.usd < 1 ? 6 : 2 })} USD`) : "No disponible";
+    $("cmpValB").textContent = b.usd !== null ? (bCode === "VES_BCV" ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : `$${b.usd.toLocaleString("en-US", { maximumFractionDigits: b.usd < 1 ? 6 : 2 })} USD`) : "No disponible";
+    $("cmpSrcA").textContent = `Origen: ${a.src}${a.chg !== null ? ` · 24h: ${a.chg >= 0 ? "+" : ""}${a.chg.toFixed(2)}%` : ""}`;
+    $("cmpSrcB").textContent = `Origen: ${b.src}${b.chg !== null ? ` · 24h: ${b.chg >= 0 ? "+" : ""}${b.chg.toFixed(2)}%` : ""}`;
+    if (a.usd !== null && b.usd !== null && b.usd > 0) {
+      $("cmpBadge").textContent = "VERIFICADO";
+      $("cmpRatioOut").textContent = `1 ${aCode} ≈ ${(a.usd / b.usd).toLocaleString("en-US", { maximumFractionDigits: 6 })} ${bCode} | Comparación: [${a.src}] vs [${b.src}]`;
+    } else {
+      $("cmpBadge").textContent = "INCOMPLETO";
+      $("cmpRatioOut").textContent = `Falta feed verificado para ${aCode} o ${bCode}. No se estiman valores.`;
     }
   }
 
-  function renderIssuers() {
-    const f = issuerFilter.value.trim().toLowerCase();
-    const rows = ISSUERS.filter(x => (x.ticker + x.market + x.type).toLowerCase().includes(f));
-    issuerBody.innerHTML = rows.map(x => `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.market)}</td><td>${esc(x.type)}</td><td><span class="pill">${esc(x.status)}</span></td></tr>`).join("");
+  function renderCalcHistory() {
+    $("calcHistBody").innerHTML = calcHistory.map(h => `<tr><td>${esc(h.ts)}</td><td>${esc(h.text)}</td><td><span class="pill">${esc(h.src)}</span></td></tr>`).join("");
+  }
+  function runCalc() {
+    const amt = parseFloat($("calcAmount").value);
+    if (!amt || amt < 0) { $("calcOutput").textContent = "Monto inválido."; return; }
+    const out = fromUsd(toUsd(amt, $("calcFrom").value), $("calcTo").value);
+    if (out === null) {
+      $("calcOutput").textContent = `Falta feed verificado para ${$("calcFrom").value} o ${$("calcTo").value} (estado: ${USD_FEED_STATE.sourceTag}).`;
+    } else {
+      const txt = `${amt} ${$("calcFrom").value} ≈ ${out.toLocaleString("en-US", { maximumFractionDigits: 6 })} ${$("calcTo").value}`;
+      $("calcOutput").textContent = `${txt} (Origen: ${USD_FEED_STATE.sourceTag})`;
+      calcHistory.unshift({ ts: fmtNodeTime(), text: txt, src: USD_FEED_STATE.sourceTag });
+      calcHistory = calcHistory.slice(0, 8);
+      renderCalcHistory();
+    }
+    const pack = parseFloat($("gamePackUsd").value) || 1;
+    $("gamePackOut").textContent = `${((amt / pack) * 100).toFixed(0)} unidades aprox. (referencia declarada)`;
   }
 
-  function getList(k) { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } }
-  function setList(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+async function runSearch() {
+    const q = $("searchQ").value.trim() || "BVC", enc = encodeURIComponent(q);
+    $("lnkGoogleNews").href = `https://news.google.com/search?q=${enc}&hl=es-419`;
+    $("lnkSec").href = `https://www.sec.gov/edgar/search/#/q=${enc}`;
+    $("lnkTor").href = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${enc}`;
+    $("searchOut").innerHTML = `<div class="item small">Consultando Wikipedia API...</div>`;
+    try {
+      const r = await fetchTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${enc}&format=json&origin=*&srlimit=5`);
+      const hits = (await r.json())?.query?.search || [];
+      $("searchOut").innerHTML = hits.length
+        ? hits.map(h => `<div class="item"><a href="https://es.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(h.title)} ↗</a><p class="small">${esc(h.snippet.replace(/<[^>]+>/g,""))}...</p></div>`).join("")
+        : `<div class="item">Sin ficha interna directa para <strong>${esc(q)}</strong>. Usa los enlaces externos arriba.</div>`;
+    } catch (e) { $("searchOut").innerHTML = `<div class="item neg">Error de consulta: ${esc(e.message)}.</div>`; }
+  }
+
+  function syncIssuerStatusOptions() {
+    const sel = $("issuerStatusFilter");
+    const current = sel.value || "ALL";
+    const states = [...new Set(ISSUERS.map(x => x.status || "SIN_ESTADO"))].sort();
+    sel.innerHTML = `<option value="ALL">Todos los estados</option>` + states.map(st => `<option value="${esc(st)}">${esc(st)}</option>`).join("");
+    sel.value = states.includes(current) || current === "ALL" ? current : "ALL";
+  }
+
+  function renderIssuers() {
+    syncIssuerStatusOptions();
+    const counts = ISSUERS.reduce((acc, x) => { const k = x.status || "SIN_ESTADO"; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
+    const parts = Object.entries(counts).map(([k, v]) => `${k}: ${v}`);
+    const f = $("issuerFilter").value.trim().toLowerCase();
+    const stFilter = $("issuerStatusFilter").value;
+    const rows = ISSUERS.filter(x => {
+      const matchText = (x.ticker + x.market + x.type + (x.status || "")).toLowerCase().includes(f);
+      const matchStatus = stFilter === "ALL" || (x.status || "SIN_ESTADO") === stFilter;
+      return matchText && matchStatus;
+    });
+    lastFilteredIssuers = rows;
+    $("issuerSummary").textContent = `Mostrando ${rows.length} de ${ISSUERS.length} · ${parts.join(" · ")}`;
+    $("issuerBody").innerHTML = rows.length
+      ? rows.map(x => `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.market)}</td><td>${esc(x.type)}</td><td><span class="pill">${esc(x.status || "SIN_ESTADO")}</span></td></tr>`).join("")
+      : `<tr><td colspan="4" class="small">Sin emisores que coincidan con el filtro actual.</td></tr>`;
+  }
+
+  const getList = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+  const setList = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
   function renderJournal() {
-    const list = getList("star_hyp");
-    hypBody.innerHTML = list.map((h, i) => `<tr><td>${esc(h.ts)}</td><td><strong>${esc(h.asset)}</strong></td><td>${esc(h.thesis)}</td><td>${esc(h.op)} ${esc(h.thresh)}</td><td><button class="btn sec" data-del-hyp="${i}">Borrar</button></td></tr>`).join("");
+    $("hypBody").innerHTML = getList("star_hyp").map((h, i) => `<tr><td>${esc(h.ts)}</td><td><strong>${esc(h.asset)}</strong></td><td>${esc(h.thesis)}</td><td>${esc(h.op)} ${esc(h.thresh)}</td><td><button class="btn sec" type="button" data-del-hyp="${i}">Borrar</button></td></tr>`).join("");
     evaluateAlerts();
   }
-
-function evaluateAlerts() {
+  function evaluateAlerts() {
     const sc = starScore();
-    const list = getList("star_hyp");
-    const triggered = list.filter(h => h.op === "<=" ? sc <= h.thresh : sc >= h.thresh);
-    alertsBox.innerHTML = triggered.map(h => `<div class="alert-banner">Alerta activa: <strong>${esc(h.asset)}</strong> (S.T.A.R. ${sc} ${esc(h.op)} ${esc(h.thresh)}) — ${esc(h.thesis)}</div>`).join("");
+    $("alertsBox").innerHTML = getList("star_hyp")
+      .filter(h => h.op === "<=" ? sc <= h.thresh : sc >= h.thresh)
+      .map(h => `<div class="alert-banner">Alerta activa: <strong>${esc(h.asset)}</strong> (S.T.A.R. ${sc} ${esc(h.op)} ${esc(h.thresh)}) — ${esc(h.thesis)}</div>`).join("");
   }
-
   function renderWhales() {
-    const list = getList("star_whales");
-    whBody.innerHTML = list.map((w, i) => `<tr><td>${esc(w.ts)}</td><td><strong>${esc(w.asset)}</strong></td><td>${esc(w.amount)}</td><td><span class="pill">${esc(w.side)}</span></td><td><button class="btn sec" data-del-wh="${i}">Borrar</button></td></tr>`).join("");
+    $("whBody").innerHTML = getList("star_whales").map((w, i) => `<tr><td>${esc(w.ts)}</td><td><strong>${esc(w.asset)}</strong></td><td>${esc(w.amount)}</td><td><span class="pill">${esc(w.side)}</span></td><td><button class="btn sec" type="button" data-del-wh="${i}">Borrar</button></td></tr>`).join("");
   }
 
   function calcInflation() {
-    const amt = parseFloat(infAmt.value) || 0, qty = parseFloat(infQty.value) || 1, rate = (parseFloat(infRate.value) || 0) / 100;
-    const div = { days: 365, weeks: 52, months: 12, years: 1 }[infUnit.value] || 1;
-    const yrs = qty / div;
-    const real = amt / Math.pow(1 + rate, yrs);
-    const nom = amt * Math.pow(1 + rate, yrs);
-    infReal.textContent = "$" + real.toFixed(2);
-    infLoss.textContent = `Pérdida real: -${amt > 0 ? ((1 - real / amt) * 100).toFixed(2) : "0.00"}%`;
-    infNom.textContent = "$" + nom.toFixed(2);
-    const pts = Array.from({ length: 11 }, (_, i) => {
-      const v = amt / Math.pow(1 + rate, (yrs * i) / 10);
-      return `${20 + (i * 560) / 10},${145 - (v / (amt || 1)) * 115}`;
-    }).join(" ");
-    infSvg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#f5b041" stroke-width="2.5"/>`;
+    const amt = parseFloat($("infAmt").value) || 0, qty = parseFloat($("infQty").value) || 1, rate = (parseFloat($("infRate").value) || 0) / 100;
+    const yrs = qty / ({ days: 365, weeks: 52, months: 12, years: 1 }[$("infUnit").value] || 1);
+    const real = amt / Math.pow(1 + rate, yrs), nom = amt * Math.pow(1 + rate, yrs);
+    $("infReal").textContent = "$" + real.toFixed(2);
+    $("infLoss").textContent = `Pérdida real: -${amt > 0 ? ((1 - real / amt) * 100).toFixed(2) : "0.00"}%`;
+    $("infNom").textContent = "$" + nom.toFixed(2);
+    const pts = Array.from({ length: 11 }, (_, i) => `${20 + (i * 560) / 10},${145 - ((amt / Math.pow(1 + rate, (yrs * i) / 10)) / (amt || 1)) * 115}`).join(" ");
+    $("infSvg").innerHTML = `<polyline points="${pts}" fill="none" stroke="#f5b041" stroke-width="2.5"/>`;
   }
 
-  // Eventos
-  tabs.addEventListener("click", e => {
-    const b = e.target.closest("button[data-tab]"); if (!b) return;
-    document.querySelectorAll("nav button").forEach(x => x.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
-    b.classList.add("active"); document.getElementById("tab-" + b.dataset.tab).classList.add("active");
+  function toCsvIssuers(list) {
+    return "ticker,market,type,status\n" + list.map(x => [x.ticker,x.market,x.type,x.status].map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
+  }
+
+  function runSelfTest() {
+    const checks = [
+      ["DOM tabs", document.querySelectorAll("nav button").length === 9],
+      ["CSV quotes", parseCsvIssuers('ticker,market,type,status\nX,Y,"A, B",PENDIENTE_FEED')[0]?.type === "A, B"],
+      ["Dedup", mergeDedupIssuers([{ticker:"A",market:"M"},{ticker:"A",market:"M"}]).skipped === 1],
+      ["Storage", (() => { localStorage.setItem("star_st","1"); const ok = localStorage.getItem("star_st")==="1"; localStorage.removeItem("star_st"); return ok; })()]
+    ];
+    log("Self-Test: " + checks.map(([n, ok]) => `${n}=${ok ? "OK" : "FAIL"}`).join(" | "));
+  }
+
+  function switchTab(tabName) {
+    if (!$(`tab-${tabName}`)) return;
+    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x.dataset.tab === tabName));
+    document.querySelectorAll(".panel").forEach(x => x.classList.toggle("active", x.id === "tab-" + tabName));
+    localStorage.setItem("star_active_tab", tabName);
+  }
+
+  $("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) switchTab(b.dataset.tab); });
+  ["rngS","rngT","rngA","rngR"].forEach(id => $(id).addEventListener("input", () => { saveWeights(); renderRadar(); evaluateAlerts(); }));
+  $("btnResetWeights").addEventListener("click", () => {
+    ["S","T","A","R"].forEach(k => { $("rng" + k).value = 50; });
+    saveWeights(); renderRadar(); evaluateAlerts(); log("Pesos S.T.A.R. restablecidos a 50.");
   });
-  ["rngS","rngT","rngA","rngR"].forEach(id => document.getElementById(id).addEventListener("input", () => { renderRadar(); evaluateAlerts(); }));
-  btnForceSync.addEventListener("click", syncAll);
-  btnClearLog.addEventListener("click", () => { logBox.textContent = ""; });
-  btnSaveNode.addEventListener("click", () => { localStorage.setItem("star_node_bcv_url", nodeBcvUrl.value.trim()); log("Nodo BCV actualizado."); syncAll(); });
-  btnSaveManualBcv.addEventListener("click", () => {
-    const rate = parseFloat(manualBcvRate.value);
-    if (!rate || rate <= 0) return;
-    const payload = { usdVesBcv: rate, bcvValueDate: manualBcvDate.value || null, savedAtNode: new Date().toISOString() };
+  $("btnForceSync").addEventListener("click", syncAll);
+  $("btnSelfTest").addEventListener("click", runSelfTest);
+  $("btnClearLog").addEventListener("click", () => { $("logBox").textContent = ""; });
+  $("btnSaveNode").addEventListener("click", () => { localStorage.setItem("star_node_bcv_url", $("nodeBcvUrl").value.trim()); log("Nodo BCV actualizado."); syncAll(); });
+  $("btnSaveManualBcv").addEventListener("click", () => {
+    const rate = parseFloat($("manualBcvRate").value); if (!rate || rate <= 0) return;
+    const payload = { usdVesBcv: rate, bcvValueDate: $("manualBcvDate").value || null, savedAtNode: new Date().toISOString() };
     localStorage.setItem("star_bcv_manual", JSON.stringify(payload));
-    USD_FEED_STATE.usdVesBcv = rate; USD_FEED_STATE.bcvValueDate = payload.bcvValueDate;
-    USD_FEED_STATE.sourceTag = "MANUAL_VERIFIED"; USD_FEED_STATE.fetchedAtNode = payload.savedAtNode;
+    Object.assign(USD_FEED_STATE, { usdVesBcv: rate, bcvValueDate: payload.bcvValueDate, sourceTag: "MANUAL_VERIFIED", fetchedAtNode: payload.savedAtNode });
     renderUsdState(); log(`BCV marcado MANUAL_VERIFIED: ${rate}`);
   });
-  refParallelRate.addEventListener("input", renderUsdState);
-  btnCalc.addEventListener("click", runCalc);
-  btnSearch.addEventListener("click", runSearch);
-  searchQ.addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
-  issuerFilter.addEventListener("input", renderIssuers);
-  issuerFile.addEventListener("change", async e => {
+  $("refParallelRate").addEventListener("input", renderUsdState);
+  $("btnCompare").addEventListener("click", renderQuickCompare);
+  $("btnSwapCmp").addEventListener("click", () => {
+    const tmp = $("cmpAssetA").value; $("cmpAssetA").value = $("cmpAssetB").value; $("cmpAssetB").value = tmp;
+    renderQuickCompare();
+  });
+  $("cmpAssetA").addEventListener("change", renderQuickCompare);
+  $("cmpAssetB").addEventListener("change", renderQuickCompare);
+  $("btnCalc").addEventListener("click", runCalc);
+  $("btnCopyCalc").addEventListener("click", () => navigator.clipboard?.writeText($("calcOutput").textContent).then(() => log("Conversión copiada.")));
+  $("btnSearch").addEventListener("click", runSearch);
+  $("searchQ").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+  $("issuerFilter").addEventListener("input", renderIssuers);
+  $("issuerStatusFilter").addEventListener("change", renderIssuers);
+  $("issuerFile").addEventListener("change", async e => {
     const f = e.target.files?.[0]; if (!f) return;
-    const txt = await f.text();
+    const txt = (await f.text()).replace(/^\uFEFF/, "");
     try {
-      if (f.name.endsWith(".json")) {
+      let raw = [];
+      if (f.name.toLowerCase().endsWith(".json")) {
         const arr = JSON.parse(txt);
-        if (Array.isArray(arr)) ISSUERS = arr.map(x => ({ ticker: x.ticker || x.name || "N/A", market: x.market || "Cargado", type: x.type || "Emisor", status: "PENDIENTE_FEED" }));
+        if (!Array.isArray(arr)) throw new Error("El JSON debe ser un arreglo");
+        raw = arr.map(x => ({ ticker: x.ticker || x.name || "N/A", market: x.market || "Cargado", type: x.type || "Emisor", status: x.status || "PENDIENTE_FEED" }));
       } else {
-        const lines = txt.split(/\r?\n/).slice(1).filter(Boolean);
-        ISSUERS = lines.map(l => { const [ticker, market, type] = l.split(","); return { ticker: ticker || "N/A", market: market || "CSV", type: type || "Emisor", status: "PENDIENTE_FEED" }; });
+        raw = parseCsvIssuers(txt);
+        if (!raw.length) throw new Error("CSV vacío o sin filas válidas");
       }
-      renderIssuers(); log(`Cargados ${ISSUERS.length} emisores desde ${f.name}`);
+      const { out, skipped } = mergeDedupIssuers(raw);
+      ISSUERS = out; renderIssuers();
+      log(`Cargados ${ISSUERS.length} emisores (${skipped} duplicados omitidos) desde ${f.name}`);
     } catch (err) { log("Error cargando archivo: " + err.message); }
   });
-  btnExportIssuersCsv.addEventListener("click", () => {
-    const csv = "ticker,market,type,status\n" + ISSUERS.map(x => [x.ticker,x.market,x.type,x.status].map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "emisores_star.csv"; a.click();
+  $("btnTemplateCsv").addEventListener("click", () => {
+    const tpl = [
+      "ticker,market,type,status",
+      "AAPL,S&P 500 / NASDAQ,Accion / Dividendo,PENDIENTE_FEED",
+      "NVDA,S&P 500 / NASDAQ,Accion / IA,PENDIENTE_FEED",
+      "BVC,Bolsa de Valores de Caracas,Mercado VE (SUNAVAL),PENDIENTE_FEED",
+      'Casas de Bolsa VE,SUNAVAL / BVC,"Intermediacion (verificar habilitacion)",REFERENCIA_LEGAL'
+    ].join("\n");
+    downloadBlob(tpl, "plantilla_emisores_star.csv", "text/csv;charset=utf-8");
   });
-  btnAddHyp.addEventListener("click", () => {
-    if (!hypAsset.value.trim() || !hypThesis.value.trim()) return;
+  $("btnExportFilteredCsv").addEventListener("click", () => downloadBlob(toCsvIssuers(lastFilteredIssuers), "emisores_star_filtrado.csv", "text/csv;charset=utf-8"));
+  $("btnExportIssuersCsv").addEventListener("click", () => downloadBlob(toCsvIssuers(ISSUERS), "emisores_star_completo.csv", "text/csv;charset=utf-8"));
+  $("btnAddHyp").addEventListener("click", () => {
+    if (!$("hypAsset").value.trim() || !$("hypThesis").value.trim()) return;
     const list = getList("star_hyp");
-    list.unshift({ ts: fmtNodeTime(), asset: hypAsset.value.trim().toUpperCase(), thesis: hypThesis.value.trim(), op: hypOp.value, thresh: +hypThresh.value || 40 });
-    setList("star_hyp", list); hypAsset.value = ""; hypThesis.value = ""; renderJournal();
+    list.unshift({ ts: fmtNodeTime(), asset: $("hypAsset").value.trim().toUpperCase(), thesis: $("hypThesis").value.trim(), op: $("hypOp").value, thresh: +$("hypThresh").value || 40 });
+    setList("star_hyp", list); $("hypAsset").value = ""; $("hypThesis").value = ""; renderJournal();
   });
-  hypBody.addEventListener("click", e => { const i = e.target.dataset.delHyp; if (i === undefined) return; const l = getList("star_hyp"); l.splice(+i,1); setList("star_hyp", l); renderJournal(); });
-  btnAddWhale.addEventListener("click", () => {
-    if (!whAsset.value.trim() || !whAmount.value.trim()) return;
+  $("hypBody").addEventListener("click", e => { const i = e.target.dataset.delHyp; if (i === undefined) return; const l = getList("star_hyp"); l.splice(+i,1); setList("star_hyp", l); renderJournal(); });
+  $("btnAddWhale").addEventListener("click", () => {
+    if (!$("whAsset").value.trim() || !$("whAmount").value.trim()) return;
     const list = getList("star_whales");
-    list.unshift({ ts: fmtNodeTime(), asset: whAsset.value.trim().toUpperCase(), amount: whAmount.value.trim(), side: whSide.value });
-    setList("star_whales", list); whAsset.value = ""; whAmount.value = ""; renderWhales();
+    list.unshift({ ts: fmtNodeTime(), asset: $("whAsset").value.trim().toUpperCase(), amount: $("whAmount").value.trim(), side: $("whSide").value });
+    setList("star_whales", list); $("whAsset").value = ""; $("whAmount").value = ""; renderWhales();
   });
-  whBody.addEventListener("click", e => { const i = e.target.dataset.delWh; if (i === undefined) return; const l = getList("star_whales"); l.splice(+i,1); setList("star_whales", l); renderWhales(); });
-  btnCalcInf.addEventListener("click", calcInflation);
-  btnExportInfCsv.addEventListener("click", () => {
-    const csv = `monto,real,nominal,tasa\n${infAmt.value},${infReal.textContent},${infNom.textContent},${infRate.value}`;
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "inflacion_star.csv"; a.click();
+  $("whBody").addEventListener("click", e => { const i = e.target.dataset.delWh; if (i === undefined) return; const l = getList("star_whales"); l.splice(+i,1); setList("star_whales", l); renderWhales(); });
+  $("btnCalcInf").addEventListener("click", calcInflation);
+  $("btnExportInfCsv").addEventListener("click", () => downloadBlob(`monto,real,nominal,tasa\n${$("infAmt").value},${$("infReal").textContent},${$("infNom").textContent},${$("infRate").value}`, "inflacion_star.csv", "text/csv;charset=utf-8"));
+  $("btnExportJson").addEventListener("click", () => downloadBlob(JSON.stringify({ ts: new Date().toISOString(), tz: TZ, live: LIVE, usdFeed: USD_FEED_STATE, starScore: starScore() }, null, 2), "star_oracle.json", "application/json"));
+  $("btnBackupAll").addEventListener("click", () => {
+    const backup = {
+      exportedAt: new Date().toISOString(),
+      nodeBcvUrl: localStorage.getItem("star_node_bcv_url") || "",
+      bcvManual: JSON.parse(localStorage.getItem("star_bcv_manual") || "null"),
+      weights: JSON.parse(localStorage.getItem("star_weights") || "null"),
+      hypotheses: getList("star_hyp"), whales: getList("star_whales"), issuers: ISSUERS
+    };
+    downloadBlob(JSON.stringify(backup, null, 2), "star_oracle_respaldo.json", "application/json");
+    log("Respaldo total exportado.");
   });
-  btnExportJson.addEventListener("click", () => {
-    const payload = { ts: new Date().toISOString(), tz: TZ, live: LIVE, usdFeed: USD_FEED_STATE, starScore: starScore() };
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" })); a.download = "star_oracle.json"; a.click();
+  $("restoreFile").addEventListener("change", async e => {
+    const f = e.target.files?.[0]; if (!f) return;
+    try {
+      const b = JSON.parse((await f.text()).replace(/^\uFEFF/, ""));
+      if (b.nodeBcvUrl !== undefined) { localStorage.setItem("star_node_bcv_url", String(b.nodeBcvUrl)); $("nodeBcvUrl").value = String(b.nodeBcvUrl); }
+      if (b.bcvManual) localStorage.setItem("star_bcv_manual", JSON.stringify(b.bcvManual));
+      if (Array.isArray(b.hypotheses)) setList("star_hyp", b.hypotheses);
+      if (Array.isArray(b.whales)) setList("star_whales", b.whales);
+      if (Array.isArray(b.issuers) && b.issuers.length) ISSUERS = mergeDedupIssuers(b.issuers).out;
+      if (b.weights) { ["S","T","A","R"].forEach(k => { if (typeof b.weights[k] === "number") $("rng" + k).value = b.weights[k]; }); saveWeights(); }
+      loadStoredBcv(); renderUsdState(); renderIssuers(); renderJournal(); renderWhales(); renderRadar();
+      log(`Respaldo restaurado desde ${f.name}`);
+    } catch (err) { log("Error restaurando respaldo: " + err.message); }
   });
-  btnCopyWa.addEventListener("click", () => {
-    const txt = `★ S.T.A.R. Oracle (${fmtNodeTime()})\nBTC: ${btcVal.textContent} | ETH: ${ethVal.textContent}\nS.T.A.R.: ${starScore()}/100\nUSD/VES: ${bcvVal.textContent} (${USD_FEED_STATE.sourceTag})`;
+  $("btnCopyWa").addEventListener("click", () => {
+    const txt = `★ S.T.A.R. Oracle (${fmtNodeTime()})\nBTC: ${$("btcVal").textContent} | ETH: ${$("ethVal").textContent}\nS.T.A.R.: ${starScore()}/100\nUSD/VES: ${$("bcvVal").textContent} (${USD_FEED_STATE.sourceTag})`;
     navigator.clipboard?.writeText(txt).then(() => log("Resumen copiado."));
   });
 
-  // Reloj 1s + refresco de red desacoplado (cada 60s)
-  setInterval(() => { clockNode.textContent = `${TZ} · ${fmtNodeTime()}`; }, 1000);
-  clockNode.textContent = `${TZ} · ${fmtNodeTime()}`;
-  nodeBcvUrl.value = localStorage.getItem("star_node_bcv_url") || "";
-  loadStoredBcv();
-  renderUsdState();
-  renderIssuers();
-  renderJournal();
-  renderWhales();
-  calcInflation();
-  renderRadar();
+  document.addEventListener("keydown", e => {
+    if (e.altKey && e.key.toLowerCase() === "s") { e.preventDefault(); syncAll(); }
+    if (e.key === "Escape" && ($("issuerFilter").value || $("issuerStatusFilter").value !== "ALL")) {
+      $("issuerFilter").value = ""; $("issuerStatusFilter").value = "ALL"; renderIssuers();
+    }
+  });
+
+try {
+    const w = JSON.parse(localStorage.getItem("star_weights") || "null");
+    if (w) ["S","T","A","R"].forEach(k => { if (typeof w[k] === "number") $("rng" + k).value = w[k]; });
+  } catch {}
+  switchTab(localStorage.getItem("star_active_tab") || "oracle");
+
+  setInterval(() => { $("clockNode").textContent = `${TZ} · ${fmtNodeTime()}`; updateTtlBadge(); }, 1000);
+  $("clockNode").textContent = `${TZ} · ${fmtNodeTime()}`;
+  $("nodeBcvUrl").value = localStorage.getItem("star_node_bcv_url") || "";
+  loadStoredBcv(); renderUsdState(); renderIssuers(); renderJournal(); renderWhales(); renderCalcHistory(); calcInflation(); renderRadar(); renderQuickCompare();
   syncAll();
-  setInterval(syncAll, 60000);
+  setInterval(() => {
+    const delay = 60000 * Math.pow(2, Math.min(failStreak, 3));
+    if (failStreak === 0 || (LIVE.lastSync && Date.now() - LIVE.lastSync.getTime() >= delay)) syncAll();
+  }, 30000);
 })();
 </script>
 </body>
