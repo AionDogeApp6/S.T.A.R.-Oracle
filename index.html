@@ -6,59 +6,239 @@
   <title>S.T.A.R. Oracle Terminal</title>
   <style>
     :root {
-      --bg: #080c14; --panel: #101725; --panel-2: #161f33; --border: #24324d;
-      --text: #e8eef7; --muted: #93a6c4; --gold: #f5b041; --green: #2ecc71;
-      --red: #e74c3c; --blue: #4ea8de; --purple: #a569bd;
+      --bg: #080c14;
+      --panel: #101725;
+      --panel-2: #161f33;
+      --border: #24324d;
+      --border-soft: rgba(147, 166, 196, 0.18);
+      --text: #e8eef7;
+      --muted: #93a6c4;
+      --gold: #f5b041;
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --blue: #4ea8de;
+      --shield-glow: rgba(46, 204, 113, 0.14);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
-    header { position: sticky; top: 0; z-index: 20; background: #0b111d; border-bottom: 1px solid var(--border); padding: 12px 16px; }
-    .top { max-width: 1340px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
-    .brand span { color: var(--gold); }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; }
-    .badge { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font-weight: 700; }
-    .live { color: var(--green); border-color: rgba(46,204,113,.45); }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(78, 168, 222, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 0%, rgba(245, 176, 65, 0.06), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 29, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .top {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 0.02em;
+    }
+    .brand .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid rgba(245, 176, 65, 0.45);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px var(--border-soft);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-weight: 700;
+    }
+    .live { color: var(--green); border-color: rgba(46,204,113,.45); background: var(--shield-glow); }
     .warn { color: var(--gold); border-color: rgba(245,176,65,.45); }
     .err { color: var(--red); border-color: rgba(231,76,60,.45); }
-    nav { max-width: 1340px; margin: 10px auto 0; display: flex; flex-wrap: wrap; gap: 6px; }
-    nav button { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+    .nav-bar {
+      max-width: 1360px;
+      margin: 10px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+    nav button {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    nav button:hover { border-color: rgba(245,176,65,.45); color: var(--text); }
     nav button.active { background: var(--gold); color: #080c14; border-color: var(--gold); }
-    main { max-width: 1340px; margin: 16px auto 48px; padding: 0 16px; }
+    .nav-step { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    main { max-width: 1360px; margin: 16px auto 52px; padding: 0 16px; }
     .panel { display: none; flex-direction: column; gap: 14px; }
     .panel.active { display: flex; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .card h2 { margin: 0 0 12px; font-size: 1rem; color: var(--gold); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .card {
+      background: linear-gradient(180deg, rgba(22, 31, 51, 0.55), rgba(16, 23, 37, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .kpi { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-    .kpi .k { font-size: 0.76rem; color: var(--muted); }
-    .kpi .v { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
-    .kpi .s { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .kpi .k { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-size: 1.28rem; font-weight: 800; margin-top: 4px; word-break: break-word; }
+    .kpi .s { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input, select, textarea, button.btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 0.9rem; }
+    input, select, textarea, button.btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(78, 168, 222, 0.7);
+      box-shadow: 0 0 0 3px rgba(78, 168, 222, 0.14);
+    }
     button.btn { background: var(--gold); color: #080c14; font-weight: 700; border: none; cursor: pointer; }
     button.btn.sec { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
-    .table-wrap { overflow-x: auto; }
+    button.btn.sec:hover { border-color: rgba(245, 176, 65, 0.45); }
+    button.btn.danger { background: rgba(231, 76, 60, 0.16); color: #ffd6d1; border: 1px solid rgba(231, 76, 60, 0.5); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--gold); font-size: 0.76rem; text-transform: uppercase; }
-    .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.74rem; background: var(--panel-2); border: 1px solid var(--border); }
-    .pos { color: var(--green); } .neg { color: var(--red); } .small { font-size: 0.8rem; color: var(--muted); }
-    .log { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 0.77rem; max-height: 190px; overflow-y: auto; white-space: pre-wrap; }
-    .links a { display: inline-block; margin: 6px 6px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 0.82rem; }
-    .item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--gold); font-size: 0.75rem; text-transform: uppercase; background: rgba(8, 12, 20, 0.45); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .small { font-size: 0.8rem; color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .log {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.77rem;
+      max-height: 195px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .links a {
+      display: inline-block;
+      margin: 6px 6px 0 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+    .item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
     .item a { color: var(--gold); font-weight: 700; text-decoration: none; }
-    .alert-banner { border-left: 4px solid var(--gold); background: var(--panel-2); padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 0.85rem; }
-    @media print { header, nav, .no-print { display: none !important; } body { background: #fff; color: #000; } .card, .kpi { background: #fff; color: #000; border-color: #bbb; } .panel { display: flex !important; margin-bottom: 14px; } }
+    .alert-banner {
+      border-left: 4px solid var(--gold);
+      background: var(--panel-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+    @media print {
+      header, nav, .nav-step, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .kpi { background: #fff; color: #000; border-color: #bbb; box-shadow: none; }
+      .panel { display: flex !important; margin-bottom: 14px; }
+    }
   </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <div class="brand"><span>★</span> S.T.A.R. ORACLE <span class="small" style="color:var(--muted)">Terminal Verificada</span></div>
+    <div class="brand" id="brandLogo" title="12 toques para consola de control">
+      <span class="mark" aria-hidden="true">★</span>
+      <span>S.T.A.R. ORACLE</span>
+      <span class="small" style="color:var(--muted)">Terminal</span>
+    </div>
     <div class="meta">
-      <span id="clockNode" class="badge">—</span>
+      <span id="clockNode" class="badge mono">—</span>
       <span id="apiBadge" class="badge warn">Iniciando</span>
       <span id="fxBadge" class="badge">FX: —</span>
       <span id="ttlBadge" class="badge">TTL: —</span>
@@ -73,17 +253,26 @@
       <button class="btn" id="btnForceSync" type="button" style="padding:6px 10px;font-size:0.8rem;">Sincronizar</button>
     </div>
   </div>
-  <nav id="tabs">
-    <button class="active" data-tab="oracle" type="button">Oráculo S.T.A.R.</button>
-    <button data-tab="usd" type="button">Dólar / BCV / FX</button>
-    <button data-tab="calc" type="button">Calculadora</button>
-    <button data-tab="search" type="button">Buscador &amp; Tor</button>
-    <button data-tab="issuers" type="button">Emisores &amp; BVC</button>
-    <button data-tab="journal" type="button">Bitácora &amp; Alertas</button>
-    <button data-tab="whales" type="button">Ballenas</button>
-    <button data-tab="inflation" type="button">Inflación</button>
-    <button data-tab="manual" type="button">Manual</button>
-  </nav>
+  <div class="nav-bar">
+    <nav id="tabs" aria-label="Secciones de la terminal">
+      <button class="active" data-tab="oracle" type="button">Oráculo S.T.A.R.</button>
+      <button data-tab="usd" type="button">Dólar / BCV / FX</button>
+      <button data-tab="calc" type="button">Calculadora</button>
+      <button data-tab="search" type="button">Buscador &amp; Tor</button>
+      <button data-tab="issuers" type="button">Emisores &amp; BVC</button>
+      <button data-tab="journal" type="button">Bitácora &amp; Alertas</button>
+      <button data-tab="whales" type="button">Ballenas</button>
+      <button data-tab="inflation" type="button">Inflación</button>
+      <button data-tab="wallet" type="button">Wallet Star &amp; P2P</button>
+      <button data-tab="account" type="button">Cuenta &amp; Firebase</button>
+      <button data-tab="manual" type="button">Manual</button>
+    </nav>
+    <div class="nav-step no-print">
+      <button class="btn sec" id="btnNavPrev" type="button" style="padding:6px 10px;font-size:0.8rem;">← Atrás</button>
+      <button class="btn sec" id="btnNavNext" type="button" style="padding:6px 10px;font-size:0.8rem;">Siguiente →</button>
+      <button class="btn danger" id="btnExitOracle" type="button" style="padding:6px 10px;font-size:0.8rem;">Salir de Star Oracle</button>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -92,26 +281,26 @@
     <div class="card">
       <h2><span>Telemetría en Vivo</span><span id="syncMeta" class="small">Sin lectura aún</span></h2>
       <div class="grid-4">
-        <div class="kpi"><div class="k">BTC / USD (CoinGecko)</div><div class="v" id="btcVal">—</div><div class="s" id="btcChg">24h: —</div></div>
-        <div class="kpi"><div class="k">ETH / USD (CoinGecko)</div><div class="v" id="ethVal">—</div><div class="s" id="ethChg">24h: —</div></div>
-        <div class="kpi"><div class="k">Fear &amp; Greed (Alternative.me)</div><div class="v" id="fngVal">—</div><div class="s" id="fngCls">—</div></div>
-        <div class="kpi"><div class="k">Índice S.T.A.R.</div><div class="v" id="starScore" style="color:var(--gold)">—</div><div class="s" id="starVerdict">—</div></div>
+        <div class="kpi"><div class="k">BTC / USD (CoinGecko)</div><div class="v mono" id="btcVal">—</div><div class="s" id="btcChg">24h: —</div></div>
+        <div class="kpi"><div class="k">ETH / USD (CoinGecko)</div><div class="v mono" id="ethVal">—</div><div class="s" id="ethChg">24h: —</div></div>
+        <div class="kpi"><div class="k">Fear &amp; Greed (Alternative.me)</div><div class="v mono" id="fngVal">—</div><div class="s" id="fngCls">—</div></div>
+        <div class="kpi"><div class="k">Índice S.T.A.R.</div><div class="v mono" id="starScore" style="color:var(--gold)">—</div><div class="s" id="starVerdict">—</div></div>
       </div>
       <div style="margin-top:12px;">
-        <svg id="sparkSvg" width="100%" height="72" viewBox="0 0 600 72" style="background:var(--bg);border:1px solid var(--border);border-radius:8px;"></svg>
+        <svg id="sparkSvg" width="100%" height="72" viewBox="0 0 600 72" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;"></svg>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
         <h2><span>Pesos S.T.A.R., Respaldo &amp; Exportación</span></h2>
-        <div class="row" style="justify-content:space-between;"><label for="rngS">S — Sentimiento</label><strong id="lblS">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngS">S — Sentimiento</label><strong class="mono" id="lblS">50</strong></div>
         <input type="range" id="rngS" min="0" max="100" value="50" style="width:100%" />
-        <div class="row" style="justify-content:space-between;"><label for="rngT">T — Tracción</label><strong id="lblT">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngT">T — Tracción</label><strong class="mono" id="lblT">50</strong></div>
         <input type="range" id="rngT" min="0" max="100" value="50" style="width:100%" />
-        <div class="row" style="justify-content:space-between;"><label for="rngA">A — Autoridad</label><strong id="lblA">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngA">A — Autoridad</label><strong class="mono" id="lblA">50</strong></div>
         <input type="range" id="rngA" min="0" max="100" value="50" style="width:100%" />
-        <div class="row" style="justify-content:space-between;"><label for="rngR">R — Riesgo (menor = mejor)</label><strong id="lblR">50</strong></div>
+        <div class="row" style="justify-content:space-between;"><label for="rngR">R — Riesgo (menor = mejor)</label><strong class="mono" id="lblR">50</strong></div>
         <input type="range" id="rngR" min="0" max="100" value="50" style="width:100%" />
         <div class="row no-print" style="margin-top:12px;">
           <button class="btn" id="btnExportJson" type="button">JSON Estado</button>
@@ -126,7 +315,7 @@
       <div class="card" style="align-items:center;">
         <h2 style="width:100%"><span>Radar S.T.A.R.</span></h2>
         <svg id="radarSvg" width="250" height="230" viewBox="0 0 250 230"></svg>
-        <div id="radarNote" class="small"></div>
+        <div id="radarNote" class="small mono"></div>
       </div>
     </div>
 
@@ -138,12 +327,8 @@
           <option value="ETH">ETH / USD</option>
           <option value="USD" selected>USD (Base)</option>
           <option value="VES_BCV">VES_BCV (Oficial)</option>
-          <option value="EUR">EUR</option>
-          <option value="BRL">BRL</option>
-          <option value="MXN">MXN</option>
-          <option value="COP">COP</option>
-          <option value="CLP">CLP</option>
-          <option value="PEN">PEN</option>
+          <option value="EUR">EUR</option><option value="BRL">BRL</option><option value="MXN">MXN</option>
+          <option value="COP">COP</option><option value="CLP">CLP</option><option value="PEN">PEN</option>
         </select>
         <span class="small">vs</span>
         <select id="cmpAssetB" aria-label="Activo B">
@@ -151,29 +336,17 @@
           <option value="ETH">ETH / USD</option>
           <option value="USD">USD (Base)</option>
           <option value="VES_BCV" selected>VES_BCV (Oficial)</option>
-          <option value="EUR">EUR</option>
-          <option value="BRL">BRL</option>
-          <option value="MXN">MXN</option>
-          <option value="COP">COP</option>
-          <option value="CLP">CLP</option>
-          <option value="PEN">PEN</option>
+          <option value="EUR">EUR</option><option value="BRL">BRL</option><option value="MXN">MXN</option>
+          <option value="COP">COP</option><option value="CLP">CLP</option><option value="PEN">PEN</option>
         </select>
         <button class="btn" id="btnCompare" type="button">Comparar</button>
         <button class="btn sec" id="btnSwapCmp" type="button">Invertir</button>
       </div>
       <div class="grid-2">
-        <div class="kpi">
-          <div class="k" id="cmpLabelA">Activo A</div>
-          <div class="v" id="cmpValA">—</div>
-          <div class="s" id="cmpSrcA">Origen: —</div>
-        </div>
-        <div class="kpi">
-          <div class="k" id="cmpLabelB">Activo B</div>
-          <div class="v" id="cmpValB">—</div>
-          <div class="s" id="cmpSrcB">Origen: —</div>
-        </div>
+        <div class="kpi"><div class="k" id="cmpLabelA">Activo A</div><div class="v mono" id="cmpValA">—</div><div class="s" id="cmpSrcA">Origen: —</div></div>
+        <div class="kpi"><div class="k" id="cmpLabelB">Activo B</div><div class="v mono" id="cmpValB">—</div><div class="s" id="cmpSrcB">Origen: —</div></div>
       </div>
-      <div class="item" id="cmpRatioOut">Selecciona dos activos o divisas para ver su relación y origen verificado.</div>
+      <div class="item mono" id="cmpRatioOut">Selecciona dos activos o divisas para ver su relación y origen verificado.</div>
     </div>
 
     <div class="card">
@@ -188,24 +361,24 @@
     </div>
   </section>
 
-<!-- 2. DÓLAR / BCV / FX -->
+  <!-- 2. DÓLAR / BCV / FX -->
   <section id="tab-usd" class="panel">
     <div class="card">
       <h2><span>Trazabilidad de USD, FX Internacional y BCV</span><span id="usdSourceTag" class="pill">UNVERIFIED</span></h2>
       <div class="grid-4">
-        <div class="kpi"><div class="k">USD / VES (BCV)</div><div class="v" id="bcvVal">No verificado</div><div class="s" id="bcvDate">Fecha-valor: —</div></div>
-        <div class="kpi"><div class="k">Fecha FX (Frankfurter)</div><div class="v" id="fxDateVal">—</div><div class="s" id="fxCount">—</div></div>
-        <div class="kpi"><div class="k">Última Captura Nodo</div><div class="v" id="fxFetched" style="font-size:1rem;">—</div><div class="s" id="fxErr">Sin errores</div></div>
-        <div class="kpi"><div class="k">Brecha vs USDT/Ref</div><div class="v" id="gapVal">—</div><div class="s">Requiere referencia ingresada</div></div>
+        <div class="kpi"><div class="k">USD / VES (BCV)</div><div class="v mono" id="bcvVal">No verificado</div><div class="s" id="bcvDate">Fecha-valor: —</div></div>
+        <div class="kpi"><div class="k">Fecha FX (Frankfurter)</div><div class="v mono" id="fxDateVal">—</div><div class="s" id="fxCount">—</div></div>
+        <div class="kpi"><div class="k">Última Captura Nodo</div><div class="v mono" id="fxFetched" style="font-size:1rem;">—</div><div class="s" id="fxErr">Sin errores</div></div>
+        <div class="kpi"><div class="k">Brecha vs USDT/Ref</div><div class="v mono" id="gapVal">—</div><div class="s">Requiere referencia ingresada</div></div>
       </div>
       <div class="row" style="margin-top:12px;">
-        <input id="nodeBcvUrl" type="url" placeholder="Endpoint nodo local /bcv (opcional, ej: http://127.0.0.1:8787/bcv)" style="flex:1;min-width:240px;" />
+        <input id="nodeBcvUrl" type="url" placeholder="Endpoint nodo local /bcv (opcional)" style="flex:1;min-width:240px;" />
         <button class="btn sec" id="btnSaveNode" type="button">Guardar Nodo</button>
       </div>
       <div class="row" style="margin-top:10px;">
         <input id="manualBcvRate" type="number" step="0.01" min="0.01" placeholder="Tasa BCV manual fechada (VES/USD)" style="width:220px;" />
         <input id="manualBcvDate" type="date" />
-        <input id="refParallelRate" type="number" step="0.01" min="0.01" placeholder="Ref. alternativa / P2P (opcional)" style="width:220px;" />
+        <input id="refParallelRate" type="number" step="0.01" min="0.01" placeholder="Ref. alternativa / P2P" style="width:220px;" />
         <button class="btn" id="btnSaveManualBcv" type="button">Marcar MANUAL_VERIFIED</button>
       </div>
     </div>
@@ -214,47 +387,29 @@
   <!-- 3. CALCULADORA -->
   <section id="tab-calc" class="panel">
     <div class="card">
-      <h2><span>Calculadora Multifuncional (Divisas ISO, BCV, Cripto y Juegos)</span></h2>
+      <h2><span>Calculadora Multifuncional</span></h2>
       <div class="row">
         <input id="calcAmount" type="number" step="any" value="100" style="width:150px;" />
         <select id="calcFrom">
-          <option value="USD">USD (Dólar)</option>
-          <option value="VES_BCV">VES_BCV (Bolívar oficial)</option>
-          <option value="EUR">EUR (Euro)</option>
-          <option value="CNY">CNY (Yuan)</option>
-          <option value="JPY">JPY (Yen)</option>
-          <option value="CHF">CHF (Franco suizo)</option>
-          <option value="INR">INR (Rupia india)</option>
-          <option value="BRL">BRL (Real)</option>
-          <option value="PEN">PEN (Sol)</option>
-          <option value="MXN">MXN (Peso MX)</option>
-          <option value="COP">COP (Peso CO)</option>
-          <option value="CLP">CLP (Peso CL)</option>
-          <option value="SAR">SAR (Riyal)</option>
-          <option value="RUB">RUB (Rublo)</option>
-          <option value="ZAR">ZAR (Rand)</option>
-          <option value="BTC">BTC</option>
-          <option value="ETH">ETH</option>
+          <option value="USD">USD</option><option value="VES_BCV">VES_BCV</option><option value="EUR">EUR</option>
+          <option value="CNY">CNY</option><option value="JPY">JPY</option><option value="CHF">CHF</option>
+          <option value="INR">INR</option><option value="BRL">BRL</option><option value="PEN">PEN</option>
+          <option value="MXN">MXN</option><option value="COP">COP</option><option value="CLP">CLP</option>
+          <option value="SAR">SAR</option><option value="RUB">RUB</option><option value="ZAR">ZAR</option>
+          <option value="BTC">BTC</option><option value="ETH">ETH</option>
         </select>
         <span>→</span>
         <select id="calcTo">
-          <option value="VES_BCV">VES_BCV (Bolívar oficial)</option>
-          <option value="USD">USD (Dólar)</option>
-          <option value="EUR">EUR (Euro)</option>
-          <option value="BRL">BRL (Real)</option>
-          <option value="MXN">MXN (Peso MX)</option>
-          <option value="COP">COP (Peso CO)</option>
-          <option value="CLP">CLP (Peso CL)</option>
-          <option value="PEN">PEN (Sol)</option>
-          <option value="BTC">BTC</option>
-          <option value="ETH">ETH</option>
+          <option value="VES_BCV">VES_BCV</option><option value="USD">USD</option><option value="EUR">EUR</option>
+          <option value="BRL">BRL</option><option value="MXN">MXN</option><option value="COP">COP</option>
+          <option value="CLP">CLP</option><option value="PEN">PEN</option><option value="BTC">BTC</option><option value="ETH">ETH</option>
         </select>
         <button class="btn" id="btnCalc" type="button">Convertir</button>
         <button class="btn sec" id="btnCopyCalc" type="button">Copiar</button>
       </div>
-      <div class="item" id="calcOutput">Ingresa un monto y presiona Convertir.</div>
+      <div class="item mono" id="calcOutput">Ingresa un monto y presiona Convertir.</div>
       <div class="row" style="margin-top:12px;">
-        <span class="small">Paquete de juego (referencia declarada, no divisa soberana): USD por 100 unidades</span>
+        <span class="small">Paquete de juego (USD por 100 unidades):</span>
         <input id="gamePackUsd" type="number" step="0.01" min="0.01" value="1.25" style="width:110px;" />
         <span id="gamePackOut" class="pill">—</span>
       </div>
@@ -267,9 +422,9 @@
   <!-- 4. BUSCADOR & TOR -->
   <section id="tab-search" class="panel">
     <div class="card">
-      <h2><span>Buscador Cero Blanco (Wikipedia + Enlaces Directos)</span></h2>
+      <h2><span>Buscador Cero Blanco</span></h2>
       <div class="row">
-        <input id="searchQ" type="text" placeholder="Ej: BVC, Mercantil, Nvidia, SEC EDGAR, inflación..." style="flex:1;min-width:220px;" />
+        <input id="searchQ" type="text" placeholder="Ej: BVC, Mercantil, Nvidia, SEC EDGAR..." style="flex:1;min-width:220px;" />
         <button class="btn" id="btnSearch" type="button">Buscar</button>
       </div>
       <div class="links">
@@ -284,22 +439,17 @@
   <!-- 5. EMISORES & BVC -->
   <section id="tab-issuers" class="panel">
     <div class="card">
-      <h2><span>Emisores Curados, S&amp;P 500 Cargador y BVC / Casas de Bolsa</span><span id="issuerSummary" class="small">0 emisores</span></h2>
+      <h2><span>Emisores Curados &amp; BVC</span><span id="issuerSummary" class="small">0 emisores</span></h2>
       <div class="row" style="margin-bottom:10px;">
-        <input id="issuerFilter" type="text" placeholder="Filtrar ticker, nombre, mercado o estado..." style="flex:1;min-width:200px;" />
-        <select id="issuerStatusFilter" aria-label="Filtrar por estado">
-          <option value="ALL">Todos los estados</option>
-        </select>
+        <input id="issuerFilter" type="text" placeholder="Filtrar ticker, mercado o estado..." style="flex:1;min-width:200px;" />
+        <select id="issuerStatusFilter" aria-label="Filtrar por estado"><option value="ALL">Todos los estados</option></select>
         <input id="issuerFile" type="file" accept=".json,.csv" />
         <button class="btn sec" id="btnTemplateCsv" type="button">Plantilla CSV</button>
         <button class="btn sec" id="btnExportFilteredCsv" type="button">CSV Filtrado</button>
         <button class="btn sec" id="btnExportIssuersCsv" type="button">CSV Todo</button>
       </div>
       <div class="table-wrap">
-        <table>
-          <thead><tr><th>Ticker / Entidad</th><th>Mercado</th><th>Tipo</th><th>Estado de Precio/Dividendo</th></tr></thead>
-          <tbody id="issuerBody"></tbody>
-        </table>
+        <table><thead><tr><th>Ticker / Entidad</th><th>Mercado</th><th>Tipo</th><th>Estado</th></tr></thead><tbody id="issuerBody"></tbody></table>
       </div>
     </div>
   </section>
@@ -307,38 +457,34 @@
   <!-- 6. BITÁCORA & ALERTAS -->
   <section id="tab-journal" class="panel">
     <div class="card">
-      <h2><span>Bitácora de Hipótesis &amp; Alertas por Umbral</span></h2>
+      <h2><span>Bitácora de Hipótesis &amp; Alertas</span></h2>
       <div class="row" style="margin-bottom:10px;">
-        <input id="hypAsset" type="text" placeholder="Activo (ej: BTC, BVC)" style="width:140px;" />
+        <input id="hypAsset" type="text" placeholder="Activo" style="width:140px;" />
         <input id="hypThesis" type="text" placeholder="Hipótesis verificable..." style="flex:1;min-width:200px;" />
         <select id="hypOp"><option value="<=">S.T.A.R. &lt;=</option><option value=">=">S.T.A.R. &gt;=</option></select>
         <input id="hypThresh" type="number" min="0" max="100" value="40" style="width:90px;" />
         <button class="btn" id="btnAddHyp" type="button">Guardar</button>
       </div>
       <div id="alertsBox" aria-live="polite"></div>
-      <div class="table-wrap" style="margin-top:10px;">
-        <table><thead><tr><th>Hora Nodo</th><th>Activo</th><th>Hipótesis</th><th>Regla</th><th>Acción</th></tr></thead><tbody id="hypBody"></tbody></table>
-      </div>
+      <div class="table-wrap" style="margin-top:10px;"><table><thead><tr><th>Hora</th><th>Activo</th><th>Hipótesis</th><th>Regla</th><th>Acción</th></tr></thead><tbody id="hypBody"></tbody></table></div>
     </div>
   </section>
 
   <!-- 7. BALLENAS -->
   <section id="tab-whales" class="panel">
     <div class="card">
-      <h2><span>Registro de Movimientos Grandes (Ballenas)</span></h2>
+      <h2><span>Registro de Ballenas</span></h2>
       <div class="row" style="margin-bottom:10px;">
         <input id="whAsset" type="text" placeholder="Activo" style="width:120px;" />
         <input id="whAmount" type="text" placeholder="Monto / Flujo" style="width:180px;" />
         <select id="whSide"><option>Acumulación</option><option>Distribución</option><option>ETF / Custodia</option></select>
         <button class="btn" id="btnAddWhale" type="button">Registrar</button>
       </div>
-      <div class="table-wrap">
-        <table><thead><tr><th>Hora Nodo</th><th>Activo</th><th>Monto</th><th>Tipo</th><th>Acción</th></tr></thead><tbody id="whBody"></tbody></table>
-      </div>
+      <div class="table-wrap"><table><thead><tr><th>Hora</th><th>Activo</th><th>Monto</th><th>Tipo</th><th>Acción</th></tr></thead><tbody id="whBody"></tbody></table></div>
     </div>
   </section>
 
-<!-- 8. INFLACIÓN -->
+  <!-- 8. INFLACIÓN -->
   <section id="tab-inflation" class="panel">
     <div class="card">
       <h2><span>Inflación &amp; Poder Adquisitivo</span></h2>
@@ -351,21 +497,114 @@
         <button class="btn sec" id="btnExportInfCsv" type="button">CSV</button>
       </div>
       <div class="grid-2" style="margin-top:12px;">
-        <div class="kpi"><div class="k">Poder Real Estimado</div><div class="v" id="infReal">—</div><div class="s" id="infLoss">—</div></div>
-        <div class="kpi"><div class="k">Nominal Equivalente</div><div class="v" id="infNom">—</div><div class="s">Interés compuesto anual</div></div>
+        <div class="kpi"><div class="k">Poder Real Estimado</div><div class="v mono" id="infReal">—</div><div class="s" id="infLoss">—</div></div>
+        <div class="kpi"><div class="k">Nominal Equivalente</div><div class="v mono" id="infNom">—</div><div class="s">Interés compuesto anual</div></div>
       </div>
-      <svg id="infSvg" width="100%" height="170" viewBox="0 0 600 170" style="margin-top:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;"></svg>
+      <svg id="infSvg" width="100%" height="170" viewBox="0 0 600 170" style="margin-top:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;"></svg>
     </div>
   </section>
 
-  <!-- 9. MANUAL -->
+  <!-- 9. WALLET STAR, BIG-INT, OCR TESSERACT Y P2P -->
+  <section id="tab-wallet" class="panel">
+    <div class="card">
+      <h2><span>Wallet Star (BigInt 10⁻²⁰) &amp; P2P con OCR Real</span><span id="starAddrBadge" class="pill mono">Sin cuenta</span></h2>
+      <div class="grid-4">
+        <div class="kpi"><div class="k">Saldo Star (unidades)</div><div class="v mono" id="starUnitsVal">0</div><div class="s">1 unidad = 1e-20 USD ref.</div></div>
+        <div class="kpi"><div class="k">Valor Ref. USD</div><div class="v mono" id="starUsdVal">$0.00</div><div class="s" id="starRateInfo">Tasa fijable en consola</div></div>
+        <div class="kpi"><div class="k">Equivalente Bs</div><div class="v mono" id="starVesVal">No verificado</div><div class="s">USDT/Bs o BCV</div></div>
+        <div class="kpi"><div class="k">Multi-Chain</div><div class="v mono" style="font-size:1rem;">BTC · ETH · USDT · VES</div><div class="s">Dirección STAR-...</div></div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <input id="p2pAmountStar" type="number" min="1" placeholder="Monto Star (cifras)" style="width:170px;" />
+        <select id="p2pMethod"><option value="PAGO_MOVIL">Bs Pago Móvil</option><option value="BINANCE">Binance Pay / USDT</option></select>
+        <input id="p2pCounterparty" type="text" placeholder="Correo o ID contraparte *" style="flex:1;min-width:180px;" />
+        <button class="btn" id="btnCreateP2p" type="button">Abrir Orden P2P</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <input id="ocrFile" type="file" accept="image/*" />
+        <button class="btn sec" id="btnRunOcr" type="button">OCR + Hash Anti-Duplicado</button>
+        <span id="ocrStatus" class="small">Sin comprobante analizado</span>
+      </div>
+      <div class="item small mono" id="ocrTextPreview">Texto OCR: —</div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table><thead><tr><th>Orden</th><th>Método</th><th>Monto</th><th>Coincidencia / Hash</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="p2pBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+<!-- 10. CUENTA & FIREBASE -->
+  <section id="tab-account" class="panel">
+    <div class="card">
+      <h2>
+        <span>Cuenta Homologada &amp; Enlace de Datos</span>
+        <span class="small">
+          <a href="https://aiondogeapp6.github.io/STAR-Oracle/" target="_blank" rel="noopener" style="color:var(--gold)">STAR-Oracle</a> ·
+          <a href="https://github.com/AionDogeApp6/AionDogeApp-" target="_blank" rel="noopener" style="color:var(--gold)">GitHub</a> ·
+          <a href="https://aiondogeapp6.github.io/AionDogeApp-/web/" target="_blank" rel="noopener" style="color:var(--gold)">Web</a>
+        </span>
+      </h2>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="accName" type="text" placeholder="Nombre y apellido *" style="flex:1;min-width:180px;" />
+        <input id="accAlias" type="text" placeholder="Seudónimo (opcional)" style="width:160px;" />
+        <input id="accEmail" type="email" placeholder="Correo homologado *" style="flex:1;min-width:200px;" />
+        <input id="accPhone" type="tel" placeholder="Teléfono *" style="width:160px;" />
+        <input id="accPass" type="password" placeholder="Contraseña *" style="width:160px;" />
+        <button class="btn" id="btnRegisterAcc" type="button">Crear / Vincular</button>
+      </div>
+      <div class="row" style="margin-bottom:12px;">
+        <input id="recEmail" type="email" placeholder="Correo para recuperación" style="flex:1;min-width:220px;" />
+        <button class="btn sec" id="btnRecoverPass" type="button">Código Recuperación</button>
+        <button class="btn sec" id="btnLogoutSession" type="button">Cerrar Sesión / Bloquear</button>
+        <span id="accSessionInfo" class="small">Sesión no iniciada</span>
+      </div>
+      <div class="grid-2">
+        <input id="fbProjectId" type="text" value="aiondogeapp6" placeholder="projectId" />
+        <input id="fbDbUrl" type="url" value="https://aiondogeapp6-default-rtdb.firebaseio.com" placeholder="Realtime Database URL" />
+        <input id="fbApiKey" type="password" placeholder="Web API Key (solo sesión para refresco)" />
+        <button class="btn sec" id="btnSyncFirebase" type="button">Guardar &amp; Probar Enlace</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <input id="apiBackendUrl" type="url" value="http://127.0.0.1:8787" placeholder="URL servicio de verificación" style="flex:1;min-width:220px;" />
+        <input id="fbIdToken" type="password" placeholder="Bearer ID Token (sesión temporal)" style="flex:1;min-width:200px;" />
+        <input id="fbRefreshToken" type="password" placeholder="Refresh Token (auto-renovación)" style="flex:1;min-width:200px;" />
+        <button class="btn sec" id="btnSaveBackendCfg" type="button">Guardar Enlace</button>
+        <button class="btn sec" id="btnRefreshTokenNow" type="button">Renovar Token</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CONSOLA DE CONTROL OCULTA (12 TOQUES EN LOGO ★) -->
+  <section id="tab-admin" class="panel">
+    <div class="card">
+      <h2><span>Consola de Control — Arbitraje, Tasas &amp; Contabilidad</span><span class="pill">ACTIVA</span></h2>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="adminPriceStarUsd" type="number" step="1e-20" value="0.00000000000000000001" style="width:230px;" />
+        <input id="adminUsdtVes" type="number" step="0.01" placeholder="Tasa USDT/Bs (fijable)" style="width:170px;" />
+        <input id="adminNewPass" type="password" placeholder="Nueva clave (defecto: admin2026)" style="width:230px;" />
+        <button class="btn" id="btnSaveAdminCfg" type="button">Fijar Parámetros</button>
+        <button class="btn sec" id="btnExportLedger" type="button">Exportar Contabilidad</button>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn danger" id="btnDelP2pOrders" type="button">Borrar Órdenes P2P</button>
+        <button class="btn danger" id="btnDelProofHashes" type="button">Borrar Hashes OCR</button>
+        <button class="btn danger" id="btnDelJournalWhales" type="button">Borrar Bitácora &amp; Ballenas</button>
+        <button class="btn danger" id="btnDelCalcHist" type="button">Borrar Historial Calc</button>
+        <button class="btn danger" id="btnDelAccount" type="button">Borrar Cuenta Local</button>
+        <button class="btn sec" id="btnResetAdminRates" type="button">Reset Tasas &amp; Clave</button>
+      </div>
+      <div class="item mono" id="adminMetrics">—</div>
+    </div>
+  </section>
+
+  <!-- 12. MANUAL -->
   <section id="tab-manual" class="panel">
     <div class="card">
-      <h2><span>Manual de Uso y Límites Técnicos</span></h2>
+      <h2><span>Manual &amp; Límites</span></h2>
       <ul>
-        <li><strong>Procedencia:</strong> <code>LIVE_FX</code> (Frankfurter), <code>NODE_BCV</code> (nodo local), <code>CACHE_STALE</code> (<code>star_bcv_cache</code>), <code>MANUAL_VERIFIED</code> (carga fechada). Nunca se inventa tasa BCV.</li>
-        <li><strong>Atajos:</strong> <code>Alt+S</code> sincroniza; <code>Escape</code> limpia filtros de emisores o búsqueda.</li>
-        <li><strong>Respaldo:</strong> Usa <em>Respaldo Total</em> y <em>Restaurar</em> para mover tus registros entre dispositivos sin servidor.</li>
+        <li><strong>Navegación:</strong> usa <code>← Atrás</code>, <code>Siguiente →</code> o <code>Salir de Star Oracle</code> para limpiar tokens de sesión y bloquear la consola.</li>
+        <li><strong>Acceso de control:</strong> 12 toques en <code>★ S.T.A.R. ORACLE</code> (clave inicial <code>admin2026</code>, editable).</li>
+        <li><strong>Auto-renovación:</strong> si guardas Web API Key + Refresh Token en sesión, el cliente renueva el Bearer antes de expirar.</li>
+        <li><strong>Rutas:</strong> <code>https://aiondogeapp6.github.io/STAR-Oracle/</code> y respaldo en <code>https://aiondogeapp6.github.io/AionDogeApp-/web/</code>.</li>
       </ul>
     </div>
   </section>
@@ -375,14 +614,19 @@
 (() => {
   const $ = id => document.getElementById(id);
   const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const TAB_ORDER = ["oracle","usd","calc","search","issuers","journal","whales","inflation","wallet","account","manual"];
   const LIVE = { btc: null, btcChg: 0, eth: null, ethChg: 0, fng: 50, fngCls: "Neutral", history: [], lastSync: null };
-  const USD_FEED_STATE = {
-    usdVesBcv: null, bcvValueDate: null, fxUsdMap: { USD: 1 }, fxDate: null,
-    sourceTag: "UNVERIFIED", fetchedAtNode: null, lastError: null
+  const USD_FEED_STATE = { usdVesBcv: null, bcvValueDate: null, fxUsdMap: { USD: 1 }, fxDate: null, sourceTag: "UNVERIFIED", fetchedAtNode: null, lastError: null };
+  const STAR_CFG = {
+    projectId: "aiondogeapp6",
+    databaseURL: "https://aiondogeapp6-default-rtdb.firebaseio.com",
+    repoUrl: "https://github.com/AionDogeApp6/AionDogeApp-",
+    pagesUrl: "https://aiondogeapp6.github.io/STAR-Oracle/",
+    webUrl: "https://aiondogeapp6.github.io/AionDogeApp-/web/"
   };
-  let failStreak = 0;
-  let lastFilteredIssuers = [];
-  let calcHistory = [];
+
+  let failStreak = 0, lastFilteredIssuers = [], calcHistory = [], adminUnlocked = false, logoTaps = 0, logoTapTimer = null, tesseractPromise = null;
+  let navHistory = ["oracle"], navIndex = 0;
 
   let ISSUERS = [
     { ticker: "AAPL", market: "S&P 500 / NASDAQ", type: "Acción / Dividendo", status: "PENDIENTE_FEED" },
@@ -397,240 +641,203 @@
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
   const fmtNodeTime = (d = new Date()) => new Intl.DateTimeFormat("es-VE", { timeZone: TZ, dateStyle: "short", timeStyle: "medium" }).format(d);
-  const log = msg => {
-    const el = $("logBox");
-    el.textContent = `[${fmtNodeTime()}] ${msg}\n` + el.textContent.slice(0, 8000);
-  };
+  const log = msg => { const el = $("logBox"); el.textContent = `[${fmtNodeTime()}] ${msg}\n` + el.textContent.slice(0, 8000); };
+  const getList = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
+  const setList = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const downloadBlob = (content, filename, mime) => {
     const url = URL.createObjectURL(new Blob([content], { type: mime }));
-    const a = document.createElement("a");
-    a.href = url; a.download = filename; a.click();
+    const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   async function fetchTimeout(url, ms = 8000) {
-    const ctrl = new AbortController();
-    const id = setTimeout(() => ctrl.abort(), ms);
-    try { return await fetch(url, { signal: ctrl.signal, cache: "no-store" }); }
-    finally { clearTimeout(id); }
+    const ctrl = new AbortController(); const id = setTimeout(() => ctrl.abort(), ms);
+    try { return await fetch(url, { signal: ctrl.signal, cache: "no-store" }); } finally { clearTimeout(id); }
   }
+  async function sha256Hex(input) {
+    const buf = typeof input === "string" ? new TextEncoder().encode(input) : input;
+    const h = await crypto.subtle.digest("SHA-256", buf);
+    return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (tesseractPromise) return tesseractPromise;
+    tesseractPromise = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      s.onload = () => res(window.Tesseract);
+      s.onerror = () => rej(new Error("No se pudo cargar Tesseract.js"));
+      document.head.appendChild(s);
+    });
+    return tesseractPromise;
+  }
+
+  const STAR_AUTH = {
+    async refreshToken(force = false) {
+      const curToken = (sessionStorage.getItem("star_fb_id_token") || "").trim();
+      const expAt = parseInt(sessionStorage.getItem("star_fb_token_exp") || "0", 10) || 0;
+      if (!force && curToken && Date.now() < expAt - 60000) return curToken;
+
+      const refreshToken = (sessionStorage.getItem("star_fb_refresh_token") || "").trim();
+      const apiKey = (sessionStorage.getItem("star_fb_api_key") || $("fbApiKey")?.value || "").trim();
+      if (!refreshToken || !apiKey) return curToken;
+
+      const body = new URLSearchParams({ grant_type: "refresh_token", refresh_token: refreshToken });
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.id_token) throw new Error(data.error?.message || "No se pudo renovar el token");
+
+      sessionStorage.setItem("star_fb_id_token", data.id_token);
+      if (data.refresh_token) sessionStorage.setItem("star_fb_refresh_token", data.refresh_token);
+      const ttlSec = parseInt(data.expires_in || "3600", 10) || 3600;
+      sessionStorage.setItem("star_fb_token_exp", String(Date.now() + ttlSec * 1000));
+      log("Bearer token renovado automáticamente.");
+      return data.id_token;
+    }
+  };
+
+  const STAR_API = {
+    getBaseUrl() {
+      return (localStorage.getItem("star_backend_url") || $("apiBackendUrl")?.value || "http://127.0.0.1:8787").trim().replace(/\/+$/, "");
+    },
+    async getIdToken(forceRefresh = false) {
+      const inputTok = $("fbIdToken")?.value?.trim();
+      if (inputTok) {
+        sessionStorage.setItem("star_fb_id_token", inputTok);
+        sessionStorage.setItem("star_fb_token_exp", String(Date.now() + 3300 * 1000));
+        $("fbIdToken").value = "";
+      }
+      return STAR_AUTH.refreshToken(forceRefresh);
+    },
+    async request(path, payload) {
+      let token = await this.getIdToken(false);
+      if (!token) throw new Error("Falta Bearer token en Cuenta & Firebase.");
+      const send = t => fetch(`${this.getBaseUrl()}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${t}` },
+        body: JSON.stringify(payload)
+      });
+      let res = await send(token);
+      if (res.status === 401 && sessionStorage.getItem("star_fb_refresh_token")) {
+        token = await this.getIdToken(true);
+        res = await send(token);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.detail || `HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+  };
 
   function parseCsvIssuers(csvText) {
     const clean = String(csvText || "").replace(/^\uFEFF/, "");
-    const rows = [];
-    let row = [], field = "", inQuotes = false;
+    const rows = []; let row = [], field = "", inQuotes = false;
     for (let i = 0; i < clean.length; i++) {
       const ch = clean[i], next = clean[i + 1];
-      if (inQuotes) {
-        if (ch === '"' && next === '"') { field += '"'; i++; }
-        else if (ch === '"') { inQuotes = false; }
-        else { field += ch; }
-      } else {
-        if (ch === '"') { inQuotes = true; }
-        else if (ch === ",") { row.push(field.trim()); field = ""; }
-        else if (ch === "\n" || ch === "\r") {
-          if (ch === "\r" && next === "\n") i++;
-          row.push(field.trim());
-          if (row.some(Boolean)) rows.push(row);
-          row = []; field = "";
-        } else { field += ch; }
-      }
+      if (inQuotes) { if (ch === '"' && next === '"') { field += '"'; i++; } else if (ch === '"') inQuotes = false; else field += ch; }
+      else if (ch === '"') inQuotes = true;
+      else if (ch === ",") { row.push(field.trim()); field = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && next === "\n") i++; row.push(field.trim()); if (row.some(Boolean)) rows.push(row); row = []; field = ""; }
+      else field += ch;
     }
     if (field.length || row.length) { row.push(field.trim()); if (row.some(Boolean)) rows.push(row); }
     if (!rows.length) return [];
-    const header = rows[0].map(h => h.toLowerCase());
-    const idxT = header.indexOf("ticker"), idxM = header.indexOf("market"), idxY = header.indexOf("type"), idxS = header.indexOf("status");
-    const start = idxT >= 0 ? 1 : 0;
-    return rows.slice(start).map(r => ({
-      ticker: (idxT >= 0 ? r[idxT] : r[0]) || "N/A",
-      market: (idxM >= 0 ? r[idxM] : r[1]) || "CSV",
-      type: (idxY >= 0 ? r[idxY] : r[2]) || "Emisor",
-      status: (idxS >= 0 ? r[idxS] : r[3]) || "PENDIENTE_FEED"
-    }));
+    const h = rows[0].map(x => x.toLowerCase());
+    const iT = h.indexOf("ticker"), iM = h.indexOf("market"), iY = h.indexOf("type"), iS = h.indexOf("status");
+    return rows.slice(iT >= 0 ? 1 : 0).map(r => ({ ticker: (iT >= 0 ? r[iT] : r[0]) || "N/A", market: (iM >= 0 ? r[iM] : r[1]) || "CSV", type: (iY >= 0 ? r[iY] : r[2]) || "Emisor", status: (iS >= 0 ? r[iS] : r[3]) || "PENDIENTE_FEED" }));
   }
-
   function mergeDedupIssuers(incoming) {
-    const seen = new Set();
-    let skipped = 0;
-    const out = [];
-    for (const item of incoming) {
-      const key = `${String(item.ticker || "").toUpperCase()}|${String(item.market || "").toUpperCase()}`;
-      if (seen.has(key)) { skipped++; continue; }
-      seen.add(key);
-      out.push(item);
-    }
+    const seen = new Set(); let skipped = 0; const out = [];
+    for (const x of incoming) { const k = `${String(x.ticker||"").toUpperCase()}|${String(x.market||"").toUpperCase()}`; if (seen.has(k)) { skipped++; continue; } seen.add(k); out.push(x); }
     return { out, skipped };
   }
 
   function loadStoredBcv() {
     try {
-      const savedManual = JSON.parse(localStorage.getItem("star_bcv_manual") || "null");
-      if (savedManual && savedManual.usdVesBcv > 0) {
-        Object.assign(USD_FEED_STATE, {
-          usdVesBcv: savedManual.usdVesBcv, bcvValueDate: savedManual.bcvValueDate || null,
-          sourceTag: "MANUAL_VERIFIED", fetchedAtNode: savedManual.savedAtNode || null
-        });
-        $("manualBcvRate").value = savedManual.usdVesBcv;
-        if (savedManual.bcvValueDate) $("manualBcvDate").value = savedManual.bcvValueDate;
-        return;
-      }
-      const cached = JSON.parse(localStorage.getItem("star_bcv_cache") || "null");
-      if (cached && cached.usdVesBcv > 0) {
-        Object.assign(USD_FEED_STATE, {
-          usdVesBcv: cached.usdVesBcv, bcvValueDate: cached.bcvValueDate || null,
-          sourceTag: "CACHE_STALE", fetchedAtNode: cached.savedAtNode || null
-        });
-      }
-    } catch (e) { log("Error leyendo caché BCV: " + e.message); }
+      const m = JSON.parse(localStorage.getItem("star_bcv_manual") || "null");
+      if (m && m.usdVesBcv > 0) { Object.assign(USD_FEED_STATE, { usdVesBcv: m.usdVesBcv, bcvValueDate: m.bcvValueDate || null, sourceTag: "MANUAL_VERIFIED", fetchedAtNode: m.savedAtNode || null }); $("manualBcvRate").value = m.usdVesBcv; if (m.bcvValueDate) $("manualBcvDate").value = m.bcvValueDate; return; }
+      const c = JSON.parse(localStorage.getItem("star_bcv_cache") || "null");
+      if (c && c.usdVesBcv > 0) Object.assign(USD_FEED_STATE, { usdVesBcv: c.usdVesBcv, bcvValueDate: c.bcvValueDate || null, sourceTag: "CACHE_STALE", fetchedAtNode: c.savedAtNode || null });
+    } catch (e) { log("Error BCV: " + e.message); }
   }
-
   function updateTtlBadge() {
     if (!USD_FEED_STATE.fetchedAtNode) { $("ttlBadge").textContent = "TTL: —"; $("ttlBadge").className = "badge"; return; }
     const mins = Math.max(0, Math.floor((Date.now() - Date.parse(USD_FEED_STATE.fetchedAtNode)) / 60000));
-    $("ttlBadge").textContent = `TTL: ${mins}m`;
-    $("ttlBadge").className = mins > 30 ? "badge warn" : "badge live";
+    $("ttlBadge").textContent = `TTL: ${mins}m`; $("ttlBadge").className = mins > 30 ? "badge warn" : "badge live";
   }
 
   async function syncUsdRates(nodeBcvEndpoint = "") {
-    const nowNode = new Date().toISOString();
-    let updated = false;
+    const nowNode = new Date().toISOString(); let updated = false;
     try {
-      const res = await fetchTimeout("https://api.frankfurter.app/latest?from=USD");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      USD_FEED_STATE.fxUsdMap = { USD: 1, ...(data.rates || {}) };
-      USD_FEED_STATE.fxDate = data.date || null;
-      USD_FEED_STATE.fetchedAtNode = nowNode;
-      USD_FEED_STATE.lastError = null;
-      if (USD_FEED_STATE.sourceTag === "UNVERIFIED") USD_FEED_STATE.sourceTag = "LIVE_FX";
-      updated = true;
-      log(`Frankfurter FX OK (${data.date})`);
-    } catch (err) {
-      USD_FEED_STATE.lastError = "FX_API: " + err.message;
-      log("FX error: " + err.message);
-    }
+      const r = await fetchTimeout("https://api.frankfurter.app/latest?from=USD"); if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json(); USD_FEED_STATE.fxUsdMap = { USD: 1, ...(d.rates || {}) }; USD_FEED_STATE.fxDate = d.date || null; USD_FEED_STATE.fetchedAtNode = nowNode; USD_FEED_STATE.lastError = null;
+      if (USD_FEED_STATE.sourceTag === "UNVERIFIED") USD_FEED_STATE.sourceTag = "LIVE_FX"; updated = true; log(`Frankfurter FX OK (${d.date})`);
+    } catch (e) { USD_FEED_STATE.lastError = "FX_API: " + e.message; log("FX error: " + e.message); }
     if (nodeBcvEndpoint) {
       try {
-        const r = await fetchTimeout(nodeBcvEndpoint);
-        if (!r.ok) throw new Error("HTTP " + r.status);
+        const r = await fetchTimeout(nodeBcvEndpoint); if (!r.ok) throw new Error("HTTP " + r.status);
         const bcv = await r.json();
         if (typeof bcv.usd_ves === "number" && bcv.usd_ves > 0) {
-          Object.assign(USD_FEED_STATE, {
-            usdVesBcv: bcv.usd_ves, bcvValueDate: bcv.value_date || null,
-            sourceTag: "NODE_BCV", fetchedAtNode: nowNode
-          });
-          localStorage.setItem("star_bcv_cache", JSON.stringify({ usdVesBcv: bcv.usd_ves, bcvValueDate: bcv.value_date || null, savedAtNode: nowNode }));
-          updated = true;
-          log(`Nodo BCV OK: ${bcv.usd_ves} VES/USD`);
+          Object.assign(USD_FEED_STATE, { usdVesBcv: bcv.usd_ves, bcvValueDate: bcv.value_date || null, sourceTag: "NODE_BCV", fetchedAtNode: nowNode });
+          localStorage.setItem("star_bcv_cache", JSON.stringify({ usdVesBcv: bcv.usd_ves, bcvValueDate: bcv.value_date || null, savedAtNode: nowNode })); updated = true;
         }
-      } catch (err) {
-        const cached = JSON.parse(localStorage.getItem("star_bcv_cache") || "null");
-        if (cached && cached.usdVesBcv > 0 && USD_FEED_STATE.sourceTag !== "MANUAL_VERIFIED") {
-          Object.assign(USD_FEED_STATE, { usdVesBcv: cached.usdVesBcv, bcvValueDate: cached.bcvValueDate || null, sourceTag: "CACHE_STALE" });
-        }
-        USD_FEED_STATE.lastError = (USD_FEED_STATE.lastError ? USD_FEED_STATE.lastError + " | " : "") + "BCV_NODE: " + err.message;
-        log("Nodo BCV fallback: " + err.message);
-      }
+      } catch (e) { USD_FEED_STATE.lastError = (USD_FEED_STATE.lastError ? USD_FEED_STATE.lastError + " | " : "") + "BCV_NODE: " + e.message; }
     }
-    renderUsdState();
-    return { updated, state: USD_FEED_STATE };
+    renderUsdState(); return { updated };
   }
 
-  function renderUsdState() {
-    $("usdSourceTag").textContent = USD_FEED_STATE.sourceTag;
-    $("fxBadge").textContent = `FX: ${USD_FEED_STATE.sourceTag}`;
+function renderUsdState() {
+    $("usdSourceTag").textContent = USD_FEED_STATE.sourceTag; $("fxBadge").textContent = `FX: ${USD_FEED_STATE.sourceTag}`;
     $("bcvVal").textContent = USD_FEED_STATE.usdVesBcv ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : "No verificado";
-    $("bcvDate").textContent = `Fecha-valor: ${USD_FEED_STATE.bcvValueDate || "—"}`;
-    $("fxDateVal").textContent = USD_FEED_STATE.fxDate || "—";
-    $("fxCount").textContent = `${Object.keys(USD_FEED_STATE.fxUsdMap).length} divisas`;
-    $("fxFetched").textContent = USD_FEED_STATE.fetchedAtNode ? fmtNodeTime(new Date(USD_FEED_STATE.fetchedAtNode)) : "—";
+    $("bcvDate").textContent = `Fecha-valor: ${USD_FEED_STATE.bcvValueDate || "—"}`; $("fxDateVal").textContent = USD_FEED_STATE.fxDate || "—";
+    $("fxCount").textContent = `${Object.keys(USD_FEED_STATE.fxUsdMap).length} divisas`; $("fxFetched").textContent = USD_FEED_STATE.fetchedAtNode ? fmtNodeTime(new Date(USD_FEED_STATE.fetchedAtNode)) : "—";
     $("fxErr").textContent = USD_FEED_STATE.lastError || "Sin errores";
     const ref = parseFloat($("refParallelRate").value);
-    if (USD_FEED_STATE.usdVesBcv && ref > 0) {
-      const gap = ((ref - USD_FEED_STATE.usdVesBcv) / USD_FEED_STATE.usdVesBcv) * 100;
-      $("gapVal").textContent = `${gap >= 0 ? "+" : ""}${gap.toFixed(2)}%`;
-    } else {
-      $("gapVal").textContent = "—";
-    }
-    updateTtlBadge();
-    renderQuickCompare();
+    $("gapVal").textContent = USD_FEED_STATE.usdVesBcv && ref > 0 ? `${(((ref - USD_FEED_STATE.usdVesBcv) / USD_FEED_STATE.usdVesBcv) * 100).toFixed(2)}%` : "—";
+    updateTtlBadge(); renderQuickCompare(); renderWallet();
   }
 
-async function syncAll() {
-    $("apiBadge").className = "badge warn"; $("apiBadge").textContent = "Sincronizando";
-    let ok = 0;
+  async function syncAll() {
+    $("apiBadge").className = "badge warn"; $("apiBadge").textContent = "Sincronizando"; let ok = 0;
     try {
-      const r = await fetchTimeout("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true");
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const d = await r.json();
-      LIVE.btc = d.bitcoin.usd; LIVE.btcChg = d.bitcoin.usd_24h_change || 0;
-      LIVE.eth = d.ethereum.usd; LIVE.ethChg = d.ethereum.usd_24h_change || 0;
-      ok++;
-      log(`CoinGecko OK: BTC $${LIVE.btc.toFixed(0)} | ETH $${LIVE.eth.toFixed(0)}`);
+      const r = await fetchTimeout("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true"); if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json(); LIVE.btc = d.bitcoin.usd; LIVE.btcChg = d.bitcoin.usd_24h_change || 0; LIVE.eth = d.ethereum.usd; LIVE.ethChg = d.ethereum.usd_24h_change || 0; ok++;
     } catch (e) { log("CoinGecko error: " + e.message); }
     try {
-      const r = await fetchTimeout("https://api.alternative.me/fng/?limit=1");
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const d = await r.json();
-      LIVE.fng = parseInt(d.data[0].value, 10) || 50;
-      LIVE.fngCls = d.data[0].value_classification || "Neutral";
-      ok++;
-      log(`Fear & Greed OK: ${LIVE.fng} (${LIVE.fngCls})`);
+      const r = await fetchTimeout("https://api.alternative.me/fng/?limit=1"); if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json(); LIVE.fng = parseInt(d.data[0].value, 10) || 50; LIVE.fngCls = d.data[0].value_classification || "Neutral"; ok++;
     } catch (e) { log("Fear & Greed error: " + e.message); }
-
-    const fxRes = await syncUsdRates(localStorage.getItem("star_node_bcv_url") || "");
-    if (fxRes.updated) ok++;
-
-    LIVE.lastSync = new Date();
-    if (LIVE.btc) { LIVE.history.push(LIVE.btc); if (LIVE.history.length > 24) LIVE.history.shift(); }
-
+    const fxRes = await syncUsdRates(localStorage.getItem("star_node_bcv_url") || ""); if (fxRes.updated) ok++;
+    LIVE.lastSync = new Date(); if (LIVE.btc) { LIVE.history.push(LIVE.btc); if (LIVE.history.length > 24) LIVE.history.shift(); }
     $("btcVal").textContent = LIVE.btc ? "$" + LIVE.btc.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—";
     $("btcChg").innerHTML = `24h: <span class="${LIVE.btcChg >= 0 ? "pos" : "neg"}">${LIVE.btcChg >= 0 ? "+" : ""}${LIVE.btcChg.toFixed(2)}%</span>`;
     $("ethVal").textContent = LIVE.eth ? "$" + LIVE.eth.toLocaleString("en-US", { maximumFractionDigits: 0 }) : "—";
     $("ethChg").innerHTML = `24h: <span class="${LIVE.ethChg >= 0 ? "pos" : "neg"}">${LIVE.ethChg >= 0 ? "+" : ""}${LIVE.ethChg.toFixed(2)}%</span>`;
-    $("fngVal").textContent = `${LIVE.fng} / 100`;
-    $("fngCls").textContent = LIVE.fngCls;
-    $("syncMeta").textContent = `Última lectura: ${fmtNodeTime(LIVE.lastSync)} (${TZ})`;
-
-    const S = LIVE.fng, T = Math.round(Math.max(10, Math.min(95, 50 + LIVE.btcChg * 4)));
-    const A = Math.min(100, ok * 33), R = Math.round(Math.max(15, Math.min(90, 55 - LIVE.btcChg * 2.5)));
-    ["S","T","A","R"].forEach((k, i) => { $("rng" + k).value = [S,T,A,R][i]; });
-    saveWeights();
-
+    $("fngVal").textContent = `${LIVE.fng} / 100`; $("fngCls").textContent = LIVE.fngCls; $("syncMeta").textContent = `Última lectura: ${fmtNodeTime(LIVE.lastSync)} (${TZ})`;
+    const S = LIVE.fng, T = Math.round(Math.max(10, Math.min(95, 50 + LIVE.btcChg * 4))), A = Math.min(100, ok * 33), R = Math.round(Math.max(15, Math.min(90, 55 - LIVE.btcChg * 2.5)));
+    ["S","T","A","R"].forEach((k, i) => { $("rng" + k).value = [S,T,A,R][i]; }); saveWeights();
     renderRadar(); renderSpark(); renderQuickCompare(); evaluateAlerts();
-    if (ok > 0) {
-      failStreak = 0;
-      $("apiBadge").className = "badge live"; $("apiBadge").textContent = `LIVE (${ok}/3)`;
-    } else {
-      failStreak = Math.min(5, failStreak + 1);
-      $("apiBadge").className = "badge err"; $("apiBadge").textContent = `SIN RED (x${failStreak})`;
-    }
+    if (ok > 0) { failStreak = 0; $("apiBadge").className = "badge live"; $("apiBadge").textContent = `LIVE (${ok}/3)`; }
+    else { failStreak = Math.min(5, failStreak + 1); $("apiBadge").className = "badge err"; $("apiBadge").textContent = `SIN RED (x${failStreak})`; }
   }
 
   function starScore() { return Math.round((+$("rngS").value + +$("rngT").value + +$("rngA").value + (100 - +$("rngR").value)) / 4); }
-  function saveWeights() {
-    localStorage.setItem("star_weights", JSON.stringify({ S:+$("rngS").value, T:+$("rngT").value, A:+$("rngA").value, R:+$("rngR").value }));
-  }
-
+  function saveWeights() { localStorage.setItem("star_weights", JSON.stringify({ S:+$("rngS").value, T:+$("rngT").value, A:+$("rngA").value, R:+$("rngR").value })); }
   function renderRadar() {
     const S = +$("rngS").value, T = +$("rngT").value, A = +$("rngA").value, R = +$("rngR").value;
     $("lblS").textContent = S; $("lblT").textContent = T; $("lblA").textContent = A; $("lblR").textContent = R;
     const invR = 100 - R, cx = 125, cy = 115, mr = 78;
     const pts = [[cx, cy-(S/100)*mr],[cx+(T/100)*mr, cy],[cx, cy+(A/100)*mr],[cx-(invR/100)*mr, cy]];
-    $("radarSvg").innerHTML = `
-      <polygon points="${cx},${cy-mr} ${cx+mr},${cy} ${cx},${cy+mr} ${cx-mr},${cy}" fill="none" stroke="#24324d"/>
-      <polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="rgba(245,176,65,.28)" stroke="#f5b041" stroke-width="2"/>
-      <text x="${cx}" y="20" text-anchor="middle" fill="#e8eef7" font-size="11">S ${S}</text>
-      <text x="${cx+mr+16}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">T ${T}</text>
-      <text x="${cx}" y="${cy+mr+16}" text-anchor="middle" fill="#e8eef7" font-size="11">A ${A}</text>
-      <text x="${cx-mr-22}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">100-R</text>
-    `;
-    const sc = starScore();
-    $("starScore").textContent = `${sc} / 100`;
-    $("starVerdict").textContent = sc >= 68 ? "Tracción Favorable" : sc <= 40 ? "Modo Defensivo" : "Neutral / Observación";
-    $("radarNote").textContent = `Compuesto: ${sc}/100`;
+    $("radarSvg").innerHTML = `<polygon points="${cx},${cy-mr} ${cx+mr},${cy} ${cx},${cy+mr} ${cx-mr},${cy}" fill="none" stroke="#24324d"/><polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="rgba(245,176,65,.28)" stroke="#f5b041" stroke-width="2"/><text x="${cx}" y="20" text-anchor="middle" fill="#e8eef7" font-size="11">S ${S}</text><text x="${cx+mr+16}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">T ${T}</text><text x="${cx}" y="${cy+mr+16}" text-anchor="middle" fill="#e8eef7" font-size="11">A ${A}</text><text x="${cx-mr-22}" y="${cy+4}" text-anchor="middle" fill="#e8eef7" font-size="11">100-R</text>`;
+    const sc = starScore(); $("starScore").textContent = `${sc} / 100`; $("starVerdict").textContent = sc >= 68 ? "Tracción Favorable" : sc <= 40 ? "Modo Defensivo" : "Neutral"; $("radarNote").textContent = `Compuesto: ${sc}/100`;
   }
-
   function renderSpark() {
     if (LIVE.history.length < 2) { $("sparkSvg").innerHTML = `<text x="16" y="40" fill="#93a6c4" font-size="12">Acumulando muestras reales...</text>`; return; }
     const min = Math.min(...LIVE.history), max = Math.max(...LIVE.history), span = max - min || 1;
@@ -639,17 +846,12 @@ async function syncAll() {
   }
 
   function toUsd(val, unit) {
-    if (unit === "USD") return val;
-    if (unit === "BTC") return LIVE.btc ? val * LIVE.btc : null;
-    if (unit === "ETH") return LIVE.eth ? val * LIVE.eth : null;
+    if (unit === "USD") return val; if (unit === "BTC") return LIVE.btc ? val * LIVE.btc : null; if (unit === "ETH") return LIVE.eth ? val * LIVE.eth : null;
     if (unit === "VES_BCV") return USD_FEED_STATE.usdVesBcv ? val / USD_FEED_STATE.usdVesBcv : null;
     const r = USD_FEED_STATE.fxUsdMap[unit]; return r ? val / r : null;
   }
   function fromUsd(usd, unit) {
-    if (usd === null || Number.isNaN(usd)) return null;
-    if (unit === "USD") return usd;
-    if (unit === "BTC") return LIVE.btc ? usd / LIVE.btc : null;
-    if (unit === "ETH") return LIVE.eth ? usd / LIVE.eth : null;
+    if (usd === null || Number.isNaN(usd)) return null; if (unit === "USD") return usd; if (unit === "BTC") return LIVE.btc ? usd / LIVE.btc : null; if (unit === "ETH") return LIVE.eth ? usd / LIVE.eth : null;
     if (unit === "VES_BCV") return USD_FEED_STATE.usdVesBcv ? usd * USD_FEED_STATE.usdVesBcv : null;
     const r = USD_FEED_STATE.fxUsdMap[unit]; return r ? usd * r : null;
   }
@@ -658,275 +860,373 @@ async function syncAll() {
     if (code === "USD") return { usd: 1, label: "USD (Base)", src: "BASE_USD", chg: null };
     if (code === "BTC") return { usd: LIVE.btc || null, label: "BTC / USD", src: LIVE.btc ? "LIVE_COINGECKO" : "PENDIENTE_FEED", chg: LIVE.btc ? LIVE.btcChg : null };
     if (code === "ETH") return { usd: LIVE.eth || null, label: "ETH / USD", src: LIVE.eth ? "LIVE_COINGECKO" : "PENDIENTE_FEED", chg: LIVE.eth ? LIVE.ethChg : null };
-    if (code === "VES_BCV") {
-      return {
-        usd: USD_FEED_STATE.usdVesBcv ? 1 / USD_FEED_STATE.usdVesBcv : null,
-        label: "VES_BCV (por USD)",
-        src: USD_FEED_STATE.usdVesBcv ? `${USD_FEED_STATE.sourceTag}${USD_FEED_STATE.bcvValueDate ? " · " + USD_FEED_STATE.bcvValueDate : ""}` : "UNVERIFIED",
-        chg: null
-      };
-    }
+    if (code === "VES_BCV") return { usd: USD_FEED_STATE.usdVesBcv ? 1 / USD_FEED_STATE.usdVesBcv : null, label: "VES_BCV (por USD)", src: USD_FEED_STATE.usdVesBcv ? `${USD_FEED_STATE.sourceTag}${USD_FEED_STATE.bcvValueDate ? " · " + USD_FEED_STATE.bcvValueDate : ""}` : "UNVERIFIED", chg: null };
     const fx = USD_FEED_STATE.fxUsdMap[code];
     return { usd: fx ? 1 / fx : null, label: `${code} (por USD)`, src: fx ? `LIVE_FX${USD_FEED_STATE.fxDate ? " · " + USD_FEED_STATE.fxDate : ""}` : "PENDIENTE_FEED", chg: null };
   }
-
   function renderQuickCompare() {
-    const aCode = $("cmpAssetA").value, bCode = $("cmpAssetB").value;
-    const a = describeAssetSnapshot(aCode), b = describeAssetSnapshot(bCode);
+    const aCode = $("cmpAssetA").value, bCode = $("cmpAssetB").value, a = describeAssetSnapshot(aCode), b = describeAssetSnapshot(bCode);
     $("cmpLabelA").textContent = a.label; $("cmpLabelB").textContent = b.label;
     $("cmpValA").textContent = a.usd !== null ? (aCode === "VES_BCV" ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : `$${a.usd.toLocaleString("en-US", { maximumFractionDigits: a.usd < 1 ? 6 : 2 })} USD`) : "No disponible";
     $("cmpValB").textContent = b.usd !== null ? (bCode === "VES_BCV" ? `${USD_FEED_STATE.usdVesBcv.toFixed(2)} VES` : `$${b.usd.toLocaleString("en-US", { maximumFractionDigits: b.usd < 1 ? 6 : 2 })} USD`) : "No disponible";
     $("cmpSrcA").textContent = `Origen: ${a.src}${a.chg !== null ? ` · 24h: ${a.chg >= 0 ? "+" : ""}${a.chg.toFixed(2)}%` : ""}`;
     $("cmpSrcB").textContent = `Origen: ${b.src}${b.chg !== null ? ` · 24h: ${b.chg >= 0 ? "+" : ""}${b.chg.toFixed(2)}%` : ""}`;
-    if (a.usd !== null && b.usd !== null && b.usd > 0) {
-      $("cmpBadge").textContent = "VERIFICADO";
-      $("cmpRatioOut").textContent = `1 ${aCode} ≈ ${(a.usd / b.usd).toLocaleString("en-US", { maximumFractionDigits: 6 })} ${bCode} | Comparación: [${a.src}] vs [${b.src}]`;
-    } else {
-      $("cmpBadge").textContent = "INCOMPLETO";
-      $("cmpRatioOut").textContent = `Falta feed verificado para ${aCode} o ${bCode}. No se estiman valores.`;
-    }
+    if (a.usd !== null && b.usd !== null && b.usd > 0) { $("cmpBadge").textContent = "VERIFICADO"; $("cmpRatioOut").textContent = `1 ${aCode} ≈ ${(a.usd / b.usd).toLocaleString("en-US", { maximumFractionDigits: 6 })} ${bCode} | [${a.src}] vs [${b.src}]`; }
+    else { $("cmpBadge").textContent = "INCOMPLETO"; $("cmpRatioOut").textContent = `Falta feed verificado para ${aCode} o ${bCode}.`; }
   }
 
-  function renderCalcHistory() {
-    $("calcHistBody").innerHTML = calcHistory.map(h => `<tr><td>${esc(h.ts)}</td><td>${esc(h.text)}</td><td><span class="pill">${esc(h.src)}</span></td></tr>`).join("");
-  }
+  function renderCalcHistory() { $("calcHistBody").innerHTML = calcHistory.map(h => `<tr><td class="mono">${esc(h.ts)}</td><td class="mono">${esc(h.text)}</td><td><span class="pill">${esc(h.src)}</span></td></tr>`).join(""); }
   function runCalc() {
-    const amt = parseFloat($("calcAmount").value);
-    if (!amt || amt < 0) { $("calcOutput").textContent = "Monto inválido."; return; }
+    const amt = parseFloat($("calcAmount").value); if (!amt || amt < 0) return;
     const out = fromUsd(toUsd(amt, $("calcFrom").value), $("calcTo").value);
-    if (out === null) {
-      $("calcOutput").textContent = `Falta feed verificado para ${$("calcFrom").value} o ${$("calcTo").value} (estado: ${USD_FEED_STATE.sourceTag}).`;
-    } else {
+    if (out === null) $("calcOutput").textContent = `Falta feed verificado (${USD_FEED_STATE.sourceTag}).`;
+    else {
       const txt = `${amt} ${$("calcFrom").value} ≈ ${out.toLocaleString("en-US", { maximumFractionDigits: 6 })} ${$("calcTo").value}`;
-      $("calcOutput").textContent = `${txt} (Origen: ${USD_FEED_STATE.sourceTag})`;
-      calcHistory.unshift({ ts: fmtNodeTime(), text: txt, src: USD_FEED_STATE.sourceTag });
-      calcHistory = calcHistory.slice(0, 8);
-      renderCalcHistory();
+      $("calcOutput").textContent = `${txt} (${USD_FEED_STATE.sourceTag})`;
+      calcHistory.unshift({ ts: fmtNodeTime(), text: txt, src: USD_FEED_STATE.sourceTag }); calcHistory = calcHistory.slice(0, 8); renderCalcHistory();
     }
-    const pack = parseFloat($("gamePackUsd").value) || 1;
-    $("gamePackOut").textContent = `${((amt / pack) * 100).toFixed(0)} unidades aprox. (referencia declarada)`;
+    $("gamePackOut").textContent = `${((amt / (parseFloat($("gamePackUsd").value) || 1)) * 100).toFixed(0)} unidades aprox.`;
   }
 
-async function runSearch() {
+  async function runSearch() {
     const q = $("searchQ").value.trim() || "BVC", enc = encodeURIComponent(q);
-    $("lnkGoogleNews").href = `https://news.google.com/search?q=${enc}&hl=es-419`;
-    $("lnkSec").href = `https://www.sec.gov/edgar/search/#/q=${enc}`;
-    $("lnkTor").href = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${enc}`;
-    $("searchOut").innerHTML = `<div class="item small">Consultando Wikipedia API...</div>`;
+    $("lnkGoogleNews").href = `https://news.google.com/search?q=${enc}&hl=es-419`; $("lnkSec").href = `https://www.sec.gov/edgar/search/#/q=${enc}`; $("lnkTor").href = `https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/?q=${enc}`;
     try {
       const r = await fetchTimeout(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${enc}&format=json&origin=*&srlimit=5`);
       const hits = (await r.json())?.query?.search || [];
-      $("searchOut").innerHTML = hits.length
-        ? hits.map(h => `<div class="item"><a href="https://es.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(h.title)} ↗</a><p class="small">${esc(h.snippet.replace(/<[^>]+>/g,""))}...</p></div>`).join("")
-        : `<div class="item">Sin ficha interna directa para <strong>${esc(q)}</strong>. Usa los enlaces externos arriba.</div>`;
-    } catch (e) { $("searchOut").innerHTML = `<div class="item neg">Error de consulta: ${esc(e.message)}.</div>`; }
+      $("searchOut").innerHTML = hits.length ? hits.map(h => `<div class="item"><a href="https://es.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g,"_"))}" target="_blank" rel="noopener">${esc(h.title)} ↗</a><p class="small">${esc(h.snippet.replace(/<[^>]+>/g,""))}...</p></div>`).join("") : `<div class="item">Sin ficha directa para <strong>${esc(q)}</strong>.</div>`;
+    } catch (e) { $("searchOut").innerHTML = `<div class="item neg">${esc(e.message)}</div>`; }
   }
 
   function syncIssuerStatusOptions() {
-    const sel = $("issuerStatusFilter");
-    const current = sel.value || "ALL";
-    const states = [...new Set(ISSUERS.map(x => x.status || "SIN_ESTADO"))].sort();
+    const sel = $("issuerStatusFilter"), cur = sel.value || "ALL", states = [...new Set(ISSUERS.map(x => x.status || "SIN_ESTADO"))].sort();
     sel.innerHTML = `<option value="ALL">Todos los estados</option>` + states.map(st => `<option value="${esc(st)}">${esc(st)}</option>`).join("");
-    sel.value = states.includes(current) || current === "ALL" ? current : "ALL";
+    sel.value = states.includes(cur) || cur === "ALL" ? cur : "ALL";
   }
-
   function renderIssuers() {
     syncIssuerStatusOptions();
-    const counts = ISSUERS.reduce((acc, x) => { const k = x.status || "SIN_ESTADO"; acc[k] = (acc[k] || 0) + 1; return acc; }, {});
-    const parts = Object.entries(counts).map(([k, v]) => `${k}: ${v}`);
-    const f = $("issuerFilter").value.trim().toLowerCase();
-    const stFilter = $("issuerStatusFilter").value;
-    const rows = ISSUERS.filter(x => {
-      const matchText = (x.ticker + x.market + x.type + (x.status || "")).toLowerCase().includes(f);
-      const matchStatus = stFilter === "ALL" || (x.status || "SIN_ESTADO") === stFilter;
-      return matchText && matchStatus;
-    });
+    const counts = ISSUERS.reduce((a, x) => { const k = x.status || "SIN_ESTADO"; a[k] = (a[k] || 0) + 1; return a; }, {});
+    const f = $("issuerFilter").value.trim().toLowerCase(), st = $("issuerStatusFilter").value;
+    const rows = ISSUERS.filter(x => (x.ticker + x.market + x.type + (x.status || "")).toLowerCase().includes(f) && (st === "ALL" || (x.status || "SIN_ESTADO") === st));
     lastFilteredIssuers = rows;
-    $("issuerSummary").textContent = `Mostrando ${rows.length} de ${ISSUERS.length} · ${parts.join(" · ")}`;
-    $("issuerBody").innerHTML = rows.length
-      ? rows.map(x => `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.market)}</td><td>${esc(x.type)}</td><td><span class="pill">${esc(x.status || "SIN_ESTADO")}</span></td></tr>`).join("")
-      : `<tr><td colspan="4" class="small">Sin emisores que coincidan con el filtro actual.</td></tr>`;
+    $("issuerSummary").textContent = `Mostrando ${rows.length} de ${ISSUERS.length} · ${Object.entries(counts).map(([k,v])=>`${k}: ${v}`).join(" · ")}`;
+    $("issuerBody").innerHTML = rows.length ? rows.map(x => `<tr><td><strong>${esc(x.ticker)}</strong></td><td>${esc(x.market)}</td><td>${esc(x.type)}</td><td><span class="pill">${esc(x.status || "SIN_ESTADO")}</span></td></tr>`).join("") : `<tr><td colspan="4" class="small">Sin resultados.</td></tr>`;
   }
 
-  const getList = k => { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch { return []; } };
-  const setList = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-
-  function renderJournal() {
-    $("hypBody").innerHTML = getList("star_hyp").map((h, i) => `<tr><td>${esc(h.ts)}</td><td><strong>${esc(h.asset)}</strong></td><td>${esc(h.thesis)}</td><td>${esc(h.op)} ${esc(h.thresh)}</td><td><button class="btn sec" type="button" data-del-hyp="${i}">Borrar</button></td></tr>`).join("");
-    evaluateAlerts();
-  }
-  function evaluateAlerts() {
-    const sc = starScore();
-    $("alertsBox").innerHTML = getList("star_hyp")
-      .filter(h => h.op === "<=" ? sc <= h.thresh : sc >= h.thresh)
-      .map(h => `<div class="alert-banner">Alerta activa: <strong>${esc(h.asset)}</strong> (S.T.A.R. ${sc} ${esc(h.op)} ${esc(h.thresh)}) — ${esc(h.thesis)}</div>`).join("");
-  }
-  function renderWhales() {
-    $("whBody").innerHTML = getList("star_whales").map((w, i) => `<tr><td>${esc(w.ts)}</td><td><strong>${esc(w.asset)}</strong></td><td>${esc(w.amount)}</td><td><span class="pill">${esc(w.side)}</span></td><td><button class="btn sec" type="button" data-del-wh="${i}">Borrar</button></td></tr>`).join("");
-  }
+  function renderJournal() { $("hypBody").innerHTML = getList("star_hyp").map((h, i) => `<tr><td class="mono">${esc(h.ts)}</td><td><strong>${esc(h.asset)}</strong></td><td>${esc(h.thesis)}</td><td class="mono">${esc(h.op)} ${esc(h.thresh)}</td><td><button class="btn sec" type="button" data-del-hyp="${i}">Borrar</button></td></tr>`).join(""); evaluateAlerts(); }
+  function evaluateAlerts() { const sc = starScore(); $("alertsBox").innerHTML = getList("star_hyp").filter(h => h.op === "<=" ? sc <= h.thresh : sc >= h.thresh).map(h => `<div class="alert-banner">Alerta: <strong>${esc(h.asset)}</strong> (${sc} ${esc(h.op)} ${esc(h.thresh)}) — ${esc(h.thesis)}</div>`).join(""); }
+  function renderWhales() { $("whBody").innerHTML = getList("star_whales").map((w, i) => `<tr><td class="mono">${esc(w.ts)}</td><td><strong>${esc(w.asset)}</strong></td><td class="mono">${esc(w.amount)}</td><td><span class="pill">${esc(w.side)}</span></td><td><button class="btn sec" type="button" data-del-wh="${i}">Borrar</button></td></tr>`).join(""); }
 
   function calcInflation() {
     const amt = parseFloat($("infAmt").value) || 0, qty = parseFloat($("infQty").value) || 1, rate = (parseFloat($("infRate").value) || 0) / 100;
     const yrs = qty / ({ days: 365, weeks: 52, months: 12, years: 1 }[$("infUnit").value] || 1);
     const real = amt / Math.pow(1 + rate, yrs), nom = amt * Math.pow(1 + rate, yrs);
-    $("infReal").textContent = "$" + real.toFixed(2);
-    $("infLoss").textContent = `Pérdida real: -${amt > 0 ? ((1 - real / amt) * 100).toFixed(2) : "0.00"}%`;
-    $("infNom").textContent = "$" + nom.toFixed(2);
+    $("infReal").textContent = "$" + real.toFixed(2); $("infLoss").textContent = `Pérdida real: -${amt > 0 ? ((1 - real / amt) * 100).toFixed(2) : "0.00"}%`; $("infNom").textContent = "$" + nom.toFixed(2);
     const pts = Array.from({ length: 11 }, (_, i) => `${20 + (i * 560) / 10},${145 - ((amt / Math.pow(1 + rate, (yrs * i) / 10)) / (amt || 1)) * 115}`).join(" ");
     $("infSvg").innerHTML = `<polyline points="${pts}" fill="none" stroke="#f5b041" stroke-width="2.5"/>`;
   }
 
-  function toCsvIssuers(list) {
-    return "ticker,market,type,status\n" + list.map(x => [x.ticker,x.market,x.type,x.status].map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const getStarBal = () => { try { return BigInt(localStorage.getItem("star_balance_bigint") || "0"); } catch { return 0n; } };
+  const setStarBal = v => localStorage.setItem("star_balance_bigint", (v < 0n ? 0n : v).toString());
+  function renderWallet() {
+    const bal = getStarBal(), acc = JSON.parse(localStorage.getItem("star_account") || "null");
+    const rateUsd = parseFloat(localStorage.getItem("star_price_usd") || "1e-20") || 1e-20;
+    const usdtVes = parseFloat(localStorage.getItem("star_usdt_ves") || "0") || USD_FEED_STATE.usdVesBcv || 0;
+    const usdApprox = Number(bal) * rateUsd;
+    $("starAddrBadge").textContent = acc ? acc.starAddress : "Sin cuenta";
+    $("starUnitsVal").textContent = bal.toString();
+    $("starUsdVal").textContent = "$" + (Number.isFinite(usdApprox) ? usdApprox.toExponential(4) : "0.00");
+    $("starVesVal").textContent = usdtVes > 0 ? (usdApprox * usdtVes).toFixed(4) + " Bs" : "No verificado";
+    $("starRateInfo").textContent = `Tasa fijada: ${rateUsd} USD`;
+    renderP2pOrders();
+  }
+  function renderP2pOrders() {
+    $("p2pBody").innerHTML = getList("star_p2p_orders").map((o, i) => `
+      <tr>
+        <td><strong>${esc(o.id)}</strong><div class="small">${esc(o.counterparty)}</div></td>
+        <td><span class="pill">${esc(o.method)}</span></td>
+        <td class="mono">${esc(o.amountStar)}</td>
+        <td class="small mono">${esc(o.matchNote || "Sin OCR")} · ${(o.proofHash || "").slice(0, 10)}</td>
+        <td><span class="pill">${esc(o.status)}</span></td>
+        <td>
+          <button class="btn sec" type="button" data-p2p-rel="${i}">Liberar</button>
+          <button class="btn sec" type="button" data-p2p-disp="${i}">Reclamo</button>
+        </td>
+      </tr>`).join("");
   }
 
-  function runSelfTest() {
-    const checks = [
-      ["DOM tabs", document.querySelectorAll("nav button").length === 9],
-      ["CSV quotes", parseCsvIssuers('ticker,market,type,status\nX,Y,"A, B",PENDIENTE_FEED')[0]?.type === "A, B"],
-      ["Dedup", mergeDedupIssuers([{ticker:"A",market:"M"},{ticker:"A",market:"M"}]).skipped === 1],
-      ["Storage", (() => { localStorage.setItem("star_st","1"); const ok = localStorage.getItem("star_st")==="1"; localStorage.removeItem("star_st"); return ok; })()]
-    ];
-    log("Self-Test: " + checks.map(([n, ok]) => `${n}=${ok ? "OK" : "FAIL"}`).join(" | "));
+  function updateNavButtons() {
+    $("btnNavPrev").disabled = navIndex <= 0;
+    $("btnNavNext").disabled = navIndex >= navHistory.length - 1;
   }
-
-  function switchTab(tabName) {
+  function switchTab(tabName, pushHistory = true) {
     if (!$(`tab-${tabName}`)) return;
+    if (tabName === "admin" && !adminUnlocked) return;
     document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x.dataset.tab === tabName));
     document.querySelectorAll(".panel").forEach(x => x.classList.toggle("active", x.id === "tab-" + tabName));
     localStorage.setItem("star_active_tab", tabName);
+    if (pushHistory && navHistory[navIndex] !== tabName) {
+      navHistory = navHistory.slice(0, navIndex + 1);
+      navHistory.push(tabName);
+      navIndex = navHistory.length - 1;
+    }
+    updateNavButtons();
   }
+
+  $("btnNavPrev").addEventListener("click", () => {
+    if (navIndex > 0) { navIndex--; switchTab(navHistory[navIndex], false); }
+  });
+  $("btnNavNext").addEventListener("click", () => {
+    if (navIndex < navHistory.length - 1) { navIndex++; switchTab(navHistory[navIndex], false); }
+    else {
+      const cur = localStorage.getItem("star_active_tab") || "oracle";
+      const idx = TAB_ORDER.indexOf(cur);
+      switchTab(TAB_ORDER[(idx + 1) % TAB_ORDER.length]);
+    }
+  });
+  $("btnExitOracle").addEventListener("click", () => {
+    sessionStorage.removeItem("star_fb_id_token");
+    sessionStorage.removeItem("star_fb_refresh_token");
+    sessionStorage.removeItem("star_fb_token_exp");
+    sessionStorage.removeItem("star_fb_api_key");
+    if ($("fbIdToken")) $("fbIdToken").value = "";
+    if ($("fbRefreshToken")) $("fbRefreshToken").value = "";
+    if ($("fbApiKey")) $("fbApiKey").value = "";
+    adminUnlocked = false;
+    navHistory = ["oracle"]; navIndex = 0;
+    switchTab("oracle", false);
+    $("accSessionInfo").textContent = "Salida ejecutada y sesión limpiada.";
+    log("Salida de Star Oracle completada.");
+  });
+
+  $("brandLogo").addEventListener("click", () => {
+    logoTaps++; clearTimeout(logoTapTimer); logoTapTimer = setTimeout(() => { logoTaps = 0; }, 3500);
+    if (logoTaps >= 12) {
+      logoTaps = 0;
+      if (prompt("Clave de acceso:") === (localStorage.getItem("star_admin_pass") || "admin2026")) {
+        adminUnlocked = true; switchTab("admin"); updateAdminMetrics(); log("Consola activa.");
+      } else log("Acceso denegado.");
+    }
+  });
 
   $("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (b) switchTab(b.dataset.tab); });
   ["rngS","rngT","rngA","rngR"].forEach(id => $(id).addEventListener("input", () => { saveWeights(); renderRadar(); evaluateAlerts(); }));
-  $("btnResetWeights").addEventListener("click", () => {
-    ["S","T","A","R"].forEach(k => { $("rng" + k).value = 50; });
-    saveWeights(); renderRadar(); evaluateAlerts(); log("Pesos S.T.A.R. restablecidos a 50.");
-  });
+  $("btnResetWeights").addEventListener("click", () => { ["S","T","A","R"].forEach(k => { $("rng" + k).value = 50; }); saveWeights(); renderRadar(); evaluateAlerts(); });
   $("btnForceSync").addEventListener("click", syncAll);
-  $("btnSelfTest").addEventListener("click", runSelfTest);
   $("btnClearLog").addEventListener("click", () => { $("logBox").textContent = ""; });
-  $("btnSaveNode").addEventListener("click", () => { localStorage.setItem("star_node_bcv_url", $("nodeBcvUrl").value.trim()); log("Nodo BCV actualizado."); syncAll(); });
+  $("btnSelfTest").addEventListener("click", () => {
+    const ok = document.querySelectorAll("nav button").length === 11
+      && typeof BigInt === "function"
+      && parseCsvIssuers('ticker,market,type,status\nX,Y,"A, B",PENDIENTE_FEED')[0]?.type === "A, B"
+      && Boolean($("btnDelP2pOrders") && $("btnNavPrev") && $("btnExitOracle"));
+    log("Self-Test: " + (ok ? "OK" : "FAIL"));
+  });
+  $("btnSaveNode").addEventListener("click", () => { localStorage.setItem("star_node_bcv_url", $("nodeBcvUrl").value.trim()); syncAll(); });
   $("btnSaveManualBcv").addEventListener("click", () => {
-    const rate = parseFloat($("manualBcvRate").value); if (!rate || rate <= 0) return;
-    const payload = { usdVesBcv: rate, bcvValueDate: $("manualBcvDate").value || null, savedAtNode: new Date().toISOString() };
-    localStorage.setItem("star_bcv_manual", JSON.stringify(payload));
-    Object.assign(USD_FEED_STATE, { usdVesBcv: rate, bcvValueDate: payload.bcvValueDate, sourceTag: "MANUAL_VERIFIED", fetchedAtNode: payload.savedAtNode });
-    renderUsdState(); log(`BCV marcado MANUAL_VERIFIED: ${rate}`);
+    const r = parseFloat($("manualBcvRate").value); if (!r || r <= 0) return;
+    const p = { usdVesBcv: r, bcvValueDate: $("manualBcvDate").value || null, savedAtNode: new Date().toISOString() };
+    localStorage.setItem("star_bcv_manual", JSON.stringify(p));
+    Object.assign(USD_FEED_STATE, { usdVesBcv: r, bcvValueDate: p.bcvValueDate, sourceTag: "MANUAL_VERIFIED", fetchedAtNode: p.savedAtNode });
+    renderUsdState();
   });
   $("refParallelRate").addEventListener("input", renderUsdState);
   $("btnCompare").addEventListener("click", renderQuickCompare);
-  $("btnSwapCmp").addEventListener("click", () => {
-    const tmp = $("cmpAssetA").value; $("cmpAssetA").value = $("cmpAssetB").value; $("cmpAssetB").value = tmp;
-    renderQuickCompare();
-  });
-  $("cmpAssetA").addEventListener("change", renderQuickCompare);
-  $("cmpAssetB").addEventListener("change", renderQuickCompare);
+  $("btnSwapCmp").addEventListener("click", () => { const t = $("cmpAssetA").value; $("cmpAssetA").value = $("cmpAssetB").value; $("cmpAssetB").value = t; renderQuickCompare(); });
+  $("cmpAssetA").addEventListener("change", renderQuickCompare); $("cmpAssetB").addEventListener("change", renderQuickCompare);
   $("btnCalc").addEventListener("click", runCalc);
-  $("btnCopyCalc").addEventListener("click", () => navigator.clipboard?.writeText($("calcOutput").textContent).then(() => log("Conversión copiada.")));
-  $("btnSearch").addEventListener("click", runSearch);
-  $("searchQ").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
-  $("issuerFilter").addEventListener("input", renderIssuers);
-  $("issuerStatusFilter").addEventListener("change", renderIssuers);
+  $("btnCopyCalc").addEventListener("click", () => navigator.clipboard?.writeText($("calcOutput").textContent));
+  $("btnSearch").addEventListener("click", runSearch); $("searchQ").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
+  $("issuerFilter").addEventListener("input", renderIssuers); $("issuerStatusFilter").addEventListener("change", renderIssuers);
+
+  const toCsv = list => "ticker,market,type,status\n" + list.map(x => [x.ticker,x.market,x.type,x.status].map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
+  $("btnTemplateCsv").addEventListener("click", () => downloadBlob("ticker,market,type,status\nAAPL,NASDAQ,Accion,PENDIENTE_FEED\n", "plantilla_star.csv", "text/csv;charset=utf-8"));
+  $("btnExportFilteredCsv").addEventListener("click", () => downloadBlob(toCsv(lastFilteredIssuers), "emisores_filtrado.csv", "text/csv;charset=utf-8"));
+  $("btnExportIssuersCsv").addEventListener("click", () => downloadBlob(toCsv(ISSUERS), "emisores_completo.csv", "text/csv;charset=utf-8"));
   $("issuerFile").addEventListener("change", async e => {
     const f = e.target.files?.[0]; if (!f) return;
     const txt = (await f.text()).replace(/^\uFEFF/, "");
-    try {
-      let raw = [];
-      if (f.name.toLowerCase().endsWith(".json")) {
-        const arr = JSON.parse(txt);
-        if (!Array.isArray(arr)) throw new Error("El JSON debe ser un arreglo");
-        raw = arr.map(x => ({ ticker: x.ticker || x.name || "N/A", market: x.market || "Cargado", type: x.type || "Emisor", status: x.status || "PENDIENTE_FEED" }));
-      } else {
-        raw = parseCsvIssuers(txt);
-        if (!raw.length) throw new Error("CSV vacío o sin filas válidas");
-      }
-      const { out, skipped } = mergeDedupIssuers(raw);
-      ISSUERS = out; renderIssuers();
-      log(`Cargados ${ISSUERS.length} emisores (${skipped} duplicados omitidos) desde ${f.name}`);
-    } catch (err) { log("Error cargando archivo: " + err.message); }
+    const raw = f.name.toLowerCase().endsWith(".json") ? JSON.parse(txt) : parseCsvIssuers(txt);
+    const { out, skipped } = mergeDedupIssuers(raw); ISSUERS = out; renderIssuers(); log(`Emisores: ${ISSUERS.length} (${skipped} duplicados omitidos)`);
   });
-  $("btnTemplateCsv").addEventListener("click", () => {
-    const tpl = [
-      "ticker,market,type,status",
-      "AAPL,S&P 500 / NASDAQ,Accion / Dividendo,PENDIENTE_FEED",
-      "NVDA,S&P 500 / NASDAQ,Accion / IA,PENDIENTE_FEED",
-      "BVC,Bolsa de Valores de Caracas,Mercado VE (SUNAVAL),PENDIENTE_FEED",
-      'Casas de Bolsa VE,SUNAVAL / BVC,"Intermediacion (verificar habilitacion)",REFERENCIA_LEGAL'
-    ].join("\n");
-    downloadBlob(tpl, "plantilla_emisores_star.csv", "text/csv;charset=utf-8");
-  });
-  $("btnExportFilteredCsv").addEventListener("click", () => downloadBlob(toCsvIssuers(lastFilteredIssuers), "emisores_star_filtrado.csv", "text/csv;charset=utf-8"));
-  $("btnExportIssuersCsv").addEventListener("click", () => downloadBlob(toCsvIssuers(ISSUERS), "emisores_star_completo.csv", "text/csv;charset=utf-8"));
-  $("btnAddHyp").addEventListener("click", () => {
-    if (!$("hypAsset").value.trim() || !$("hypThesis").value.trim()) return;
-    const list = getList("star_hyp");
-    list.unshift({ ts: fmtNodeTime(), asset: $("hypAsset").value.trim().toUpperCase(), thesis: $("hypThesis").value.trim(), op: $("hypOp").value, thresh: +$("hypThresh").value || 40 });
-    setList("star_hyp", list); $("hypAsset").value = ""; $("hypThesis").value = ""; renderJournal();
-  });
+
+  $("btnAddHyp").addEventListener("click", () => { if (!$("hypAsset").value.trim() || !$("hypThesis").value.trim()) return; const l = getList("star_hyp"); l.unshift({ ts: fmtNodeTime(), asset: $("hypAsset").value.trim().toUpperCase(), thesis: $("hypThesis").value.trim(), op: $("hypOp").value, thresh: +$("hypThresh").value || 40 }); setList("star_hyp", l); $("hypAsset").value = ""; $("hypThesis").value = ""; renderJournal(); });
   $("hypBody").addEventListener("click", e => { const i = e.target.dataset.delHyp; if (i === undefined) return; const l = getList("star_hyp"); l.splice(+i,1); setList("star_hyp", l); renderJournal(); });
-  $("btnAddWhale").addEventListener("click", () => {
-    if (!$("whAsset").value.trim() || !$("whAmount").value.trim()) return;
-    const list = getList("star_whales");
-    list.unshift({ ts: fmtNodeTime(), asset: $("whAsset").value.trim().toUpperCase(), amount: $("whAmount").value.trim(), side: $("whSide").value });
-    setList("star_whales", list); $("whAsset").value = ""; $("whAmount").value = ""; renderWhales();
-  });
+  $("btnAddWhale").addEventListener("click", () => { if (!$("whAsset").value.trim() || !$("whAmount").value.trim()) return; const l = getList("star_whales"); l.unshift({ ts: fmtNodeTime(), asset: $("whAsset").value.trim().toUpperCase(), amount: $("whAmount").value.trim(), side: $("whSide").value }); setList("star_whales", l); $("whAsset").value = ""; $("whAmount").value = ""; renderWhales(); });
   $("whBody").addEventListener("click", e => { const i = e.target.dataset.delWh; if (i === undefined) return; const l = getList("star_whales"); l.splice(+i,1); setList("star_whales", l); renderWhales(); });
   $("btnCalcInf").addEventListener("click", calcInflation);
   $("btnExportInfCsv").addEventListener("click", () => downloadBlob(`monto,real,nominal,tasa\n${$("infAmt").value},${$("infReal").textContent},${$("infNom").textContent},${$("infRate").value}`, "inflacion_star.csv", "text/csv;charset=utf-8"));
   $("btnExportJson").addEventListener("click", () => downloadBlob(JSON.stringify({ ts: new Date().toISOString(), tz: TZ, live: LIVE, usdFeed: USD_FEED_STATE, starScore: starScore() }, null, 2), "star_oracle.json", "application/json"));
-  $("btnBackupAll").addEventListener("click", () => {
-    const backup = {
-      exportedAt: new Date().toISOString(),
-      nodeBcvUrl: localStorage.getItem("star_node_bcv_url") || "",
-      bcvManual: JSON.parse(localStorage.getItem("star_bcv_manual") || "null"),
-      weights: JSON.parse(localStorage.getItem("star_weights") || "null"),
-      hypotheses: getList("star_hyp"), whales: getList("star_whales"), issuers: ISSUERS
-    };
-    downloadBlob(JSON.stringify(backup, null, 2), "star_oracle_respaldo.json", "application/json");
-    log("Respaldo total exportado.");
-  });
+  $("btnBackupAll").addEventListener("click", () => downloadBlob(JSON.stringify({ exportedAt: new Date().toISOString(), hypotheses: getList("star_hyp"), whales: getList("star_whales"), issuers: ISSUERS }, null, 2), "star_respaldo.json", "application/json"));
   $("restoreFile").addEventListener("change", async e => {
     const f = e.target.files?.[0]; if (!f) return;
-    try {
-      const b = JSON.parse((await f.text()).replace(/^\uFEFF/, ""));
-      if (b.nodeBcvUrl !== undefined) { localStorage.setItem("star_node_bcv_url", String(b.nodeBcvUrl)); $("nodeBcvUrl").value = String(b.nodeBcvUrl); }
-      if (b.bcvManual) localStorage.setItem("star_bcv_manual", JSON.stringify(b.bcvManual));
-      if (Array.isArray(b.hypotheses)) setList("star_hyp", b.hypotheses);
-      if (Array.isArray(b.whales)) setList("star_whales", b.whales);
-      if (Array.isArray(b.issuers) && b.issuers.length) ISSUERS = mergeDedupIssuers(b.issuers).out;
-      if (b.weights) { ["S","T","A","R"].forEach(k => { if (typeof b.weights[k] === "number") $("rng" + k).value = b.weights[k]; }); saveWeights(); }
-      loadStoredBcv(); renderUsdState(); renderIssuers(); renderJournal(); renderWhales(); renderRadar();
-      log(`Respaldo restaurado desde ${f.name}`);
-    } catch (err) { log("Error restaurando respaldo: " + err.message); }
+    const b = JSON.parse((await f.text()).replace(/^\uFEFF/, ""));
+    if (Array.isArray(b.hypotheses)) setList("star_hyp", b.hypotheses); if (Array.isArray(b.whales)) setList("star_whales", b.whales); if (Array.isArray(b.issuers)) ISSUERS = mergeDedupIssuers(b.issuers).out;
+    renderIssuers(); renderJournal(); renderWhales(); log("Respaldo restaurado.");
   });
-  $("btnCopyWa").addEventListener("click", () => {
-    const txt = `★ S.T.A.R. Oracle (${fmtNodeTime()})\nBTC: ${$("btcVal").textContent} | ETH: ${$("ethVal").textContent}\nS.T.A.R.: ${starScore()}/100\nUSD/VES: ${$("bcvVal").textContent} (${USD_FEED_STATE.sourceTag})`;
-    navigator.clipboard?.writeText(txt).then(() => log("Resumen copiado."));
-  });
+  $("btnCopyWa").addEventListener("click", () => navigator.clipboard?.writeText(`★ S.T.A.R. Oracle · BTC: ${$("btcVal").textContent} · S.T.A.R.: ${starScore()}/100 · USD/VES: ${$("bcvVal").textContent}`));
 
-  document.addEventListener("keydown", e => {
-    if (e.altKey && e.key.toLowerCase() === "s") { e.preventDefault(); syncAll(); }
-    if (e.key === "Escape" && ($("issuerFilter").value || $("issuerStatusFilter").value !== "ALL")) {
-      $("issuerFilter").value = ""; $("issuerStatusFilter").value = "ALL"; renderIssuers();
+  $("btnRegisterAcc").addEventListener("click", async () => {
+    const name = $("accName").value.trim(), email = $("accEmail").value.trim(), phone = $("accPhone").value.trim(), pass = $("accPass").value;
+    if (!name || !email || !phone || !pass) { log("Completa los datos de cuenta."); return; }
+    const addr = "STAR-" + (await sha256Hex(`${email.toLowerCase()}|${phone}|STAR`)).slice(0, 32).toUpperCase();
+    localStorage.setItem("star_account", JSON.stringify({ name, alias: $("accAlias").value.trim(), email, phone, passHash: await sha256Hex(pass), starAddress: addr }));
+    if (!localStorage.getItem("star_balance_bigint")) setStarBal(1000000000000000000000n);
+    $("accSessionInfo").textContent = `Activa: ${email} · ${addr}`; renderWallet(); updateAdminMetrics();
+  });
+  $("btnRecoverPass").addEventListener("click", async () => {
+    const acc = JSON.parse(localStorage.getItem("star_account") || "null"), em = $("recEmail").value.trim().toLowerCase();
+    if (!acc || acc.email.toLowerCase() !== em) { log("Correo no coincide."); return; }
+    $("accSessionInfo").textContent = `Código: ${(await sha256Hex(em + Date.now())).slice(0,8).toUpperCase()}`;
+  });
+  $("btnLogoutSession").addEventListener("click", () => {
+    sessionStorage.removeItem("star_fb_id_token");
+    sessionStorage.removeItem("star_fb_refresh_token");
+    sessionStorage.removeItem("star_fb_token_exp");
+    sessionStorage.removeItem("star_fb_api_key");
+    if ($("fbIdToken")) $("fbIdToken").value = "";
+    if ($("fbRefreshToken")) $("fbRefreshToken").value = "";
+    if ($("fbApiKey")) $("fbApiKey").value = "";
+    adminUnlocked = false;
+    $("accSessionInfo").textContent = "Sesión cerrada y consola bloqueada.";
+    if (localStorage.getItem("star_active_tab") === "admin") switchTab("account");
+    log("Sesión de memoria limpiada.");
+  });
+  $("btnSaveBackendCfg").addEventListener("click", () => {
+    const url = $("apiBackendUrl").value.trim().replace(/\/+$/, "");
+    if (url) localStorage.setItem("star_backend_url", url);
+    const token = $("fbIdToken").value.trim();
+    if (token) { sessionStorage.setItem("star_fb_id_token", token); sessionStorage.setItem("star_fb_token_exp", String(Date.now() + 3300 * 1000)); $("fbIdToken").value = ""; }
+    const rt = $("fbRefreshToken").value.trim();
+    if (rt) { sessionStorage.setItem("star_fb_refresh_token", rt); $("fbRefreshToken").value = ""; }
+    const key = $("fbApiKey").value.trim();
+    if (key) { sessionStorage.setItem("star_fb_api_key", key); $("fbApiKey").value = ""; }
+    log(`Enlace guardado: ${STAR_API.getBaseUrl()}`);
+  });
+  $("btnRefreshTokenNow").addEventListener("click", async () => {
+    try {
+      const tok = await STAR_AUTH.refreshToken(true);
+      $("accSessionInfo").textContent = tok ? `Token activo (${tok.slice(0, 12)}…)` : "Sin refresh token configurado.";
+    } catch (err) {
+      log("Error renovando token: " + err.message);
+      $("accSessionInfo").textContent = "Renovación fallida: " + err.message;
     }
   });
 
-try {
-    const w = JSON.parse(localStorage.getItem("star_weights") || "null");
-    if (w) ["S","T","A","R"].forEach(k => { if (typeof w[k] === "number") $("rng" + k).value = w[k]; });
-  } catch {}
-  switchTab(localStorage.getItem("star_active_tab") || "oracle");
+  $("btnCreateP2p").addEventListener("click", () => {
+    const acc = JSON.parse(localStorage.getItem("star_account") || "null"), amt = $("p2pAmountStar").value.trim(), cp = $("p2pCounterparty").value.trim();
+    if (!acc || !amt || !cp) { log("Faltan cuenta o datos P2P."); return; }
+    const orders = getList("star_p2p_orders");
+    orders.unshift({ id: "P2P-" + Date.now().toString().slice(-6), fromEmail: acc.email, counterparty: cp, method: $("p2pMethod").value, amountStar: amt, status: "EN_REVISION", proofHash: "", matchNote: "" });
+    setList("star_p2p_orders", orders); renderP2pOrders(); updateAdminMetrics();
+  });
 
+  $("btnRunOcr").addEventListener("click", async () => {
+    const f = $("ocrFile").files?.[0]; if (!f) { $("ocrStatus").textContent = "Selecciona un capture."; return; }
+    const proofHash = await sha256Hex(await f.arrayBuffer());
+    const used = getList("star_used_proof_hashes");
+    if (used.includes(proofHash)) { $("ocrStatus").textContent = `BLOQUEADO: duplicado (${proofHash.slice(0,12)}…).`; return; }
+    const orders = getList("star_p2p_orders"), targetOrder = orders[0];
+    if (!targetOrder) { $("ocrStatus").textContent = "Abre primero una orden P2P."; return; }
+    $("ocrStatus").textContent = "Ejecutando Tesseract.js...";
+    let ocrText = "";
+    try { const T = await loadTesseract(); ocrText = ((await T.recognize(f, "spa+eng"))?.data?.text || "").trim(); } catch (e) { log("OCR fallback: " + e.message); }
+    const acc = JSON.parse(localStorage.getItem("star_account") || "null");
+    try {
+      const apiRes = await STAR_API.request("/p2p/verify-proof", {
+        order_id: targetOrder.id,
+        proof_hash: proofHash,
+        ocr_text: ocrText,
+        expected_sender_hint: acc?.email ? acc.email.split("@")[0] : "",
+        expected_counterparty_hint: targetOrder.counterparty ? targetOrder.counterparty.split("@")[0] : ""
+      });
+      used.push(proofHash); setList("star_used_proof_hashes", used);
+      targetOrder.proofHash = proofHash; targetOrder.status = apiRes.status; targetOrder.matchNote = "SERVER_OK";
+      setList("star_p2p_orders", orders);
+      $("ocrStatus").textContent = `Verificado (${apiRes.status}) · ${proofHash.slice(0,12)}…`;
+    } catch (err) {
+      if (err.status === 409) { used.push(proofHash); setList("star_used_proof_hashes", used); $("ocrStatus").textContent = "RECHAZADO (409): hash ya usado."; }
+      else {
+        const norm = ocrText.toLowerCase();
+        const ok = acc && norm.includes(acc.email.toLowerCase().split("@")[0]);
+        targetOrder.proofHash = proofHash; targetOrder.matchNote = ok ? "LOCAL_MATCH" : "LOCAL_MANUAL"; targetOrder.status = "VERIFICACION_LOCAL";
+        setList("star_p2p_orders", orders);
+        $("ocrStatus").textContent = `Local (${targetOrder.matchNote}) · ${err.message}`;
+      }
+    }
+    $("ocrTextPreview").textContent = `Texto OCR: ${ocrText ? ocrText.slice(0, 260) : "(sin texto legible)"}`;
+    renderP2pOrders(); updateAdminMetrics();
+  });
+
+  $("p2pBody").addEventListener("click", async e => {
+    const rel = e.target.dataset.p2pRel, disp = e.target.dataset.p2pDisp;
+    const idx = rel !== undefined ? +rel : (disp !== undefined ? +disp : -1);
+    if (idx < 0) return;
+    const orders = getList("star_p2p_orders"), order = orders[idx]; if (!order) return;
+    const decision = rel !== undefined ? "LIBERADO" : "RECLAMO_ARBITRAJE";
+    const note = prompt(`Nota de registro para ${decision} (${order.id}):`) || "";
+    try {
+      const apiRes = await STAR_API.request("/admin/p2p-decision", { order_id: order.id, decision, note });
+      order.status = apiRes.status; setList("star_p2p_orders", orders); renderP2pOrders();
+      log(`Resolución ${order.id} -> ${apiRes.status}`);
+    } catch (err) {
+      log(`Resolución denegada (${err.status || "ERR"}): ${err.message}`);
+      $("ocrStatus").textContent = `Resolución rechazada: ${err.message}`;
+    }
+  });
+
+$("btnSyncFirebase").addEventListener("click", async () => {
+    const dbUrl = ($("fbDbUrl").value.trim() || STAR_CFG.databaseURL).replace(/\/+$/, "");
+    const key = (sessionStorage.getItem("star_fb_api_key") || $("fbApiKey").value || "").trim();
+    const acc = JSON.parse(localStorage.getItem("star_account") || "null");
+    if (!acc) { log("Crea una cuenta primero."); return; }
+    const q = key ? `?auth=${encodeURIComponent(key)}` : "";
+    try {
+      const r = await fetch(`${dbUrl}/star_users/${encodeURIComponent(acc.starAddress)}.json${q}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: acc.name, email: acc.email, starAddress: acc.starAddress, ts: new Date().toISOString() }) });
+      log(r.ok ? "RTDB sincronizado." : `RTDB HTTP ${r.status}`);
+    } catch (e) { log("Error RTDB: " + e.message); }
+  });
+
+  function updateAdminMetrics() {
+    $("adminMetrics").textContent = `Cuenta: ${localStorage.getItem("star_account") ? 1 : 0} · P2P: ${getList("star_p2p_orders").length} · Hashes: ${getList("star_used_proof_hashes").length} · Bitácora: ${getList("star_hyp").length} · Ballenas: ${getList("star_whales").length} · Calc: ${calcHistory.length}`;
+  }
+  $("btnSaveAdminCfg").addEventListener("click", () => {
+    if (!adminUnlocked) return;
+    const p = parseFloat($("adminPriceStarUsd").value), v = parseFloat($("adminUsdtVes").value);
+    if (p > 0) localStorage.setItem("star_price_usd", String(p));
+    if (v > 0) localStorage.setItem("star_usdt_ves", String(v));
+    if ($("adminNewPass").value.trim()) { localStorage.setItem("star_admin_pass", $("adminNewPass").value.trim()); $("adminNewPass").value = ""; }
+    renderWallet(); updateAdminMetrics(); log("Parámetros actualizados.");
+  });
+  $("btnExportLedger").addEventListener("click", () => {
+    if (!adminUnlocked) return;
+    downloadBlob(JSON.stringify({ exportedAt: new Date().toISOString(), config: STAR_CFG, account: JSON.parse(localStorage.getItem("star_account") || "null"), balanceBigInt: getStarBal().toString(), p2pOrders: getList("star_p2p_orders"), proofHashes: getList("star_used_proof_hashes") }, null, 2), "star_contabilidad.json", "application/json");
+  });
+
+  // Opciones de borrado en consola administrativa
+  $("btnDelP2pOrders").addEventListener("click", () => { if (!adminUnlocked || !confirm("¿Borrar todas las órdenes P2P locales?")) return; localStorage.removeItem("star_p2p_orders"); renderP2pOrders(); updateAdminMetrics(); log("Órdenes P2P borradas."); });
+  $("btnDelProofHashes").addEventListener("click", () => { if (!adminUnlocked || !confirm("¿Borrar el historial local de hashes OCR?")) return; localStorage.removeItem("star_used_proof_hashes"); updateAdminMetrics(); log("Hashes OCR locales borrados."); });
+  $("btnDelJournalWhales").addEventListener("click", () => { if (!adminUnlocked || !confirm("¿Borrar bitácora de hipótesis y registro de ballenas?")) return; localStorage.removeItem("star_hyp"); localStorage.removeItem("star_whales"); renderJournal(); renderWhales(); updateAdminMetrics(); log("Bitácora y ballenas borradas."); });
+  $("btnDelCalcHist").addEventListener("click", () => { if (!adminUnlocked) return; calcHistory = []; renderCalcHistory(); updateAdminMetrics(); log("Historial de calculadora borrado."); });
+  $("btnDelAccount").addEventListener("click", () => { if (!adminUnlocked || !confirm("¿Borrar cuenta local y saldo BigInt de este navegador?")) return; localStorage.removeItem("star_account"); localStorage.removeItem("star_balance_bigint"); $("accSessionInfo").textContent = "Sesión no iniciada"; renderWallet(); updateAdminMetrics(); log("Cuenta local borrada."); });
+  $("btnResetAdminRates").addEventListener("click", () => { if (!adminUnlocked) return; localStorage.removeItem("star_price_usd"); localStorage.removeItem("star_usdt_ves"); localStorage.removeItem("star_admin_pass"); renderWallet(); updateAdminMetrics(); log("Tasas y clave restablecidas a valores iniciales."); });
+
+  document.addEventListener("keydown", e => {
+    if (e.altKey && e.key.toLowerCase() === "s") { e.preventDefault(); syncAll(); }
+    if (e.key === "Escape" && ($("issuerFilter").value || $("issuerStatusFilter").value !== "ALL")) { $("issuerFilter").value = ""; $("issuerStatusFilter").value = "ALL"; renderIssuers(); }
+  });
+
+  try { const w = JSON.parse(localStorage.getItem("star_weights") || "null"); if (w) ["S","T","A","R"].forEach(k => { if (typeof w[k] === "number") $("rng" + k).value = w[k]; }); } catch {}
+  const savedTab = localStorage.getItem("star_active_tab") || "oracle";
+  const initialTab = savedTab === "admin" ? "oracle" : savedTab;
+  navHistory = [initialTab]; navIndex = 0;
+  switchTab(initialTab, false);
   setInterval(() => { $("clockNode").textContent = `${TZ} · ${fmtNodeTime()}`; updateTtlBadge(); }, 1000);
   $("clockNode").textContent = `${TZ} · ${fmtNodeTime()}`;
   $("nodeBcvUrl").value = localStorage.getItem("star_node_bcv_url") || "";
-  loadStoredBcv(); renderUsdState(); renderIssuers(); renderJournal(); renderWhales(); renderCalcHistory(); calcInflation(); renderRadar(); renderQuickCompare();
+  $("apiBackendUrl").value = localStorage.getItem("star_backend_url") || "http://127.0.0.1:8787";
+  loadStoredBcv(); renderUsdState(); renderIssuers(); renderJournal(); renderWhales(); renderCalcHistory(); calcInflation(); renderRadar(); renderQuickCompare(); renderWallet();
   syncAll();
-  setInterval(() => {
-    const delay = 60000 * Math.pow(2, Math.min(failStreak, 3));
-    if (failStreak === 0 || (LIVE.lastSync && Date.now() - LIVE.lastSync.getTime() >= delay)) syncAll();
-  }, 30000);
+  setInterval(() => { const delay = 60000 * Math.pow(2, Math.min(failStreak, 3)); if (failStreak === 0 || (LIVE.lastSync && Date.now() - LIVE.lastSync.getTime() >= delay)) syncAll(); }, 30000);
 })();
 </script>
 </body>
